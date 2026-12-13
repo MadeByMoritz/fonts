@@ -1,11 +1,12 @@
 # Author: Moritz
 # Zentrale Konfiguration aller drei Schriften. Namen, Copyright und Lizenzangaben
-# stehen nur hier; die Bauskripte lesen sie von dieser einen Stelle.
+# stehen nur hier; die Bauskripte lesen sie von dieser einen Stelle. Auch alle Dateinamen
+# (Fonts, UFO-Master, Designspace, CSS) leiten sich aus diesen Namen ab.
 
 DISPLAY_NAME  = "Moritz Pulse"     # von Moritz festgelegt
-TEXT_NAME     = "Moritz Sans"      # von Moritz festgelegt
-CURSIVE_NAME  = "Moritz Sans-Cursive"   # von Moritz festgelegt
-CURSIVE_EIGENE_FAMILIE = False     # False: als kursiver Stil mit Moritz Sans verknüpft
+TEXT_NAME     = "Moritz Beat"      # von Moritz festgelegt (bis 13.12.2026: "Moritz Sans")
+CURSIVE_NAME  = "Moritz Beat-Cursive"   # folgt dem Namen der Text-Schrift
+CURSIVE_EIGENE_FAMILIE = False     # False: als kursiver Stil mit der Text-Schrift verknüpft
 COPYRIGHT     = "Copyright 2026 Moritz Eckhard Nickel (Made by Moritz)"
 LICENSE_NAME  = "Moritz Open License (MOL)"
 LICENSE_URL   = ""                 # trägt Moritz nach

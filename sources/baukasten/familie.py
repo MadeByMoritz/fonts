@@ -158,9 +158,10 @@ def kategorien(gl):
     return {n: ("mark" if getattr(g, "marke", False) else "base") for n, g in gl.items() if n != ".notdef"}
 
 
-def kerning_berechnen(formen, master_gl, master_P):
-    """Klassen-Kerning einer Familie über alle Master."""
+def kerning_berechnen(formen, master_gl, master_P, soll=None):
+    """Klassen-Kerning einer Familie über alle Master. soll: fremde Sollwerte je Master
+    (die Kursive übernimmt die der aufrechten Schrift)."""
     regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
     art = kerning.glyphenart(master_gl[0])
     namen = [n for n in reihenfolge(master_gl[0]) if n in art]
-    return kerning.berechne(master_gl, master_P, namen, art, regeln)
+    return kerning.berechne(master_gl, master_P, namen, art, regeln, soll)

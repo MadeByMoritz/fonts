@@ -4,24 +4,24 @@ Stand: ungeprüft. In dieser Umgebung stand kein Android-Gerät zur Verfügung; 
 
 ## Mit Root: Magisk-Modul
 
-`moritz-fonts-magisk.zip` wird von `scripts/build.py` aus den fertigen Fonts gepackt. Das Modul legt Moritz Sans systemlos über die Roboto-Dateien in `/system/fonts`; an der Systempartition wird nichts geändert.
+`moritz-fonts-magisk.zip` wird von `scripts/build.py` aus den fertigen Fonts gepackt. Das Modul legt Moritz Beat systemlos über die Roboto-Dateien in `/system/fonts`; an der Systempartition wird nichts geändert.
 
 1. ZIP auf das Gerät kopieren.
-2. Magisk öffnen → Module → „Aus Speicher installieren" → ZIP wählen.
+2. Magisk öffnen → Module → „Aus Speicher installieren“ → ZIP wählen.
 3. Neu starten.
 
 Was das Modul ersetzt:
 
 | Datei in `/system/fonts` | Inhalt |
 |---|---|
-| `Roboto-Regular.ttf` | Moritz Sans, variabel (Achse `wght`) – ab Android 12 die eine Roboto-Datei für alle Gewichte |
-| `RobotoStatic-Regular.ttf` | Moritz Sans Regular |
-| `Roboto-Thin.ttf`, `Roboto-Light.ttf`, `Roboto-Medium.ttf`, `Roboto-Bold.ttf`, `Roboto-Black.ttf` | Moritz Sans ExtraLight, Light, Medium, Bold, Bold (ältere Android-Versionen) |
-| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Sans-Cursive in den passenden Gewichten |
+| `Roboto-Regular.ttf` | Moritz Beat, variabel (Achse `wght`) – ab Android 12 die eine Roboto-Datei für alle Gewichte |
+| `RobotoStatic-Regular.ttf` | Moritz Beat Regular |
+| `Roboto-Thin.ttf`, `Roboto-Light.ttf`, `Roboto-Medium.ttf`, `Roboto-Bold.ttf`, `Roboto-Black.ttf` | Moritz Beat ExtraLight, Light, Medium, Bold, Bold (ältere Android-Versionen) |
+| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Beat-Cursive in den passenden Gewichten |
 
 Bekannte Grenzen:
 
-- Ab Android 12 fordert das System kursive Schrift über die Achse `ital` derselben Datei an. Moritz Sans hat diese Achse nicht; kursiver Text der Oberfläche erscheint dann aufrecht oder vom System schräggestellt.
+- Ab Android 12 fordert das System kursive Schrift über die Achse `ital` derselben Datei an. Moritz Beat hat diese Achse nicht; kursiver Text der Oberfläche erscheint dann aufrecht oder vom System schräggestellt.
 - Hersteller-Oberflächen (Samsung One UI, MIUI, ColorOS) bringen eigene Schriftdateien und eine eigene `fonts.xml` mit. Dort greift das Modul nur für Apps, die Roboto anfordern.
 - Entfernen: das Modul in Magisk löschen und neu starten.
 
@@ -29,7 +29,7 @@ Bekannte Grenzen:
 
 One UI lässt nur Schriften zu, die als signiertes Paket aus dem Galaxy Store kommen. Ohne Root gibt es deshalb zwei Wege, beide mit Einschränkungen:
 
-1. Für einzelne Apps: Viele Apps (Reader, Notiz-Apps, Launcher wie Nova) laden eigene TTF-Dateien. Dafür `fonts/ttf/MoritzSans-Regular.ttf` und die weiteren Schnitte auf das Gerät kopieren und in der App auswählen.
-2. Für die ganze Oberfläche: Apps wie „zFont 3" erzeugen aus einer TTF-Datei ein Schriftpaket und führen durch die Installation (Einstellungen → Anzeige → Schriftgröße und -stil → Schriftstil). Der Weg hängt von der One-UI-Version ab und nutzt eine Lücke, die Samsung gelegentlich schließt. Er übernimmt nur einen Schnitt (Regular); fette und kursive Schrift erzeugt das System dann künstlich.
+1. Für einzelne Apps: Viele Apps (Reader, Notiz-Apps, Launcher wie Nova) laden eigene TTF-Dateien. Dafür `fonts/ttf/MoritzBeat-Regular.ttf` und die weiteren Schnitte auf das Gerät kopieren und in der App auswählen.
+2. Für die ganze Oberfläche: Apps wie „zFont 3“ erzeugen aus einer TTF-Datei ein Schriftpaket und führen durch die Installation (Einstellungen → Anzeige → Schriftgröße und -stil → Schriftstil). Der Weg hängt von der One-UI-Version ab und nutzt eine Lücke, die Samsung gelegentlich schließt. Er übernimmt nur einen Schnitt (Regular); fette und kursive Schrift erzeugt das System dann künstlich.
 
 Ein eigenes, von Samsung signiertes Schriftpaket ist nur über das Galaxy-Themes-Partnerprogramm möglich und nicht Teil dieses Repos.

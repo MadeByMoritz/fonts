@@ -3,6 +3,7 @@
 # Erzeugt alle Vorschauen aus den fertigen Font-Dateien in fonts/ttf:
 #   svg/<familie>/<Schnitt>/uniXXXX.svg     ein SVG je Zeichen (Grundlinie bei y=0, Breite = Dickte)
 #   specimen/...                            Übersichtsblätter als SVG und PNG, dunkel und hell
+#   specimen/uebersicht-*.png               alle Glyphen aller Schnitte nebeneinander (je Familie und gesamt)
 # Alle SVGs enthalten nur Pfade, keinen Text. Gesetzt wird mit HarfBuzz (Kerning, Features).
 #
 #   python3 scripts/specimen.py             alles
@@ -40,7 +41,7 @@ TESTTEXTE = [
     "„Gänsefüßchen“ – ‚einfach‘ … ™ © ® @",
     "hallo@moritzsoft.de",
 ]
-ABSATZ = ("Moritz Sans ist die Schrift für Fließtext und Oberflächen. Sie soll bei kleinen Größen sauber "
+ABSATZ = (config.TEXT_NAME + " ist die Schrift für Fließtext und Oberflächen. Sie soll bei kleinen Größen sauber "
           "lesbar bleiben: „rn“ darf nicht wie „m“ aussehen, „cl“ nicht wie „d“, und Il1| müssen sich "
           "unterscheiden. Ziffern wie 0123456789 stehen ruhig in der Zeile – auch in Tabellen. "
           "Fragen an hallo@moritzsoft.de, Preise ab 12,50 € (≈ 14 $).")
@@ -137,7 +138,18 @@ def familien():
 
 
 def anzeigename(art):
-    return {"display": config.DISPLAY_NAME, "text": config.TEXT_NAME, "cursive": config.CURSIVE_NAME}[art]
+    return namen.anzeigename(config, art)
+
+
+_fam = None
+
+
+def dn(art, stil):
+    """Dateiname (ohne Endung) eines Schnitts, aus sources/config.py abgeleitet."""
+    global _fam
+    if _fam is None:
+        _fam = familien()
+    return [d for s_, g_, d in _fam[art] if s_ == stil][0]
 
 
 # ------------------------------------------------------------------ Blatt
@@ -187,7 +199,7 @@ class Blatt:
 
     def titel(self, text, x=60):
         self.y += 74
-        self.text(schrift("MoritzSans-Regular"), text, x, self.y, 26, self.t["akzent"])
+        self.text(schrift(dn("text", "Regular")), text, x, self.y, 26, self.t["akzent"])
         self.y += 16
 
     def zeile(self, s, text, groesse, x=60, farbe=None, merkmale=None, abstand=1.28):
@@ -286,7 +298,7 @@ def einzelzeichen(art, stil, datei):
 # ------------------------------------------------------------------ Blätter
 def blatt_zeichensatz(art, stil, datei, thema):
     s = schrift(datei)
-    klein = schrift("MoritzSans-Regular")
+    klein = schrift(dn("text", "Regular"))
     B = 1640
     b = Blatt(B, thema)
     b.titel("%s %s – Zeichensatz" % (anzeigename(art), stil))
@@ -320,7 +332,7 @@ def blatt_gewichte(art, schnitte, thema):
     b = Blatt(2000, thema)
     b.titel("%s – Gewichte" % anzeigename(art))
     text = "Zwölf Boxkämpfer jagen Viktor" if art == "display" else "Zwölf Boxkämpfer jagen Viktor quer über den Deich"
-    klein = schrift("MoritzSans-Regular")
+    klein = schrift(dn("text", "Regular"))
     for stil, gew, datei in schnitte:
         b.y += 34
         b.text(klein, "%s %d" % (stil, gew), 60, b.y, 18, thema["leise"])
@@ -331,7 +343,7 @@ def blatt_gewichte(art, schnitte, thema):
 def blatt_testtexte(art, schnitte, thema):
     b = Blatt(2000, thema)
     b.titel("%s – Testtexte" % anzeigename(art))
-    klein = schrift("MoritzSans-Regular")
+    klein = schrift(dn("text", "Regular"))
     for stil, gew, datei in schnitte:
         b.y += 40
         b.text(klein, "%s %d" % (stil, gew), 60, b.y, 18, thema["leise"])
@@ -344,20 +356,20 @@ def blatt_testtexte(art, schnitte, thema):
 def blatt_groessen(thema):
     b = Blatt(1400, thema)
     b.titel("%s – Größen (ein Absatz in 12, 14, 16, 18 und 24 px)" % config.TEXT_NAME)
-    klein = schrift("MoritzSans-Regular")
-    for datei in ("MoritzSans-Regular", "MoritzSans-Bold", "MoritzSans-ExtraLight"):
+    klein = schrift(dn("text", "Regular"))
+    for stil in ("Regular", "Bold", "ExtraLight"):
         for gr in (12, 14, 16, 18, 24):
             b.y += 30
-            b.text(klein, "%s, %d px" % (datei.split("-")[1], gr), 60, b.y, 12, thema["leise"])
+            b.text(klein, "%s, %d px" % (stil, gr), 60, b.y, 12, thema["leise"])
             b.y += 4
-            b.absatz(schrift(datei), ABSATZ, gr, 60, 720)
+            b.absatz(schrift(dn("text", stil)), ABSATZ, gr, 60, 720)
     return b
 
 
 def blatt_kursiv(thema, fam):
     b = Blatt(2000, thema)
     b.titel("%s und %s – aufrecht und kursiv" % (config.TEXT_NAME, config.CURSIVE_NAME))
-    klein = schrift("MoritzSans-Regular")
+    klein = schrift(dn("text", "Regular"))
     zeilen = ["Falsches Üben von Xylophonmusik quält jeden größeren Zwerg", "Il1| O0Q B8 S5 rn m cl d 0123456789",
               "f. r, T: (f) „V“ – ‚einfach‘ … ™ © ® @"]
     for (stil, gew, datei), (_, _, kdatei) in zip(fam["text"], fam["cursive"]):
@@ -368,13 +380,13 @@ def blatt_kursiv(thema, fam):
             b.zeile(schrift(datei), t, 46)
             b.zeile(schrift(kdatei), t, 46)
     b.titel("Fließtext mit kursiven Wörtern")
-    kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Moritz", "Sans-Cursive", "unverändert", "gleich", "ruhig"}
+    kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Kursive", "unverändert", "gleich", "ruhig"}
     absatz = ("Im Fließtext stehen kursive Hervorhebungen mitten in der Zeile und dürfen nicht herausfallen. "
-              "Die Moritz Sans-Cursive zeichnet nur Buchstaben und Ziffern neu; Satzzeichen wie „ “ , . : ; ! ? ( ) "
-              "stammen unverändert aus Moritz Sans. Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
+              "Die Kursive zeichnet nur Buchstaben und Ziffern neu; Satzzeichen wie „ “ , . : ; ! ? ( ) "
+              "stammen unverändert aus " + config.TEXT_NAME + ". Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
               "Zeile ruhig bleibt – auch bei 2026 oder 12,50 €.")
-    for datei, kdatei, gr in (("MoritzSans-Regular", "MoritzSans-Cursive", 30), ("MoritzSans-Bold", "MoritzSans-CursiveBold", 30),
-                              ("MoritzSans-Light", "MoritzSans-CursiveLight", 20), ("MoritzSans-Regular", "MoritzSans-Cursive", 16)):
+    for datei, kdatei, gr in ((dn("text", "Regular"), dn("cursive", "Regular"), 30), (dn("text", "Bold"), dn("cursive", "Bold"), 30),
+                              (dn("text", "Light"), dn("cursive", "Light"), 20), (dn("text", "Regular"), dn("cursive", "Regular"), 16)):
         b.y += 20
         b.absatz(schrift(datei), absatz, gr, 60, 1500, kursiv=(schrift(kdatei), kursive_worte))
     return b
@@ -397,7 +409,7 @@ def logo_svg(x, y, sk, farbe1, farbe2):
 
 def blatt_logo(thema):
     b = Blatt(2000, thema)
-    s = schrift("MoritzPulse-Bold")
+    s = schrift(dn("display", "Bold"))
     b.titel("%s Bold – gesetzt" % config.DISPLAY_NAME)
     gr = 230.0
     b.zeile(s, "MORITZLABS", gr, abstand=1.05)
@@ -432,9 +444,9 @@ def blatt_marken(thema):
     b.titel("Marken – je eine Kachel mit %s (Überschrift) und %s (Text)" % (config.DISPLAY_NAME, config.TEXT_NAME))
     b.y += 24
     kb, kh, luft = 610, 330, 30
-    titel_s = schrift("MoritzPulse-Bold")
-    text_s = schrift("MoritzSans-Regular")
-    fett_s = schrift("MoritzSans-Bold")
+    titel_s = schrift(dn("display", "Bold"))
+    text_s = schrift(dn("text", "Regular"))
+    fett_s = schrift(dn("text", "Bold"))
     for i, m in enumerate(MARKEN):
         sp, ze = i % 3, i // 3
         x = 60 + sp * (kb + luft)
@@ -455,22 +467,22 @@ def blatt_vorschau(art, thema, fam):
     b = Blatt(1600, thema)
     if art == "display":
         b.y += 30
-        b.zeile(schrift("MoritzPulse-Black"), "Moritz Pulse", 150)
-        b.zeile(schrift("MoritzPulse-Bold"), "Titel, Überschriften, große Schrift", 70)
-        b.zeile(schrift("MoritzPulse-Regular"), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 60)
-        b.zeile(schrift("MoritzPulse-Regular"), "abcdefghijklmnopqrstuvwxyz 0123456789", 60)
-        b.zeile(schrift("MoritzPulse-ExtraLight"), "ExtraLight Regular Bold Black", 78)
+        b.zeile(schrift(dn("display", "Black")), config.DISPLAY_NAME, 150)
+        b.zeile(schrift(dn("display", "Bold")), "Titel, Überschriften, große Schrift", 70)
+        b.zeile(schrift(dn("display", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 60)
+        b.zeile(schrift(dn("display", "Regular")), "abcdefghijklmnopqrstuvwxyz 0123456789", 60)
+        b.zeile(schrift(dn("display", "ExtraLight")), "ExtraLight Regular Bold Black", 78)
     elif art == "text":
         b.y += 30
-        b.zeile(schrift("MoritzSans-Bold"), "Moritz Sans", 150)
-        b.zeile(schrift("MoritzSans-Regular"), "Fließtext und Oberflächen: Websites, Apps, Betriebssystem, Handy", 46)
-        b.zeile(schrift("MoritzSans-Regular"), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
-        b.zeile(schrift("MoritzSans-Light"), "0123456789 „Gänsefüßchen“ – ‚einfach‘ … ™ © ® @ € ₿", 46)
-        b.zeile(schrift("MoritzSans-ExtraLight"), "ExtraLight", 60, x=60)
+        b.zeile(schrift(dn("text", "Bold")), config.TEXT_NAME, 150)
+        b.zeile(schrift(dn("text", "Regular")), "Fließtext und Oberflächen: Websites, Apps, Betriebssystem, Handy", 46)
+        b.zeile(schrift(dn("text", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
+        b.zeile(schrift(dn("text", "Light")), "0123456789 „Gänsefüßchen“ – ‚einfach‘ … ™ © ® @ € ₿", 46)
+        b.zeile(schrift(dn("text", "ExtraLight")), "ExtraLight", 60, x=60)
         b.y -= 60 * 1.28
-        x = 60 + schrift("MoritzSans-ExtraLight").breite("ExtraLight ") * 0.06
-        for datei, t in (("MoritzSans-Light", "Light "), ("MoritzSans-Regular", "Regular "), ("MoritzSans-Medium", "Medium "),
-                         ("MoritzSans-SemiBold", "SemiBold "), ("MoritzSans-Bold", "Bold")):
+        x = 60 + schrift(dn("text", "ExtraLight")).breite("ExtraLight ") * 0.06
+        for datei, t in ((dn("text", "Light"), "Light "), (dn("text", "Regular"), "Regular "), (dn("text", "Medium"), "Medium "),
+                         (dn("text", "SemiBold"), "SemiBold "), (dn("text", "Bold"), "Bold")):
             b.y += 60 * 0.98
             b.text(schrift(datei), t, x, b.y, 60)
             b.y -= 60 * 0.98
@@ -478,11 +490,67 @@ def blatt_vorschau(art, thema, fam):
         b.y += 60 * 1.28
     else:
         b.y += 30
-        b.zeile(schrift("MoritzSans-CursiveBold"), "Moritz Sans-Cursive", 130)
-        b.zeile(schrift("MoritzSans-Cursive"), "Hervorhebungen im Fließtext, eine echte Kursive", 54)
-        b.zeile(schrift("MoritzSans-Cursive"), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
-        b.zeile(schrift("MoritzSans-CursiveLight"), "0123456789 – einstöckiges a, weiche Ein- und Ausläufe", 46)
-        b.zeile(schrift("MoritzSans-CursiveExtraLight"), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ stammen aus Moritz Sans", 46)
+        b.zeile(schrift(dn("cursive", "Bold")), config.CURSIVE_NAME, 130)
+        b.zeile(schrift(dn("cursive", "Regular")), "Hervorhebungen im Fließtext, eine echte Kursive", 54)
+        b.zeile(schrift(dn("cursive", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
+        b.zeile(schrift(dn("cursive", "Light")), "0123456789 – einstöckiges a, weiche Ein- und Ausläufe", 46)
+        b.zeile(schrift(dn("cursive", "ExtraLight")), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ stammen aus " + config.TEXT_NAME, 46)
+    return b
+
+
+def uebersicht_teil(b, art, schnitte, x0=60, spalten=16, zelle_b=44, zelle_h=58, gr=30, luft=44):
+    """Zeichnet eine Familie in das Blatt: je Schnitt eine Spalte mit allen Glyphen des Fonts
+    (kodierte Zeichen in der Reihenfolge des Zeichensatzes, danach die Varianten der Features).
+    Liefert die benutzte Breite."""
+    thema = b.t
+    klein = schrift(dn("text", "Regular"))
+    b.y += 70
+    b.text(schrift(dn("text", "Bold")), anzeigename(art), x0, b.y, 40, thema["akzent"])
+    oben = b.y + 26
+    tiefe = oben
+    sb = spalten * zelle_b
+    for i, (stil, gew, datei) in enumerate(schnitte):
+        s = schrift(datei)
+        x = x0 + i * (sb + luft)
+        b.text(klein, "%s %d" % (stil, gew), x, oben + 22, 20, thema["leise"])
+        b.linie(x, oben + 34, x + sb - 8, oben + 34)
+        namen_ = [n for n in s.folge if n != ".notdef" and s.d(n)]
+        marken_ = s.tt["GDEF"].table.GlyphClassDef.classDefs if "GDEF" in s.tt else {}
+        for j, name in enumerate(namen_):
+            cx = x + (j % spalten) * zelle_b
+            cy = oben + 50 + (j // spalten) * zelle_h
+            adv = s.dickte(name)
+            if marken_.get(name) == 3 or adv == 0:
+                gx = cx + zelle_b / 2.0 - 4          # kombinierende Akzente stehen um den Nullpunkt
+            else:
+                gx = cx + (zelle_b - 8) / 2.0 - adv * gr / 2000.0
+            b.glyphe(s, name, gx, cy + 34, gr)
+        tiefe = max(tiefe, oben + 50 + ((len(namen_) - 1) // spalten + 1) * zelle_h)
+    b.y = tiefe
+    return x0 + len(schnitte) * (sb + luft)
+
+
+def blatt_uebersicht(arten, fam, thema):
+    breite = 60 + max(len(fam[a]) for a in arten) * (16 * 44 + 44) + 20
+    b = Blatt(breite, thema)
+    for art in arten:
+        uebersicht_teil(b, art, fam[art])
+        b.y += 20
+    return b
+
+
+def blatt_kernzeichen(fam, thema):
+    """Kernzeichen aller Schnitte (Auftrag Abschnitt 12, Schritt 1), aus den fertigen Fonts."""
+    b = Blatt(2200, thema)
+    klein = schrift(dn("text", "Regular"))
+    zeilen = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ", "abcdefghijklmnopqrstuvwxyz äöüß", "0123456789 . , : ; ! ? „Zwölf“ – ™ @"]
+    for art in ("display", "text", "cursive"):
+        b.titel("%s – Kernzeichen" % anzeigename(art))
+        for stil, gew, datei in fam[art]:
+            b.y += 30
+            b.text(klein, "%s %d" % (stil, gew), 60, b.y, 18, thema["leise"])
+            for t in zeilen:
+                b.zeile(schrift(datei), t, 62, abstand=1.2)
     return b
 
 
@@ -490,7 +558,8 @@ def blatt_vorschau(art, thema, fam):
 def main(arten=None):
     fam = familien()
     arten = arten or ["display", "text", "cursive"]
-    schrift("MoritzSans-Regular")
+    # Beschriftungen sind in der Text-Schrift gesetzt; alte Blätter der Familie vorher entfernen
+    schrift(dn("text", "Regular"))
     for art in arten:
         n = 0
         for stil, gew, datei in fam[art]:
@@ -510,10 +579,17 @@ def main(arten=None):
             if art == "cursive":
                 speichere(blatt_kursiv(thema, fam), os.path.join(SPEC, art, "kursiv-" + thema["name"]))
         log("%s: Blätter geschrieben" % art)
-    if all(os.path.exists(os.path.join(TTF, f + ".ttf")) for f in ("MoritzPulse-Bold", "MoritzSans-Regular", "MoritzSans-Bold")):
+    alle = ("display", "text", "cursive")
+    if all(os.path.exists(os.path.join(TTF, d + ".ttf")) for a in alle for s_, g_, d in fam[a]):
         for thema in THEMEN:
             speichere(blatt_marken(thema), os.path.join(SPEC, "marken-" + thema["name"]))
-        log("Marken-Blatt geschrieben")
+            speichere(blatt_kernzeichen(fam, thema), os.path.join(SPEC, "kernzeichen-" + thema["name"]), 2200)
+            for art in alle:
+                bl = blatt_uebersicht([art], fam, thema)
+                speichere(bl, os.path.join(SPEC, "uebersicht-%s-%s" % (art, thema["name"])), bl.breite)
+            bl = blatt_uebersicht(alle, fam, thema)
+            speichere(bl, os.path.join(SPEC, "uebersicht-alle-" + thema["name"]), bl.breite)
+        log("Marken-Blatt, Kernzeichen und Übersichten geschrieben")
 
 
 if __name__ == "__main__":

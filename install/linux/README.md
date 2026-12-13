@@ -25,7 +25,7 @@ Statt der statischen Dateien können die variablen aus `fonts/variable` kopiert 
 
 ## Als Standardschrift setzen
 
-Die Datei `60-moritz-fonts.conf` macht Moritz Sans zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`:
+Die Datei `60-moritz-fonts.conf` macht Moritz Beat zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`:
 
 ```sh
 mkdir -p ~/.config/fontconfig/conf.d
@@ -34,11 +34,11 @@ fc-cache -f
 fc-match sans-serif
 ```
 
-`fc-match sans-serif` muss danach `Moritz Sans` nennen. In GNOME lässt sich die Schrift der Oberfläche zusätzlich setzen:
+`fc-match sans-serif` muss danach `Moritz Beat` nennen. In GNOME lässt sich die Schrift der Oberfläche zusätzlich setzen:
 
 ```sh
-gsettings set org.gnome.desktop.interface font-name "Moritz Sans 11"
-gsettings set org.gnome.desktop.interface document-font-name "Moritz Sans 11"
+gsettings set org.gnome.desktop.interface font-name "Moritz Beat 11"
+gsettings set org.gnome.desktop.interface document-font-name "Moritz Beat 11"
 ```
 
 In KDE: Systemeinstellungen → Schriftarten.

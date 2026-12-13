@@ -26,9 +26,9 @@ import config                                          # noqa: E402
 from baukasten import familie, features, namen, ufo    # noqa: E402
 
 FAMILIEN = {
-    "display": dict(datei="MoritzPulse", achse=(200, 900), zeitmarke=True),
-    "text": dict(datei="MoritzSans", achse=(200, 700), zeitmarke=False),
-    "cursive": dict(datei="MoritzSans-Cursive", achse=(200, 700), zeitmarke=False),
+    "display": dict(datei=namen.dateistamm(config, "display"), achse=(200, 900), zeitmarke=True),
+    "text": dict(datei=namen.dateistamm(config, "text"), achse=(200, 700), zeitmarke=False),
+    "cursive": dict(datei=namen.dateistamm(config, "cursive"), achse=(200, 700), zeitmarke=False),
 }
 REIHENFOLGE = ["display", "text", "cursive"]
 BAU = os.path.join(WURZEL, "build")
@@ -45,7 +45,7 @@ def modul(art):
 
 
 def anzeigename(art):
-    return {"display": config.DISPLAY_NAME, "text": config.TEXT_NAME, "cursive": config.CURSIVE_NAME}[art]
+    return namen.anzeigename(config, art)
 
 
 def winkel(art):
@@ -70,15 +70,22 @@ def quellen(art):
         for w, gl in zip(formen.MASTER[1:], glyphen[1:]):
             if name not in gl or gl[name].struktur() != s0:
                 raise SystemExit("Master nicht kompatibel: %s %s bei Gewicht %s" % (art, name, w))
-    gruppen, kern, werte, vertreter = familie.kerning_berechnen(formen, glyphen, params)
+    soll = bau.soll(formen.MASTER) if hasattr(bau, "soll") else None
+    gruppen, kern, werte, vertreter = familie.kerning_berechnen(formen, glyphen, params, soll)
     fea = features.erzeuge(glyphen[0], zeitmarke=info["zeitmarke"])
     with open(os.path.join(ziel, "features.fea"), "w") as f:
         f.write(fea)
     folge = familie.reihenfolge(glyphen[0])
     kat = familie.kategorien(glyphen[0])
     schn = namen.schnitte(config, art, formen.INSTANZEN)
+    # alte Master und Designspace-Dateien entfernen (zum Beispiel nach einer Umbenennung)
     master_dir = os.path.join(ziel, "masters")
-    os.makedirs(master_dir, exist_ok=True)
+    if os.path.exists(master_dir):
+        shutil.rmtree(master_dir)
+    os.makedirs(master_dir)
+    for alt in os.listdir(ziel):
+        if alt.endswith(".designspace"):
+            os.remove(os.path.join(ziel, alt))
     qu = []
     std_fam = schn[0]["typo_familie"]
     for i, (w, gl, P) in enumerate(zip(formen.MASTER, glyphen, params)):
@@ -144,28 +151,32 @@ def magisk_paket():
     import zipfile
     ttf = os.path.join(WURZEL, "fonts", "ttf")
     var = os.path.join(WURZEL, "fonts", "variable")
+    formen_t, _ = modul("text")
+    t = {d["stil"]: os.path.join(ttf, d["datei"] + ".ttf") for d in namen.schnitte(config, "text", formen_t.INSTANZEN)}
+    c = {d["stil"]: os.path.join(ttf, d["datei"] + ".ttf") for d in namen.schnitte(config, "cursive", formen_t.INSTANZEN)}
     inhalt = {
-        "Roboto-Regular.ttf": os.path.join(var, "MoritzSans[wght].ttf"),
-        "RobotoStatic-Regular.ttf": os.path.join(ttf, "MoritzSans-Regular.ttf"),
-        "Roboto-Thin.ttf": os.path.join(ttf, "MoritzSans-ExtraLight.ttf"),
-        "Roboto-Light.ttf": os.path.join(ttf, "MoritzSans-Light.ttf"),
-        "Roboto-Medium.ttf": os.path.join(ttf, "MoritzSans-Medium.ttf"),
-        "Roboto-Bold.ttf": os.path.join(ttf, "MoritzSans-Bold.ttf"),
-        "Roboto-Black.ttf": os.path.join(ttf, "MoritzSans-Bold.ttf"),
-        "Roboto-Italic.ttf": os.path.join(ttf, "MoritzSans-Cursive.ttf"),
-        "Roboto-ThinItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveExtraLight.ttf"),
-        "Roboto-LightItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveLight.ttf"),
-        "Roboto-MediumItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveMedium.ttf"),
-        "Roboto-BoldItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveBold.ttf"),
-        "Roboto-BlackItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveBold.ttf"),
+        "Roboto-Regular.ttf": os.path.join(var, namen.variabel_datei(config, "text") + ".ttf"),
+        "RobotoStatic-Regular.ttf": t["Regular"],
+        "Roboto-Thin.ttf": t["ExtraLight"],
+        "Roboto-Light.ttf": t["Light"],
+        "Roboto-Medium.ttf": t["Medium"],
+        "Roboto-Bold.ttf": t["Bold"],
+        "Roboto-Black.ttf": t["Bold"],
+        "Roboto-Italic.ttf": c["Regular"],
+        "Roboto-ThinItalic.ttf": c["ExtraLight"],
+        "Roboto-LightItalic.ttf": c["Light"],
+        "Roboto-MediumItalic.ttf": c["Medium"],
+        "Roboto-BoldItalic.ttf": c["Bold"],
+        "Roboto-BlackItalic.ttf": c["Bold"],
     }
     if not all(os.path.exists(p) for p in inhalt.values()):
         log("Magisk-Modul übersprungen (es fehlen Fonts)")
         return
     version = config.VERSION
     code = int(float(version) * 1000)
-    prop = ("id=moritz-fonts\nname=Moritz Sans als Systemschrift\nversion=v%s\nversionCode=%d\n"
-            "author=Made by Moritz\ndescription=Legt Moritz Sans und Moritz Sans-Cursive systemlos ueber Roboto.\n" % (version, code))
+    prop = ("id=moritz-fonts\nname=%s als Systemschrift\nversion=v%s\nversionCode=%d\n"
+            "author=%s\ndescription=Legt %s und %s systemlos ueber Roboto.\n"
+            % (config.TEXT_NAME, version, code, config.DESIGNER, config.TEXT_NAME, config.CURSIVE_NAME))
     installer = ("#!/sbin/sh\n# Author: Moritz\n# Uebergibt die Installation an Magisk.\numask 022\nOUTFD=$2\nZIPFILE=$3\n"
                  "ui_print() { echo \"ui_print $1\" >> /proc/self/fd/$OUTFD; }\n"
                  "if [ ! -f /data/adb/magisk/util_functions.sh ]; then\n  ui_print \"Bitte Magisk 20.4 oder neuer installieren\"\n  exit 1\nfi\n"
@@ -189,9 +200,43 @@ def magisk_paket():
     log("Magisk-Modul gepackt: install/android/moritz-fonts-magisk.zip")
 
 
+def css_schreiben():
+    """Schreibt css/fonts.css mit den Namen und Dateinamen aus sources/config.py."""
+    from urllib.parse import quote
+    D, T, C = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME
+    url = lambda art: "../fonts/webfonts/" + quote(namen.variabel_datei(config, art) + ".woff2")
+
+    def face(familie, art, gewicht, stil):
+        return ('@font-face {\n  font-family: "%s";\n  src: url("%s") format("woff2");\n  font-weight: %s;\n'
+                '  font-style: %s;\n  font-display: swap;\n}\n' % (familie, url(art), gewicht, stil))
+
+    z = []
+    z.append("/* %s, %s und %s – Einbindung im Web.\n   Automatisch erzeugt von scripts/build.py aus sources/config.py.\n"
+             "   Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.\n"
+             "   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */\n" % (D, T, C))
+    z.append(face(D, "display", "200 900", "normal"))
+    z.append(face(T, "text", "200 700", "normal"))
+    z.append('/* Die Kursive ist doppelt erreichbar: als font-style: italic der Familie "%s" … */' % T)
+    z.append(face(T, "cursive", "200 700", "italic"))
+    z.append("/* … und unter ihrem eigenen Namen. */")
+    z.append(face(C, "cursive", "200 700", "normal"))
+    z.append(':root {\n  --font-display: "%s", "%s", system-ui, sans-serif;\n'
+             '  --font-text: "%s", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;\n'
+             '  --font-cursive: "%s", "%s", system-ui, sans-serif;\n}\n' % (D, T, T, C, T))
+    z.append("/* Hilfsklassen für die OpenType-Features */\n"
+             ".mediaevalziffern { font-variant-numeric: oldstyle-nums; }\n"
+             ".tabellenziffern  { font-variant-numeric: tabular-nums; }\n"
+             ".null-gestrichen  { font-variant-numeric: slashed-zero; }\n"
+             '.zeitmarke        { font-feature-settings: "ss01"; }\n'
+             '.versalsatz       { font-feature-settings: "case"; text-transform: uppercase; }\n')
+    os.makedirs(os.path.join(WURZEL, "css"), exist_ok=True)
+    with open(os.path.join(WURZEL, "css", "fonts.css"), "w") as f:
+        f.write("\n".join(z))
+
+
 # ------------------------------------------------------------------ 4. Ablauf
 def main():
-    ap = argparse.ArgumentParser(description="Baut Moritz Pulse, Moritz Sans und Moritz Sans-Cursive.")
+    ap = argparse.ArgumentParser(description="Baut %s, %s und %s." % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME))
     ap.add_argument("--nur", choices=REIHENFOLGE, action="append")
     ap.add_argument("--ohne-vorschau", action="store_true")
     ap.add_argument("--ohne-pruefung", action="store_true")
@@ -201,11 +246,18 @@ def main():
     arten = a.nur or REIHENFOLGE
     os.environ["SOURCE_DATE_EPOCH"] = ZEITSTEMPEL
     t0 = time.time()
+    if not a.nur:
+        # Vollbau: alte Font-Dateien entfernen (zum Beispiel nach einer Umbenennung)
+        for unter in ("ttf", "variable", "webfonts"):
+            ordner = os.path.join(WURZEL, "fonts", unter)
+            if os.path.exists(ordner):
+                shutil.rmtree(ordner)
     for art in arten:
         ds, glyphen, kerndaten = quellen(art)
         aus = baue_fonts(art, ds)
         nachbearbeitung.alles(art, aus, hinting=not a.ohne_hinting)
     magisk_paket()
+    css_schreiben()
     if not a.ohne_vorschau:
         import specimen
         specimen.main(arten)

@@ -649,17 +649,16 @@ def _zero(P, y0=0.0, H=None):
 def _one(P, y0=0.0, H=None):
     g = G(P); W = P.w(9.5); H = H or P.cap; Rr = W - P.hx
     g.strich(Pfad(Rr, y0).v(y0 + H))
-    # Fahne: schräger Strich, dessen Oberkante an der Stammmitte die Höhe erreicht;
-    # beide Enden senkrecht geschnitten
+    # Fahne: schräger Strich mit flacher Oberkante, die rechts mit dem Stamm abschließt;
+    # das linke Ende ist senkrecht geschnitten
     import math
     st = P.stift_d
     wi = math.radians(32)
     dx, dy = -math.cos(wi), -math.sin(wi)
-    hd = st.staerke((dx, dy)) / 2.0
-    ax, ay = Rr - math.sin(wi) * hd, y0 + H - math.cos(wi) * hd      # Punkt der Mittellinie unter (Rr, H)
-    t0 = (Rr - ax) / dx
-    t1 = (0 - ax) / dx
-    g.strich(Pfad(ax + dx * t0, ay + dy * t0).linie(ax + dx * t1, ay + dy * t1), st, a=SENKRECHT, e=SENKRECHT)
+    hh = st.staerke((dx, dy)) / 2.0 / math.sin(wi)
+    px = Rr + P.hx - hh
+    t1 = (0 - px) / dx
+    g.strich(Pfad(px, y0 + H).linie(px + dx * t1, y0 + H + dy * t1), st, a=WAAGERECHT, e=SENKRECHT)
     return g.fertig(P.so, W, P.sg)
 
 

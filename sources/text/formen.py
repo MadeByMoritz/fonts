@@ -1,5 +1,5 @@
 # Author: Moritz
-# Moritz Sans (Text): Parameter und Rezepte der Buchstaben und Ziffern.
+# Moritz Beat (Text): Parameter und Rezepte der Buchstaben und Ziffern.
 # Baukasten: Skelettlinien aus Geraden und leicht eckig gespannten Bögen
 # (Superellipse statt Kreis), elliptischer Stift mit etwas dünneren Waagerechten,
 # weich gerundete Strichenden, ausgedünnte Anschlüsse der Bögen an die Stämme.

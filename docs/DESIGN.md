@@ -4,7 +4,7 @@ Entwurfsentscheidungen, Maße und Abweichungen vom Auftrag. Alle Zahlen in Einhe
 
 ## Gemeinsame Metriken
 
-| Maß | Moritz Pulse | Moritz Sans | Moritz Sans-Cursive |
+| Maß | Moritz Pulse | Moritz Beat | Moritz Beat-Cursive |
 |---|---:|---:|---:|
 | Versalhöhe | 700 | 700 | 700 |
 | x-Höhe | 525 | 520 | 520 |
@@ -27,8 +27,8 @@ Jede Form ist ein Skelett aus Geraden und Bögen. Ein elliptischer Stift zieht e
 Weitere Mittel:
 
 - **Stärkefaktor je Knoten**: Bögen beginnen im Stamm ausgedünnt (Text: Faktor 0,90 im ExtraLight bis 0,58 im Bold), damit die Anschlüsse in fetten Schnitten nicht zulaufen.
-- **Kappen**: Strichenden sind stumpf; die Schnittrichtung ist wählbar (Schrägen enden waagerecht). In Moritz Sans sind die beiden Ecken jedes Strichendes leicht gerundet (Radius 5 bis 17).
-- **Überhang**: Rundungen in Moritz Sans ragen 9 bis 12 Einheiten über Grundlinie und x-Höhe hinaus.
+- **Kappen**: Strichenden sind stumpf; die Schnittrichtung ist wählbar (Schrägen enden waagerecht). In Moritz Beat sind die beiden Ecken jedes Strichendes leicht gerundet (Radius 5 bis 17).
+- **Überhang**: Rundungen in Moritz Beat ragen 9 bis 12 Einheiten über Grundlinie und x-Höhe hinaus.
 - **Dreistöckige Kleinbuchstaben** der Display (a, e, s) bekommen im Black dünnere Balken, damit zwei Innenräume von je mindestens 58 Einheiten bleiben.
 - **Mittelbalken** (A, B, E, H, 8) sind in den fetten Schnitten bis 14 % dünner als die Außenbalken.
 - **Schrägen** sind bis 10 % dünner als Stämme.
@@ -51,14 +51,14 @@ Entscheidungen:
 - **Versalien**: M, O, R, I, T, Z, L, A, B, S folgen der Wortmarke. A und M sind beide Bögen; A trägt den Querbalken, M den kurzen Mittelstamm und ist breiter.
 - **K und k** haben geknickte Arme (waagerecht, 45 Grad, senkrecht) wie das Bein des R. Von Moritz so bestätigt.
 - **Kleinbuchstaben**: n, h, m, u, b, d, p, q haben an der Stammseite eine spitze, an der anderen Seite eine runde Ecke – wie R, P und B der Wortmarke. a ist zweistöckig, g einstöckig mit geradem Abstrich und Haken.
-- **Ziffern**: Die 0 ist schmaler als das O und hat einen sehr großen Eckradius (Pillenform). Die 1 hat eine schräge Fahne, die 2 und die 7 eine Schräge, die 4 ist oben offen, die 5 hat links oben eine spitze Ecke.
+- **Ziffern**: Die 0 ist schmaler als das O und hat einen sehr großen Eckradius (Pillenform). Die 1 hat eine schräge Fahne mit flacher Oberkante, die 2 und die 7 eine Schräge, die 4 ist oben offen, die 5 hat links oben eine spitze Ecke.
 - **Unterscheidung**: O breit mit kleinem Radius, 0 schmal mit großem Radius, D mit spitzen Ecken links und großem Radius rechts, Q mit Schrägstrich. B mit gerader linker Kante, 8 aus zwei Ringen mit Taille. I ist ein reiner Stamm, l hat unten einen Bogen nach rechts, 1 die Fahne. S ist rundum gerundet, 5 hat die spitze Ecke.
 - **Punkte** sind Quadrate mit leicht gerundeten Ecken, Komma und Anführungszeichen schräge Striche.
 - **&** ist als Et-Form konstruiert (oben ein offener Bogen, unten ein Bauch, dessen Stamm den Mittelbalken kreuzt), damit es ohne spitze Winkel in den Baukasten passt.
 - **@** ist ein Kreisring mit dem kleinen a der Display.
 - **ss01** ersetzt O (und alle Akzent-O) durch das O mit Zeitmarke.
 
-Abweichungen von der Wortmarke im Bold („MORITZLABS"):
+Abweichungen von der Wortmarke im Bold („MORITZLABS“):
 
 - Die waagerechten Balken sind 117 statt 126 stark (optischer Ausgleich), die Mittelbalken von A und B noch etwas dünner.
 - Die Buchstabenabstände sind nicht einheitlich 3,4 Rastereinheiten: T, Z und L haben offene Seiten mit kleinerer Vorbreite, dazu kommt Kerning. Das gesetzte Wort ist etwa 3 % schmaler als die Wortmarke.
@@ -67,7 +67,7 @@ Abweichungen von der Wortmarke im Bold („MORITZLABS"):
 
 Das Blatt `specimen/display/logo-abgleich-*.svg` legt Schrift und Wortmarke übereinander.
 
-## Moritz Sans (Text)
+## Moritz Beat (Text)
 
 Grotesk mit leicht eckig gespannten Rundungen: Viertelbögen als kubische Kurven mit Griff-Faktor 0,60 (Kreis: 0,5523). Master bei 200, 400 und 700; Light, Medium und SemiBold sind interpoliert.
 
@@ -89,14 +89,14 @@ Entscheidungen:
 - @: geschlossener Ring mit dem kleinen zweistöckigen a; das a ist auf 64 % verkleinert und hat fast die Strichstärke des Rings.
 - ™: T und M auf 40 % verkleinert, darunter ein Unterstrich. ª, º und № tragen denselben Unterstrich.
 
-## Moritz Sans-Cursive
+## Moritz Beat-Cursive
 
 - Neigung 10 Grad. Geneigt wird das Skelett um die halbe x-Höhe; der Stift zieht danach aus. Die Strichstärken in den Rundungen bleiben dadurch gleichmäßig.
 - Eigene Formen: einstöckiges a; Einlauf von links oben an i, j, m, n, p, r, u; Auslauf nach rechts unten an a, d, h, i, l, m, n, u. Das g bleibt einstöckig und schlicht.
-- Versalien, Ziffern und die übrigen Kleinbuchstaben sind die geneigten Formen von Moritz Sans und behalten deren Vor- und Nachbreiten. Die Ziffern haben exakt dieselben Dickten.
-- Laufweite: Der Testsatz läuft im ExtraLight 0,4 % schmaler, im Regular 0,5 % und im Bold 1,9 % breiter als in Moritz Sans.
-- Neu gezeichnet sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Sans (`sources/cursive/uebernahme.py`).
-- Die Akzente sind die aufrechten Akzente von Moritz Sans; ihre Lage folgt den geneigten Ankern der kursiven Grundbuchstaben.
+- Versalien, Ziffern und die übrigen Kleinbuchstaben sind die geneigten Formen von Moritz Beat und behalten deren Vor- und Nachbreiten. Die Ziffern haben exakt dieselben Dickten.
+- Laufweite: Die beiden Testsätze laufen in allen Gewichten 0,9 bis 1,5 % breiter als in Moritz Beat. Die eigenen kursiven Formen werden mit den Sollwerten von Moritz Beat zugerichtet.
+- Neu gezeichnet sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Beat (`sources/cursive/uebernahme.py`).
+- Die Akzente sind die aufrechten Akzente von Moritz Beat; ihre Lage folgt den geneigten Ankern der kursiven Grundbuchstaben.
 
 ## Zurichtung und Kerning
 
@@ -107,7 +107,9 @@ Eigenes Verfahren in `sources/baukasten/kerning.py`:
 3. **Kerning**: Dasselbe Maß für jedes Paar von Klassen; die Differenz zum Bezug ist der Kerning-Wert. Ein Mindestabstand (40 % des Stammabstands) verhindert Berührungen. Aufweiten wird halbiert, zwischen Satzzeichen ganz unterlassen. Werte unter 14 Einheiten entfallen. Ziffern untereinander und Tabellenziffern bleiben ungekernt.
 4. **Klassen**: Zeichen mit gleichem Seitenprofil teilen eine Klasse; Akzentbuchstaben folgen ihrem Grundbuchstaben, solange der Akzent seitlich nicht herausragt (ï, ĩ und ähnliche bilden eigene Klassen).
 
-In der Kursiven laufen dieselben Schritte über geneigte Buchstaben und aufrechte Satzzeichen; die Übergänge wie `f.`, `r,`, `T:`, `(f)`, `„V` werden damit eigens gemessen.
+In der Kursiven laufen dieselben Schritte über geneigte Buchstaben und aufrechte Satzzeichen. Für die Formanalyse werden geneigte Zeichen aufgerichtet, damit die Neigung nicht als Einbuchtung zählt; der Versatz zwischen einem geneigten Buchstaben und einem aufrechten Satzzeichen geht voll in den Abstand ein. Buchstabenpaare bekommen dadurch dieselben Werte wie in Moritz Beat, die Übergänge wie `f.`, `r,`, `T:`, `(f)`, `„V` eigene (im Regular zum Beispiel `T.` −66 statt −32, `f.` −44 statt 0, `f)` +42 statt 0).
+
+Schrägen wie A und V tragen sehr kleine Vor- und Nachbreiten; das Paar AV braucht in Moritz Beat deshalb keinen eigenen Kerning-Wert.
 
 ## OpenType-Features
 
@@ -122,20 +124,20 @@ In der Kursiven laufen dieselben Schritte über geneigte Buchstaben und aufrecht
 | `zero` | durchgestrichene Null |
 | `frac`, `numr`, `dnom` | Brüche aus Ziffer, Schrägstrich, Ziffer |
 | `sups`, `subs`, `sinf` | hoch- und tiefgestellte Ziffern |
-| `ordn` | a und o nach einer Ziffer werden ª und º; „No." wird № |
+| `ordn` | a und o nach einer Ziffer werden ª und º; „No.“ wird № |
 | `ss01` | nur Moritz Pulse: O mit Zeitmarke |
 
 Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 
 ## Abweichungen vom Auftrag
 
-- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Sans und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
+- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
 - **Mediävalziffern** gibt es nach Rücksprache in allen drei Schriften, nicht nur in der Display.
-- **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen" der Liste mit Umriss.
+- **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
 - **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
-- **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Sans-Cursive" (mit Gewicht „Moritz Sans-Cursive Bold"). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic" bzw. „Bold Italic" (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive", „Bold Cursive", „Light Cursive" und so weiter.
+- **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Beat-Cursive“ (mit Gewicht „Moritz Beat-Cursive Bold“). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic“ bzw. „Bold Italic“ (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive“, „Bold Cursive“, „Light Cursive“ und so weiter.
 - **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2) und `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten).
-- **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten.
+- **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
 - **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
 - **Farben der Kachel 343.im** stammen aus dem Styleguide-Repo (Türkis `#00B8D9`, Koralle `#FF4D3D`), weil der Auftrag keine Werte nennt.

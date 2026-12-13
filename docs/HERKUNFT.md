@@ -1,6 +1,6 @@
 # Herkunft (Clean-Room-Nachweis)
 
-Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Sans und Moritz Sans-Cursive entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
+Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat und Moritz Beat-Cursive entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
 
 ## Erklärung
 
@@ -15,7 +15,7 @@ Die im Auftrag genannten Schriften (die heute in den Marken benutzt werden) dien
 
 ## Einzige Formvorlage
 
-Die MoritzLabs-Wortmarke (eigene Zeichnung von Moritz): zehn Buchstaben M O R I T Z L A B S als Mittellinien auf einem 20er-Raster, Strichstärke 3,6, Eckradius 4, stumpfe Enden, spitze Ecken. Die Pfade stehen im Auftrag und in `scripts/specimen.py` (für das Blatt „Logo-Abgleich"). Aus ihr sind der Baukasten und die zehn Versalien von Moritz Pulse abgeleitet.
+Die MoritzLabs-Wortmarke (eigene Zeichnung von Moritz): zehn Buchstaben M O R I T Z L A B S als Mittellinien auf einem 20er-Raster, Strichstärke 3,6, Eckradius 4, stumpfe Enden, spitze Ecken. Die Pfade stehen im Auftrag und in `scripts/specimen.py` (für das Blatt „Logo-Abgleich“). Aus ihr sind der Baukasten und die zehn Versalien von Moritz Pulse abgeleitet.
 
 ## Wie die Zeichen entstehen
 
@@ -42,7 +42,7 @@ Die UFO-Master in `sources/*/masters` und die Dateien `features.fea` werden bei 
 - **A–Z, a–z, 0–9 und Sonderbuchstaben** (ß, ẞ, Æ, Œ, Ø, Ð, Þ, ŋ, ð, þ, ſ, ĸ, ƒ, &, ?): je ein Rezept in `display/formen.py` bzw. `text/formen.py`. Die Rezepte nennen nur Maße des Schnitts (Versalhöhe, x-Höhe, Stiftstärke, Radien, Breiten) und Punkte des Skeletts.
 - **Akzentbuchstaben**: Komponenten aus Grundbuchstabe und Akzent. Welcher Buchstabe aus welchen Teilen besteht, stammt aus den Unicode-Daten der Python-Standardbibliothek (`unicodedata.decomposition`), nicht aus einer Schrift. Die Lage der Akzente ergibt sich aus selbst gesetzten Ankern.
 - **Satzzeichen, Rechenzeichen, Währung, Pfeile, Oberflächen-Symbole**: Rezepte in `baukasten/zeichen.py`. Währungs- und Kreiszeichen setzen sich aus den eigenen Buchstaben der jeweiligen Familie zusammen (zum Beispiel $ aus S und zwei Strichen, @ aus Ring und kleinem a).
-- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Sans mit um 10 Grad geneigtem Skelett, dazu eigene Formen (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Sans; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
+- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Beat mit um 10 Grad geneigtem Skelett, dazu eigene Formen (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Beat; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
 - **.notdef**: eigenes Kästchen mit Diagonale (`baukasten/zeichen.py`).
 
 ### Was keine Schriftdaten sind
@@ -69,25 +69,26 @@ Alle Werkzeuge sind Open Source und liefern keine Buchstabenformen. Die Versione
 | ttfautohint (ttfautohint-py) | 0.6.1 | Hinting der statischen TTF |
 | uharfbuzz | 0.57.0 | Textsatz für die Vorschauen (Kerning, Features) |
 | resvg (resvg_py) | 0.5.0 | PNG-Fassungen der Vorschau-Blätter |
-| fontbakery | 1.1.0 | Prüfung, Profil „universal" |
+| fontbakery | 1.1.0 | Prüfung, Profil „universal“ |
 | rsvg-convert | 2.60.0 | nur während des Entwurfs zum Ansehen von Zwischenständen, kein Teil des Baus |
 
 ## Entstehung
 
-Die Schriften wurden im Dezember 2026 im Auftrag von Moritz von Claude (Anthropic) als KI-Assistent in einer Arbeitssitzung entworfen und gebaut. Die Formen wurden als Code geschrieben, gerendert, angesehen und nachgebessert. Moritz hat die Richtung beider Familien anhand eines Entwurfsblatts der Kernzeichen freigegeben. Die Namen der Familien hat Moritz festgelegt.
+Die Schriften wurden im Dezember 2026 im Auftrag von Moritz von Claude (Anthropic) als KI-Assistent in einer Arbeitssitzung entworfen und gebaut. Die Formen wurden als Code geschrieben, gerendert, angesehen und nachgebessert. Moritz hat die Richtung beider Familien anhand eines Entwurfsblatts der Kernzeichen freigegeben. Die Namen der Familien hat Moritz festgelegt (zur Umbenennung der Text-Schrift siehe unten).
 
 ## Namensgleichheiten
 
-Im Auftrag genannt: eine kleine Grotesk „Moritz Sans" (Moritz Zimmer, 2015–2016) und mehrere Schriften namens „Pulse". Die Schriften in diesem Repo haben damit nichts zu tun; jene Schriften wurden nicht geöffnet und nicht angesehen.
+Die Text-Schrift hieß bis zum 13.12.2026 „Moritz Sans“. Weil es bereits eine Grotesk dieses Namens gibt (Moritz Zimmer, 2015–2016), hat Moritz sie am 14.12.2026 in „Moritz Beat“ umbenannt; die Kursive heißt entsprechend „Moritz Beat-Cursive“. An den Formen hat sich dabei nichts geändert. Die Schrift von Moritz Zimmer wurde nie geöffnet oder angesehen.
 
-Eine Websuche am 13.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien oder Schriftbilder geöffnet) ergab:
+Websuche am 13. und 14.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien oder Schriftbilder geöffnet):
 
 | Name | Befund |
 |---|---|
 | Moritz Pulse | keine Schrift dieses Namens gefunden |
-| Moritz Sans | „Moritz Sans" von Moritz Zimmer (2015–2016) – die im Auftrag genannte Schrift. Ähnlich klingend: „Mauritz Sans" (Måns Grebäck) und „Morris Sans" (Linotype) |
-| Moritz | eine Schrift namens „Moritz" bei Solotype (Dan X. Solo) |
-| Pulse | mehrere Schriften: „Pulse" und „Pulse Rounded" (Cappello Designs), „Pulse JP" (jpFonts), eine „Pulse" bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface" (HipFonts), „PulseDemo" |
-| Moritz Sans-Cursive | keine Schrift dieses Namens gefunden; es gibt „Cursive Sans" (Wojciech Kalinowski) mit umgekehrter Wortfolge |
+| Moritz Beat | keine Schrift dieses Namens gefunden |
+| Moritz Beat-Cursive | keine Schrift dieses Namens gefunden |
+| Moritz | eine Schrift namens „Moritz“ bei Solotype (Dan X. Solo) |
+| Pulse | mehrere Schriften: „Pulse“ und „Pulse Rounded“ (Cappello Designs), „Pulse JP“ (jpFonts), eine „Pulse“ bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface“ (HipFonts), „PulseDemo“ |
+| Beat | mehrere Schriften: „Beat“ (MADType), „EF Beat“ (Elsner+Flake), „Square Beat“ (Hanoded) |
 
-Ob einer dieser Namen als Marke eingetragen ist, wurde nicht geprüft.
+Die Schriften in diesem Repo haben mit keiner der genannten zu tun. Ob einer dieser Namen als Marke eingetragen ist, wurde nicht geprüft.

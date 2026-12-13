@@ -44,7 +44,9 @@ def kerning(fam, gewicht):
         mod = importlib.import_module(("cursive" if fam == "cursive" else fam) + ".formen")
         gls = [glyphen(fam, w) for w in mod.MASTER]
         Ps = [mod.Param(w) for w in mod.MASTER]
-        gruppen, kern, werte, vertreter = F.kerning_berechnen(mod, gls, Ps)
+        bau = familie(fam)
+        soll = bau.soll(mod.MASTER) if hasattr(bau, "soll") else None
+        gruppen, kern, werte, vertreter = F.kerning_berechnen(mod, gls, Ps, soll)
         _kern[fam] = (mod.MASTER, werte, vertreter)
     master, werte, vertreter = _kern[fam]
     if gewicht not in master:

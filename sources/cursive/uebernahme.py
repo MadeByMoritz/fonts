@@ -1,6 +1,6 @@
 # Author: Moritz
 # Übernahme-Liste der Kursiven: Welche Zeichen neu gezeichnet werden und welche
-# eins zu eins (Umriss und Dickte) aus dem gleich schweren Schnitt von Moritz Sans
+# eins zu eins (Umriss und Dickte) aus dem gleich schweren Schnitt von Moritz Beat
 # stammen. Regel nach Auftrag Abschnitt 5a: neu gezeichnet werden A–Z, a–z, 0–9
 # und alle Akzent- und Sonderbuchstaben; alles andere wird übernommen.
 from baukasten import zeichensatz

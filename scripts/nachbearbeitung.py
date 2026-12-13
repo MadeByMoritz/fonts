@@ -18,7 +18,6 @@ from fontTools.otlLib.builder import buildStatTable                # noqa: E402
 import config                                                      # noqa: E402
 from baukasten import namen                                        # noqa: E402
 
-DATEI = {"display": "MoritzPulse", "text": "MoritzSans", "cursive": "MoritzSans-Cursive"}
 HINTING_BERICHT = os.path.join(WURZEL, "build", "hinting.txt")
 
 
@@ -173,7 +172,8 @@ def alles(art, aus, hinting=True):
     for unter in ("ttf", "variable", "webfonts"):
         os.makedirs(os.path.join(WURZEL, "fonts", unter), exist_ok=True)
     # alte Dateien dieser Familie entfernen
-    alt = set(d["datei"] for d in schn) | {DATEI[art] + "[wght]"}
+    stamm = namen.dateistamm(config, art)
+    alt = set(d["datei"] for d in schn) | {stamm + "[wght]"}
     for unter in ("ttf", "variable", "webfonts"):
         ordner = os.path.join(WURZEL, "fonts", unter)
         for f in os.listdir(ordner):
@@ -186,8 +186,8 @@ def alles(art, aus, hinting=True):
                       os.path.join(WURZEL, "fonts", "ttf", d["datei"] + ".ttf"),
                       os.path.join(WURZEL, "fonts", "webfonts", d["datei"] + ".woff2"), hinting)
         bericht.append("%s\t%s" % (d["datei"], "ttfautohint" if ok else "ungehintet"))
-    vf = DATEI[art] + "[wght]"
-    variabel(art, os.path.join(aus, DATEI[art] + "-VF.ttf"), schn,
+    vf = stamm + "[wght]"
+    variabel(art, os.path.join(aus, stamm + "-VF.ttf"), schn,
              os.path.join(WURZEL, "fonts", "variable", vf + ".ttf"),
              os.path.join(WURZEL, "fonts", "webfonts", vf + ".woff2"))
     bericht.append("%s\tungehintet (variabel)" % vf)

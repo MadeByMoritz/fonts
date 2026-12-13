@@ -51,30 +51,52 @@ def _gedehnt(p, steigung=0.8):
 
 
 class Messung:
+    """Seitenprofile aller Glyphen eines Schnitts. Je Glyphe:
+    0/1 rohe Profile links/rechts, 2/3 gedehnte Profile, 4/5 erste/letzte Zeile mit Farbe,
+    6/7 gedehnte Profile der aufgerichteten Form, 8/9 deren äußerste Kanten, 10/11 Neigung."""
+
     def __init__(self, gl, namen):
         self.prof = {}
         for n in namen:
-            l, r = profil(gl[n], gl)
+            g = gl[n]
+            l, r = profil(g, gl)
             belegt = [i for i, v in enumerate(l) if v is not None]
             if not belegt:
                 continue
-            self.prof[n] = (l, r, _gedehnt(l), _gedehnt(r), belegt[0], belegt[-1])
+            # Geneigte Zeichen (Kursive) werden für die Formanalyse aufgerichtet, damit die
+            # Neigung nicht als Einbuchtung zählt
+            tan, y0 = getattr(g, "tan", 0.0), getattr(g, "y0", 0.0)
+            if g.komp and not g.konturen:
+                # Verbundzeichen erben die Neigung ihres ersten Bausteins
+                b = gl[g.komp[0][0]]
+                tan, y0 = getattr(b, "tan", 0.0), getattr(b, "y0", 0.0)
+            if tan:
+                la = [None if v is None else v - (Y0 + i * DY - y0) * tan for i, v in enumerate(l)]
+                ra = [None if v is None else v + (Y0 + i * DY - y0) * tan for i, v in enumerate(r)]
+            else:
+                la, ra = l, r
+            self.prof[n] = (l, r, _gedehnt(l), _gedehnt(r), belegt[0], belegt[-1],
+                            _gedehnt(la), _gedehnt(ra),
+                            min(v for v in la if v is not None), min(v for v in ra if v is not None), tan, y0)
 
     def teile(self, a, b, tiefe):
-        """(Summe der Kantenabstände, mittlere Einbuchtung) des Paars im gemeinsamen
-        Höhenbereich. Grundlage sind die gedehnten Profile: Einbuchtungen zählen nur,
-        soweit sie nach oben oder unten offen sind, und höchstens bis 'tiefe'."""
-        la, ra, lae, rae, a0, a1 = self.prof[a]
-        lb, rb, lbe, rbe, b0, b1 = self.prof[b]
-        i0, i1 = max(a0, b0), min(a1, b1)
+        """(mittlerer Kantenabstand, mittlere Einbuchtung) des Paars im gemeinsamen
+        Höhenbereich. Einbuchtungen zählen nur, soweit sie nach oben oder unten offen
+        sind (gedehnte Profile), und höchstens bis 'tiefe'. Bei unterschiedlich
+        geneigten Nachbarn (kursiver Buchstabe neben aufrechtem Satzzeichen) geht der
+        Versatz durch die Neigung voll in den Kantenabstand ein."""
+        A, B = self.prof[a], self.prof[b]
+        i0, i1 = max(A[4], B[4]), min(A[5], B[5])
         if i1 - i0 < 2:
             return None
-        ea = min(v for v in ra if v is not None)
-        eb = min(v for v in lb if v is not None)
-        summe = 0.0
+        ea, eb = A[9], B[8]
+        ein = versatz = 0.0
         for i in range(i0, i1 + 1):
-            summe += min(rae[i] - ea, tiefe) + min(lbe[i] - eb, tiefe)
-        return ea + eb, summe / (i1 - i0 + 1)
+            y = Y0 + i * DY
+            ein += min(A[7][i] - ea, tiefe) + min(B[6][i] - eb, tiefe)
+            versatz += B[10] * (y - B[11]) - A[10] * (y - A[11])
+        n = i1 - i0 + 1
+        return ea + eb + versatz / n, ein / n
 
     def soll(self, gerade, f, tiefe):
         """Sollwert: Zwischenraum zweier gerader Stämme (n-n bzw. H-H)."""
@@ -170,27 +192,40 @@ def anwenden(g, dl, dr):
     g.breite += dl + dr
 
 
-def zurichten(gl, P, regeln, art, nur=None):
+def sollwerte(gl, P, regeln):
+    """Sollwerte eines Schnitts: Zwischenraum n-n (Kleinbuchstaben) und H-H (Versalien)."""
+    m = Messung(gl, ["n", "H"])
+    t = regeln.tiefe * 2 * P.sg
+    return m.soll("n", regeln.f, t), m.soll("H", regeln.f, t)
+
+
+def zurichten(gl, P, regeln, art, nur=None, soll=None, links=("n", "o"), rechts=("n", "o")):
     """Gleicht die Vor- und Nachbreiten der Buchstaben und Ziffern an die Bezugszeichen
     an (n und o für Kleinbuchstaben, H und O für Versalien und Ziffern): Jede Seite wird
     so verschoben, dass sie neben den Bezugszeichen im Mittel keinen Ausgleich braucht.
     Die Korrektur ist begrenzt; den Rest übernimmt das Kerning.
-    nur: nur diese Glyphen anpassen (die übrigen dienen als Umgebung)."""
+    nur: nur diese Glyphen anpassen (die übrigen dienen als Umgebung).
+    soll: fremde Sollwerte (klein, groß) – die Kursive übernimmt die der aufrechten Schrift.
+    links/rechts: Bezugszeichen der Kleinbuchstaben, die links bzw. rechts daneben stehen."""
     namen = [n for n in gl if art.get(n) in ("V", "k", "z") and gl[n].konturen]
     m = Messung(gl, namen)
     t = regeln.tiefe * 2 * P.sg
-    s_klein = m.soll("n", regeln.f, t)
-    s_gross = m.soll("H", regeln.f, t)
+    if soll:
+        s_klein, s_gross = soll
+    else:
+        s_klein = m.soll("n", regeln.f, t)
+        s_gross = m.soll("H", regeln.f, t)
     bericht = {}
+    fest = set(links) | set(rechts) | {"H", "O"}
     grenze_minus, grenze_plus = -0.32 * P.sg, 0.5 * P.sg
     for n in namen:
-        if n in ("n", "o", "H", "O") or n not in m.prof:
+        if n in fest or n not in m.prof:
             continue
         if nur is not None and n not in nur:
             continue
-        refs = ("n", "o") if art[n] == "k" else ("H", "O")
-        dl = sum(_wert(m, P, regeln, r, n, art, s_klein, s_gross) for r in refs) / 2.0
-        dr = sum(_wert(m, P, regeln, n, r, art, s_klein, s_gross) for r in refs) / 2.0
+        rl, rr = (links, rechts) if art[n] == "k" else (("H", "O"), ("H", "O"))
+        dl = sum(_wert(m, P, regeln, r, n, art, s_klein, s_gross) for r in rl) / float(len(rl))
+        dr = sum(_wert(m, P, regeln, n, r, art, s_klein, s_gross) for r in rr) / float(len(rr))
         dl = max(grenze_minus, min(grenze_plus, 0.8 * dl))
         dr = max(grenze_minus, min(grenze_plus, 0.8 * dr))
         anwenden(gl[n], dl, dr)
@@ -198,7 +233,7 @@ def zurichten(gl, P, regeln, art, nur=None):
     return bericht
 
 
-def berechne(master_gl, master_P, namen, art, regeln):
+def berechne(master_gl, master_P, namen, art, regeln, soll_fremd=None):
     """Klassenbasiertes Kerning über alle Master.
     art: Glyphenname -> 'V' Versalie, 'k' Kleinbuchstabe, 'z' Ziffer, 's' Satzzeichen.
     Liefert (gruppen, [kerning je Master], [rohe Werte je Master], vertreter)."""
@@ -219,6 +254,8 @@ def berechne(master_gl, master_P, namen, art, regeln):
     for m, P in zip(messungen, master_P):
         t = regeln.tiefe * 2 * P.sg
         soll.append((m.soll("n", regeln.f, t), m.soll("H", regeln.f, t)))
+    if soll_fremd:
+        soll = list(soll_fremd)
     werte = [dict() for _ in master_gl]
     for a in k1:
         for b in k2:

@@ -1,10 +1,10 @@
 # Author: Moritz
-# Moritz Sans-Cursive: die kursive Begleitschrift zu Moritz Sans.
-# Neu gezeichnet werden nur Buchstaben und Ziffern. Die Rezepte von Moritz Sans
+# Moritz Beat-Cursive: die kursive Begleitschrift zu Moritz Beat.
+# Neu gezeichnet werden nur Buchstaben und Ziffern. Die Rezepte von Moritz Beat
 # werden mit geneigtem Skelett ausgezogen (so bleiben die Strichstärken in den
 # Rundungen gleichmäßig); dazu kommen eigene kursive Formen: einstöckiges a,
 # Einläufe und Ausläufe an a, d, h, i, j, l, m, n, r, u.
-# Alles andere wird unverändert aus Moritz Sans übernommen (siehe uebernahme.py).
+# Alles andere wird unverändert aus Moritz Beat übernommen (siehe uebernahme.py).
 import math
 
 from baukasten.geometrie import Pfad, Stift
@@ -20,7 +20,7 @@ INSTANZEN = T.INSTANZEN
 
 
 class Param(T.Param):
-    """Maße wie Moritz Sans; die Kleinbuchstaben laufen etwas schmaler, damit die
+    """Maße wie Moritz Beat; die Kleinbuchstaben laufen etwas schmaler, damit die
     Ein- und Ausläufe die Laufweite nicht vergrößern."""
 
     def __init__(self, gewicht, m=1.0, sf=None):
@@ -31,7 +31,7 @@ class Param(T.Param):
         return Param(self.gewicht, m, sf)
 
 
-R = Rezepte(T.R)       # Ausgangspunkt: alle Rezepte von Moritz Sans
+R = Rezepte(T.R)       # Ausgangspunkt: alle Rezepte von Moritz Beat
 z = R.z
 G = T.G
 
@@ -102,7 +102,7 @@ def _l(P):
 
 @z("n")
 def _n(P):
-    g = G(P); W = P.w(482); st = P.stift
+    g = G(P); W = P.w(466); st = P.stift
     g.strich(einlauf(P, st.hx, P.xh).v(0))
     p = T.n_bogen(P, 0, W, P.xh, y_fuss=st.hy + P.xh * 0.3)
     auslauf(p, P)
@@ -113,7 +113,7 @@ def _n(P):
 
 @z("h")
 def _h(P):
-    g = G(P); W = P.w(482); st = P.stift
+    g = G(P); W = P.w(466); st = P.stift
     g.strich(Pfad(st.hx, 0).v(P.asc))
     p = T.n_bogen(P, 0, W, P.xh, y_fuss=st.hy + P.xh * 0.3)
     auslauf(p, P)
@@ -124,7 +124,7 @@ def _h(P):
 
 @z("m")
 def _m(P):
-    g = G(P); W = P.w(752); st = P.stift; wb = (W + 2 * st.hx) / 2.0
+    g = G(P); W = P.w(728); st = P.stift; wb = (W + 2 * st.hx) / 2.0
     g.strich(einlauf(P, st.hx, P.xh).v(0))
     g.strich(T.n_bogen(P, 0, wb, P.xh))
     p = T.n_bogen(P, wb - 2 * st.hx, wb, P.xh, y_fuss=st.hy + P.xh * 0.3)
@@ -151,7 +151,7 @@ def _r(P):
 
 @z("u")
 def _u(P):
-    g = G(P); W = P.w(482); st = P.stift
+    g = G(P); W = P.w(466); st = P.stift
     # linker Stamm mit Einlauf, Bogen unten, ausgedünnter Anschluss an den rechten Stamm
     xl, xr = st.hx, W - st.hx
     yb = -P.os + st.hy
@@ -176,7 +176,7 @@ def _bauch_rechts(g, P, W, st):
 @z("a")
 def _a(P):
     """Einstöckiges kursives a: Bauch und Stamm mit Auslauf."""
-    g = G(P); W = P.w(500); st = P.stift
+    g = G(P); W = P.w(484); st = P.stift
     _bauch_rechts(g, P, W, st)
     q = Pfad(W - st.hx, P.xh)
     a = auslauf(q, P)
@@ -188,7 +188,7 @@ def _a(P):
 
 @z("d")
 def _d(P):
-    g = G(P); W = P.w(512); st = P.stift
+    g = G(P); W = P.w(504); st = P.stift
     _bauch_rechts(g, P, W, st)
     q = Pfad(W - st.hx, P.asc)
     auslauf(q, P)
@@ -250,5 +250,5 @@ def _ae(P):
 
 
 # Kleinbuchstaben mit eigener kursiver Form. Nur sie werden eigens zugerichtet; alle
-# anderen Buchstaben und die Ziffern behalten die Vor- und Nachbreiten von Moritz Sans.
+# anderen Buchstaben und die Ziffern behalten die Vor- und Nachbreiten von Moritz Beat.
 EIGENE_FORMEN = ("a", "d", "h", "i", "dotlessi", "j", "uni0237", "l", "m", "n", "p", "r", "u", "ae")

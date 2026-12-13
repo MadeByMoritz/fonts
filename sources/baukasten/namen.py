@@ -7,6 +7,21 @@ def _ohne_leer(s):
     return s.replace(" ", "")
 
 
+def anzeigename(cfg, art):
+    """Name der Schrift, wie er in sources/config.py steht."""
+    return {"display": cfg.DISPLAY_NAME, "text": cfg.TEXT_NAME, "cursive": cfg.CURSIVE_NAME}[art]
+
+
+def dateistamm(cfg, art):
+    """Stamm aller Dateinamen einer Schrift: der Name ohne Leerzeichen."""
+    return _ohne_leer(anzeigename(cfg, art))
+
+
+def variabel_datei(cfg, art):
+    """Dateiname (ohne Endung) des variablen Fonts."""
+    return dateistamm(cfg, art) + "[wght]"
+
+
 def schnitte(cfg, art, instanzen):
     """Liefert je Instanz ein dict mit allen Namen.
     art: 'display', 'text' oder 'cursive'. instanzen: Liste (Stilname, Gewicht)."""
@@ -29,7 +44,7 @@ def schnitte(cfg, art, instanzen):
             d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
             d["sm_stil"] = "bold" if stil == "Bold" else "regular"
         elif not eigene:
-            # kursiver Stil der Familie Moritz Sans, mit Regular und Bold stilverknüpft
+            # kursiver Stil der Familie Moritz Beat, mit Regular und Bold stilverknüpft
             d["typo_familie"] = fam
             d["typo_stil"] = "Cursive" if stil == "Regular" else "%s Cursive" % stil
             d["voll"] = cfg.CURSIVE_NAME if stil == "Regular" else "%s %s" % (cfg.CURSIVE_NAME, stil)
@@ -37,7 +52,7 @@ def schnitte(cfg, art, instanzen):
             d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
             d["sm_stil"] = "bold italic" if stil == "Bold" else "italic"
         else:
-            # eigene Familie Moritz Sans-Cursive ohne Stilverknüpfung zu Moritz Sans
+            # eigene Familie Moritz Beat-Cursive ohne Stilverknüpfung zu Moritz Beat
             d["typo_familie"], d["typo_stil"] = fam, stil
             d["voll"] = fam if stil == "Regular" else "%s %s" % (fam, stil)
             d["ps"] = _ohne_leer(fam) + ("" if stil == "Regular" else stil)

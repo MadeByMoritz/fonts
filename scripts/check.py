@@ -27,7 +27,7 @@ from baukasten import zeichensatz, namen                         # noqa: E402
 ARTEN = ("display", "text", "cursive")
 TTF = os.path.join(WURZEL, "fonts", "ttf")
 VAR = os.path.join(WURZEL, "fonts", "variable")
-VF_DATEI = {"display": "MoritzPulse[wght]", "text": "MoritzSans[wght]", "cursive": "MoritzSans-Cursive[wght]"}
+VF_DATEI = {art: namen.variabel_datei(config, art) for art in ARTEN}
 FB_JSON = os.path.join(WURZEL, "build", "fontbakery.json")
 # verdichtetes Ergebnis des letzten fontbakery-Laufs; liegt im Repo, damit PRUEFUNG.md
 # auch ohne neuen fontbakery-Lauf gleich bleibt
@@ -46,7 +46,7 @@ def schnitte():
 
 
 def anzeigename(art):
-    return {"display": config.DISPLAY_NAME, "text": config.TEXT_NAME, "cursive": config.CURSIVE_NAME}[art]
+    return namen.anzeigename(config, art)
 
 
 def umriss(font, gs, name):
@@ -179,7 +179,7 @@ def pruefe(bericht):
     bericht.punkt("Zeichensatz: alle %d Codepunkte in jedem Schnitt, ohne Umriss nur die Leerzeichen" % len(zeichensatz.ALLE),
                   not fehler, fehler)
 
-    # 2. Kursive: alles außer Buchstaben und Ziffern identisch mit Moritz Sans
+    # 2. Kursive: alles außer Buchstaben und Ziffern identisch mit der Text-Schrift
     fehler = []
     gezaehlt = 0
     for d in schn["cursive"]:
@@ -202,7 +202,7 @@ def pruefe(bericht):
         if not zeichensatz.ist_buchstabe_oder_ziffer(cp):
             if fc["hmtx"][cc[cp]][0] != ft["hmtx"][ct[cp]][0] or umriss(fc, gc, cc[cp]) != umriss(ft, gt, ct[cp]):
                 fehler.append("variabel U+%04X weicht ab" % cp)
-    bericht.punkt("Kursive: Satzzeichen und Symbole in Umriss und Dickte identisch mit Moritz Sans (%d Vergleiche)" % gezaehlt,
+    bericht.punkt("Kursive: Satzzeichen und Symbole in Umriss und Dickte identisch mit %s (%d Vergleiche)" % (config.TEXT_NAME, gezaehlt),
                   not fehler, fehler)
 
     # 3. Master kompatibel, variable Fonts gebaut
@@ -303,6 +303,102 @@ def pruefe(bericht):
     bericht.punkt("OpenType-Features vorhanden (kern, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display)",
                   not fehler, fehler)
 
+    # 6b. Features wirken: mit HarfBuzz gesetzt, Ergebnis geprüft
+    fehler = []
+    import uharfbuzz as hb
+
+    def setze(pfad, text, merkmale=None):
+        with open(pfad, "rb") as fh:
+            font = hb.Font(hb.Face(fh.read()))
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(font, buf, merkmale or {})
+        return buf.glyph_infos, buf.glyph_positions
+
+    for (art, stil), f in fonts.items():
+        pfad = f.reader.file.name
+        folge = f.getGlyphOrder()
+        cmap = f.getBestCmap()
+        wer = "%s %s" % (art, stil)
+
+        def namen_von(text, merkmale=None):
+            return [folge[i.codepoint] for i in setze(pfad, text, merkmale)[0]]
+
+        erwartet = [
+            ("zero", "0", {"zero": True}, ["zero.zero"]),
+            ("onum", "0123456789", {"onum": True}, [z_ + ".osf" for z_ in ("zero one two three four five six seven eight nine").split()]),
+            ("tnum", "1", {"tnum": True}, ["one.tf"]),
+            ("onum+tnum", "3", {"onum": True, "tnum": True}, ["three.osf.tf"]),
+            ("onum+tnum+zero", "0", {"onum": True, "tnum": True, "zero": True}, ["zero.zero.osf.tf"]),
+            ("frac", "1/2", {"frac": True}, ["one.numr", "fraction", "two.dnom"]),
+            ("frac", "3/45", {"frac": True}, ["three.numr", "fraction", "four.dnom", "five.dnom"]),
+            ("sups", "2", {"sups": True}, [cmap[0xB2]]),
+            ("subs", "2", {"subs": True}, [cmap[0x2082]]),
+            ("case", "(-)", {"case": True}, ["parenleft.case", "hyphen.case", "parenright.case"]),
+            ("ordn", "1a 2o", {"ordn": True}, ["one", "ordfeminine", "space", "two", "ordmasculine"]),
+            ("ordn", "No.", {"ordn": True}, [cmap[0x2116]]),
+            # Buchstaben ohne fertiges Akzentzeichen, damit HarfBuzz nicht vorab zusammensetzt
+            ("ccmp", "j\u0301", None, ["uni0237", "acutecomb"]),
+            ("ccmp", "X\u0301", None, ["X", "acutecomb.case"]),
+        ]
+        if art == "display":
+            erwartet.append(("ss01", "OÖ", {"ss01": True}, ["O.ss01", "Odieresis.ss01"]))
+        for feat, text, merkmale, soll in erwartet:
+            ist = namen_von(text, merkmale)
+            if ist != soll:
+                fehler.append("%s: %s auf „%s“ ergibt %s statt %s" % (wer, feat, text, ist, soll))
+        # Tabellenziffern: alle gleich breit
+        _, pos = setze(pfad, "0123456789", {"tnum": True})
+        if len(set(p_.x_advance for p_ in pos)) != 1:
+            fehler.append("%s: Tabellenziffern sind nicht gleich breit" % wer)
+        # Kerning: Paare, die in jeder der drei Schriften ausgeglichen sein müssen.
+        # (AV gehört nicht dazu: Die Schrägen stehen schon über ihre Vor- und Nachbreiten eng.)
+        for paar in ("To", "T.", "r,"):
+            _, pos = setze(pfad, paar)
+            ohne = sum(f["hmtx"][cmap[ord(c)]][0] for c in paar)
+            if sum(p_.x_advance for p_ in pos) >= ohne:
+                fehler.append("%s: kein Kerning bei %s" % (wer, paar))
+        # Akzentpositionierung: der Akzent sitzt über dem Buchstaben, nicht dahinter
+        _, pos = setze(pfad, "x\u0301")
+        if not (len(pos) == 2 and pos[1].x_advance == 0 and pos[1].x_offset < 0):
+            fehler.append("%s: kombinierender Akzent wird nicht positioniert" % wer)
+    bericht.punkt("Features wirken (mit HarfBuzz gesetzt): Ziffernvarianten, Brüche, Hoch-/Tiefstellung, case, ordn, ccmp, ss01, Kerning, Akzente",
+                  not fehler, fehler)
+
+    # 6c. Variable Fonts stimmen an den benannten Instanzen mit den statischen Schnitten überein
+    fehler = []
+    from fontTools.varLib import instancer
+    for art in ARTEN:
+        for d in schn[art]:
+            vf = TTFont(os.path.join(VAR, VF_DATEI[art] + ".ttf"))
+            inst = instancer.instantiateVariableFont(vf, {"wght": d["gewicht"]})
+            st = fonts[(art, d["stil"])]
+            if inst.getGlyphOrder() != st.getGlyphOrder():
+                fehler.append("%s: Glyphenfolge weicht ab" % d["datei"])
+                continue
+            ab = [g for g in st.getGlyphOrder() if abs(inst["hmtx"][g][0] - st["hmtx"][g][0]) > 1]
+            if ab:
+                fehler.append("%s: Dickten weichen ab bei %s" % (d["datei"], ", ".join(ab[:8])))
+            if inst.getBestCmap() != st.getBestCmap():
+                fehler.append("%s: Zeichenzuordnung weicht ab" % d["datei"])
+    bericht.punkt("Variable Fonts ergeben an allen benannten Instanzen dieselben Dickten und Zuordnungen wie die statischen Schnitte",
+                  not fehler, fehler)
+
+    # 6d. Webfonts: jede WOFF2-Datei lässt sich lesen und entspricht ihrer TTF
+    fehler = []
+    web = os.path.join(WURZEL, "fonts", "webfonts")
+    for (art, stil), f in fonts.items():
+        name = os.path.splitext(os.path.basename(f.reader.file.name))[0]
+        pw = os.path.join(web, name + ".woff2")
+        if not os.path.exists(pw):
+            fehler.append("%s.woff2 fehlt" % name)
+            continue
+        w = TTFont(pw)
+        if w.getBestCmap() != f.getBestCmap() or w.getGlyphOrder() != f.getGlyphOrder():
+            fehler.append("%s.woff2 weicht von der TTF ab" % name)
+    bericht.punkt("Webfonts: zu jeder TTF gibt es eine lesbare WOFF2 mit gleichem Inhalt", not fehler, fehler)
+
     # 7. Unterscheidungspaare
     fehler = []
     tabelle = []
@@ -359,7 +455,7 @@ def zeichen_md(fonts, schn):
     z.append("")
     z.append("## Übersicht")
     z.append("")
-    z.append("| Datei | Codepunkte | Glyphen | neu gezeichnet | aus Moritz Sans übernommen |")
+    z.append("| Datei | Codepunkte | Glyphen | neu gezeichnet | aus %s übernommen |" % config.TEXT_NAME)
     z.append("|---|---:|---:|---:|---:|")
     for art in ARTEN:
         eintraege = [(d["datei"], fonts[(art, d["stil"])]) for d in schn[art]] + [(VF_DATEI[art], fonts[(art, "variabel")])]
@@ -373,12 +469,12 @@ def zeichen_md(fonts, schn):
                 z.append("| `%s.ttf` | %d | %d | %d | – |" % (datei, len(cmap), len(folge), len(folge)))
     z.append("")
     z.append("In der Kursiven sind neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und "
-             "Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von Moritz Sans.")
+             "Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von %s." % config.TEXT_NAME)
     z.append("")
     z.append("## Codepunkte je Familie und Schnitt")
     z.append("")
     z.append("Spalten: P = %s, S = %s, C = %s; dahinter das Gewicht. `x` = vorhanden, `n` = in der Kursiven neu gezeichnet, "
-             "`ü` = in der Kursiven aus Moritz Sans übernommen, `–` = fehlt." % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME))
+             "`ü` = in der Kursiven aus %s übernommen, `–` = fehlt." % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.TEXT_NAME))
     z.append("")
     spalten = []
     for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C")):
@@ -431,13 +527,17 @@ def zeichen_md(fonts, schn):
 # ------------------------------------------------------------------ fontbakery
 def fontbakery_gruppen():
     """Jede Gruppe ist für fontbakery eine Familie: statische und variable Fonts getrennt."""
-    st = lambda muster: sorted(glob.glob(os.path.join(TTF, muster)))
-    va = lambda name: [os.path.join(VAR, name + ".ttf")]
-    return [("Moritz Pulse, statisch", st("MoritzPulse-*.ttf")),
-            ("Moritz Pulse, variabel", va("MoritzPulse[wght]")),
-            ("Moritz Sans mit Cursive, statisch", st("MoritzSans-*.ttf")),
-            ("Moritz Sans, variabel", va("MoritzSans[wght]")),
-            ("Moritz Sans-Cursive, variabel", va("MoritzSans-Cursive[wght]"))]
+    schn = schnitte()
+    st = lambda art: [os.path.join(TTF, d["datei"] + ".ttf") for d in schn[art]]
+    va = lambda art: [os.path.join(VAR, VF_DATEI[art] + ".ttf")]
+    D, T, C = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME
+    gruppen = [("%s, statisch" % D, st("display")), ("%s, variabel" % D, va("display"))]
+    if config.CURSIVE_EIGENE_FAMILIE:
+        gruppen += [("%s, statisch" % T, st("text")), ("%s, statisch" % C, st("cursive"))]
+    else:
+        gruppen += [("%s mit Cursive, statisch" % T, sorted(st("text") + st("cursive")))]
+    gruppen += [("%s, variabel" % T, va("text")), ("%s, variabel" % C, va("cursive"))]
+    return gruppen
 
 
 def fontbakery():

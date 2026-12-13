@@ -1,7 +1,7 @@
 # Author: Moritz
-# Moritz Sans-Cursive: baut alle Glyphen eines Gewichts.
+# Moritz Beat-Cursive: baut alle Glyphen eines Gewichts.
 # Buchstaben und Ziffern entstehen aus den kursiven Rezepten; alle übrigen Glyphen
-# werden als dieselben Objekte aus Moritz Sans übernommen (Umriss und Dickte gleich).
+# werden als dieselben Objekte aus Moritz Beat übernommen (Umriss und Dickte gleich).
 from baukasten import familie, akzente, kerning, zeichensatz
 from baukasten.familie import ZIFFERN, MEDIAEVAL_KLEIN, MEDIAEVAL_TIEF, MEDIAEVAL_HOCH, _rufe, _verweis, _reihe
 from text import bau as textbau
@@ -22,18 +22,22 @@ def baue(gewicht):
     for name, f in rez.items():
         if uebernahme.neu_gezeichnet(name) and "." not in name:
             gl[name] = _rufe(f, P, rez)
-    # Zurichtung: wie in Moritz Sans (gleiche Dickten, auch der Ziffern); nur die eigenen
+    # Zurichtung: wie in Moritz Beat (gleiche Dickten, auch der Ziffern); nur die eigenen
     # kursiven Formen werden neu gegen ihre Umgebung abgeglichen
     regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
     for name, (dl, dr) in text_bericht.items():
         if name in gl and name not in formen.EIGENE_FORMEN:
             kerning.anwenden(gl[name], dl, dr)
-    kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl), nur=[n for n in formen.EIGENE_FORMEN if n != "n"])
-    # Ziffern: exakt die Dickten von Moritz Sans
+    # Sollwerte stammen aus Moritz Beat; Bezug sind Buchstaben, die deren Zurichtung tragen
+    # (q und b mit geradem Stamm, o als Rundung)
+    kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl), nur=list(formen.EIGENE_FORMEN),
+                      soll=kerning.sollwerte(text, textformen.Param(gewicht), regeln),
+                      links=("q", "o"), rechts=("b", "o"))
+    # Ziffern: exakt die Dickten von Moritz Beat
     for zn in ZIFFERN:
         d = text[zn].breite - gl[zn].breite
         kerning.anwenden(gl[zn], d / 2.0, d / 2.0)
-    # 2. Akzente und alle übrigen Zeichen aus Moritz Sans übernehmen
+    # 2. Akzente und alle übrigen Zeichen aus Moritz Beat übernehmen
     for name, g in text.items():
         if not uebernahme.neu_gezeichnet(name):
             gl[name] = g
@@ -69,7 +73,7 @@ def baue(gewicht):
     for zn in ZIFFERN + ["zero.zero"]:
         for suf in ("", ".osf"):
             b = gl[zn + suf]
-            # Ziffern behalten die Dickten von Moritz Sans
+            # Ziffern behalten die Dickten von Moritz Beat
             gl[zn + suf + ".tf"] = _verweis(P, gl, zn + suf, (P.tab - b.breite) / 2.0, 0, breite=P.tab)
     # 5. Kontrolle: Kein übernommenes Zeichen darf auf ein neu gezeichnetes verweisen
     for name, g in gl.items():
@@ -79,3 +83,9 @@ def baue(gewicht):
     fehlend = [n for n in text if n not in gl and not n.endswith(".ss01")]
     assert not fehlend, fehlend
     return gl
+
+
+def soll(gewichte):
+    """Sollwerte des Kernings je Master: dieselben wie in der aufrechten Schrift."""
+    regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
+    return [kerning.sollwerte(textbau.baue(w), textformen.Param(w), regeln) for w in gewichte]

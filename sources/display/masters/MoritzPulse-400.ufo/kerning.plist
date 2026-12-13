@@ -67,7 +67,7 @@
       <key>ocircumflex</key>
       <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-16</integer>
       <key>parenleft.case</key>
@@ -283,7 +283,7 @@
       <key>ocircumflex</key>
       <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-22</integer>
       <key>parenleft.case</key>
@@ -532,8 +532,10 @@
       <integer>-20</integer>
       <key>ocircumflex</key>
       <integer>-18</integer>
+      <key>one</key>
+      <integer>0</integer>
       <key>one.osf</key>
-      <integer>-24</integer>
+      <integer>-30</integer>
       <key>oslash</key>
       <integer>-16</integer>
       <key>otilde</key>
@@ -843,9 +845,9 @@
       <key>ocircumflex</key>
       <integer>14</integer>
       <key>one</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>one.osf</key>
-      <integer>20</integer>
+      <integer>16</integer>
       <key>oslash</key>
       <integer>22</integer>
       <key>otilde</key>
@@ -1082,9 +1084,9 @@
       <key>ocircumflex</key>
       <integer>18</integer>
       <key>one</key>
-      <integer>24</integer>
+      <integer>22</integer>
       <key>one.osf</key>
-      <integer>24</integer>
+      <integer>22</integer>
       <key>oslash</key>
       <integer>26</integer>
       <key>otilde</key>
@@ -1325,7 +1327,7 @@
       <key>one</key>
       <integer>32</integer>
       <key>one.osf</key>
-      <integer>32</integer>
+      <integer>30</integer>
       <key>oslash</key>
       <integer>32</integer>
       <key>otilde</key>
@@ -1572,9 +1574,9 @@
       <key>ocircumflex</key>
       <integer>10</integer>
       <key>one</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>one.osf</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>oslash</key>
       <integer>18</integer>
       <key>otilde</key>
@@ -1932,9 +1934,9 @@
       <key>ocircumflex</key>
       <integer>16</integer>
       <key>one</key>
-      <integer>22</integer>
-      <key>one.osf</key>
       <integer>20</integer>
+      <key>one.osf</key>
+      <integer>18</integer>
       <key>oslash</key>
       <integer>22</integer>
       <key>otilde</key>
@@ -2181,9 +2183,9 @@
       <key>ocircumflex</key>
       <integer>20</integer>
       <key>one</key>
-      <integer>26</integer>
-      <key>one.osf</key>
       <integer>24</integer>
+      <key>one.osf</key>
+      <integer>22</integer>
       <key>oslash</key>
       <integer>26</integer>
       <key>otilde</key>
@@ -2782,7 +2784,7 @@
       <key>one</key>
       <integer>32</integer>
       <key>one.osf</key>
-      <integer>32</integer>
+      <integer>30</integer>
       <key>oslash</key>
       <integer>32</integer>
       <key>otilde</key>
@@ -3138,7 +3140,7 @@
       <key>one</key>
       <integer>14</integer>
       <key>one.osf</key>
-      <integer>-28</integer>
+      <integer>-16</integer>
       <key>oslash</key>
       <integer>-20</integer>
       <key>otilde</key>
@@ -3331,9 +3333,9 @@
       <key>ocircumflex</key>
       <integer>-22</integer>
       <key>one</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-16</integer>
       <key>parenleft</key>
@@ -3538,9 +3540,9 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>2</integer>
       <key>one.osf</key>
-      <integer>-42</integer>
+      <integer>-48</integer>
       <key>oslash</key>
       <integer>-34</integer>
       <key>otilde</key>
@@ -3917,8 +3919,10 @@
       <integer>-10</integer>
       <key>ocircumflex</key>
       <integer>-24</integer>
+      <key>one</key>
+      <integer>0</integer>
       <key>one.osf</key>
-      <integer>-32</integer>
+      <integer>-40</integer>
       <key>oslash</key>
       <integer>-24</integer>
       <key>otilde</key>
@@ -4157,9 +4161,9 @@
       <key>ocircumflex</key>
       <integer>-18</integer>
       <key>one</key>
-      <integer>-8</integer>
+      <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>oslash</key>
       <integer>-16</integer>
       <key>otilde</key>
@@ -4350,7 +4354,9 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-24</integer>
       <key>parenleft</key>
@@ -4493,7 +4499,9 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-24</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-24</integer>
       <key>parenleft</key>
@@ -4624,7 +4632,7 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>otilde</key>
       <integer>-26</integer>
       <key>parenleft</key>
@@ -4769,7 +4777,9 @@
       <key>lslash</key>
       <integer>10</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-28</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-28</integer>
       <key>parenright</key>
@@ -4861,8 +4871,6 @@
       <integer>-16</integer>
       <key>ocircumflex</key>
       <integer>-44</integer>
-      <key>one.osf</key>
-      <integer>-16</integer>
       <key>oslash</key>
       <integer>-30</integer>
       <key>otilde</key>
@@ -4985,7 +4993,9 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -5146,9 +5156,9 @@
       <key>ocircumflex</key>
       <integer>-62</integer>
       <key>one</key>
-      <integer>-52</integer>
+      <integer>-54</integer>
       <key>one.osf</key>
-      <integer>-36</integer>
+      <integer>-40</integer>
       <key>oslash</key>
       <integer>-30</integer>
       <key>otilde</key>
@@ -5341,7 +5351,7 @@
       <key>ocircumflex</key>
       <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>public.kern2.Iacute</key>
       <integer>36</integer>
       <key>public.kern2.T</key>
@@ -5398,7 +5408,7 @@
       <key>X</key>
       <integer>0</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>public.kern2.Iacute</key>
       <integer>36</integer>
       <key>public.kern2.J</key>
@@ -5521,9 +5531,9 @@
       <key>ocircumflex</key>
       <integer>-50</integer>
       <key>one</key>
-      <integer>-38</integer>
+      <integer>-42</integer>
       <key>one.osf</key>
-      <integer>-34</integer>
+      <integer>-38</integer>
       <key>oslash</key>
       <integer>-30</integer>
       <key>otilde</key>
@@ -5692,7 +5702,7 @@
       <key>nine.osf</key>
       <integer>-38</integer>
       <key>one</key>
-      <integer>-40</integer>
+      <integer>-42</integer>
       <key>one.osf</key>
       <integer>-36</integer>
       <key>public.kern2.A</key>
@@ -5831,9 +5841,9 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>one.osf</key>
-      <integer>-26</integer>
+      <integer>-32</integer>
       <key>oslash</key>
       <integer>-18</integer>
       <key>otilde</key>
@@ -5970,9 +5980,9 @@
       <key>nine</key>
       <integer>-14</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-20</integer>
       <key>one.osf</key>
-      <integer>-24</integer>
+      <integer>-28</integer>
       <key>public.kern2.A</key>
       <integer>-12</integer>
       <key>public.kern2.B</key>
@@ -6095,9 +6105,9 @@
       <key>ocircumflex</key>
       <integer>-26</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>one.osf</key>
-      <integer>-16</integer>
+      <integer>-20</integer>
       <key>otilde</key>
       <integer>-22</integer>
       <key>parenleft</key>
@@ -6194,9 +6204,9 @@
       <key>nine.osf</key>
       <integer>-12</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>one.osf</key>
-      <integer>-16</integer>
+      <integer>-20</integer>
       <key>public.kern2.Iacute</key>
       <integer>14</integer>
       <key>public.kern2.J</key>
@@ -6315,9 +6325,9 @@
       <key>ocircumflex</key>
       <integer>-26</integer>
       <key>one</key>
-      <integer>-62</integer>
+      <integer>-74</integer>
       <key>one.osf</key>
-      <integer>-18</integer>
+      <integer>-30</integer>
       <key>oslash</key>
       <integer>-22</integer>
       <key>otilde</key>
@@ -6482,7 +6492,7 @@
       <key>nine.osf</key>
       <integer>-20</integer>
       <key>one</key>
-      <integer>-26</integer>
+      <integer>-42</integer>
       <key>one.osf</key>
       <integer>-12</integer>
       <key>public.kern2.A</key>
@@ -6791,9 +6801,9 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-28</integer>
+      <integer>-36</integer>
       <key>one.osf</key>
-      <integer>-32</integer>
+      <integer>-36</integer>
       <key>oslash</key>
       <integer>-22</integer>
       <key>otilde</key>
@@ -7107,7 +7117,7 @@
       <key>ntilde</key>
       <integer>8</integer>
       <key>one</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>parenright</key>
       <integer>26</integer>
       <key>public.kern2.Iacute</key>
@@ -7323,7 +7333,7 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -7446,7 +7456,7 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -7549,7 +7559,9 @@
       <key>lslash</key>
       <integer>10</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-28</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-30</integer>
       <key>parenright</key>
@@ -7646,7 +7658,7 @@
       <key>ocircumflex</key>
       <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-22</integer>
       <key>parenright</key>
@@ -7737,9 +7749,9 @@
       <key>ocircumflex</key>
       <integer>-20</integer>
       <key>one</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-16</integer>
       <key>parenleft</key>
@@ -7820,9 +7832,9 @@
       <key>nine</key>
       <integer>-10</integer>
       <key>one</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-18</integer>
       <key>parenleft</key>
       <integer>-30</integer>
       <key>parenright</key>
@@ -7879,9 +7891,9 @@
       <key>X</key>
       <integer>-10</integer>
       <key>one</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>public.kern2.J</key>
       <integer>-14</integer>
       <key>public.kern2.T</key>
@@ -7952,7 +7964,7 @@
       <key>lslash</key>
       <integer>16</integer>
       <key>one.osf</key>
-      <integer>-8</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-12</integer>
       <key>parenright</key>
@@ -8285,7 +8297,7 @@
       <key>nine.osf</key>
       <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-8</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-32</integer>
       <key>parenright</key>
@@ -8614,7 +8626,7 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-22</integer>
       <key>parenleft</key>
@@ -8732,6 +8744,10 @@
       <integer>22</integer>
       <key>ocircumflex</key>
       <integer>-22</integer>
+      <key>one</key>
+      <integer>-14</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -8831,6 +8847,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-18</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-22</integer>
       <key>parenright</key>
@@ -9130,7 +9148,7 @@
       <key>one</key>
       <integer>32</integer>
       <key>one.osf</key>
-      <integer>26</integer>
+      <integer>24</integer>
       <key>oslash</key>
       <integer>30</integer>
       <key>otilde</key>
@@ -9614,7 +9632,7 @@
       <key>one</key>
       <integer>22</integer>
       <key>one.osf</key>
-      <integer>18</integer>
+      <integer>14</integer>
       <key>oslash</key>
       <integer>20</integer>
       <key>otilde</key>
@@ -9802,6 +9820,8 @@
       <integer>12</integer>
       <key>ntilde</key>
       <integer>12</integer>
+      <key>one</key>
+      <integer>10</integer>
       <key>oslash</key>
       <integer>12</integer>
       <key>p</key>
@@ -9998,7 +10018,7 @@
       <key>one</key>
       <integer>32</integer>
       <key>one.osf</key>
-      <integer>26</integer>
+      <integer>24</integer>
       <key>oslash</key>
       <integer>30</integer>
       <key>otilde</key>
@@ -10788,9 +10808,9 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>otilde</key>
       <integer>-26</integer>
       <key>parenleft</key>
@@ -10983,9 +11003,9 @@
       <key>ocircumflex</key>
       <integer>20</integer>
       <key>one</key>
-      <integer>28</integer>
+      <integer>30</integer>
       <key>one.osf</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>oslash</key>
       <integer>20</integer>
       <key>otilde</key>
@@ -11204,9 +11224,9 @@
       <key>ocircumflex</key>
       <integer>-52</integer>
       <key>one</key>
-      <integer>-42</integer>
+      <integer>-44</integer>
       <key>one.osf</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>oslash</key>
       <integer>-20</integer>
       <key>otilde</key>
@@ -11410,8 +11430,10 @@
       <integer>-16</integer>
       <key>ocircumflex</key>
       <integer>-12</integer>
+      <key>one</key>
+      <integer>-8</integer>
       <key>one.osf</key>
-      <integer>-20</integer>
+      <integer>-24</integer>
       <key>oslash</key>
       <integer>-12</integer>
       <key>otilde</key>
@@ -11584,9 +11606,9 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-22</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-26</integer>
       <key>parenleft</key>
@@ -11745,9 +11767,9 @@
       <key>ocircumflex</key>
       <integer>-32</integer>
       <key>one</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-28</integer>
       <key>parenleft</key>
@@ -12003,9 +12025,9 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-24</integer>
       <key>parenleft</key>
@@ -12156,9 +12178,9 @@
       <key>ocircumflex</key>
       <integer>-32</integer>
       <key>one</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-26</integer>
       <key>parenleft</key>
@@ -12239,11 +12261,11 @@
     <key>one.osf</key>
     <dict>
       <key>Ibreve</key>
-      <integer>26</integer>
+      <integer>28</integer>
       <key>Icircumflex</key>
       <integer>32</integer>
       <key>Idieresis</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>Igrave</key>
       <integer>22</integer>
       <key>Imacron</key>
@@ -12253,17 +12275,15 @@
       <key>Itilde</key>
       <integer>32</integer>
       <key>Tbar</key>
-      <integer>-34</integer>
+      <integer>-36</integer>
       <key>V</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>X</key>
       <integer>-14</integer>
-      <key>ampersand</key>
-      <integer>-12</integer>
       <key>backslash</key>
-      <integer>-48</integer>
+      <integer>-50</integer>
       <key>braceleft</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>braceleft.case</key>
       <integer>-28</integer>
       <key>bracketright</key>
@@ -12295,11 +12315,11 @@
       <key>itilde</key>
       <integer>32</integer>
       <key>jcircumflex</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>lacute</key>
       <integer>24</integer>
       <key>lslash</key>
-      <integer>10</integer>
+      <integer>12</integer>
       <key>parenleft.case</key>
       <integer>-14</integer>
       <key>parenright</key>
@@ -12311,11 +12331,11 @@
       <key>public.kern2.Iacute</key>
       <integer>24</integer>
       <key>public.kern2.T</key>
-      <integer>-54</integer>
-      <key>public.kern2.W</key>
-      <integer>-14</integer>
-      <key>public.kern2.Y</key>
       <integer>-56</integer>
+      <key>public.kern2.W</key>
+      <integer>-16</integer>
+      <key>public.kern2.Y</key>
+      <integer>-58</integer>
       <key>public.kern2.comma</key>
       <integer>-8</integer>
       <key>public.kern2.guillemotleft</key>
@@ -12327,19 +12347,19 @@
       <key>public.kern2.guillemotright.case</key>
       <integer>-34</integer>
       <key>public.kern2.quoteleft</key>
-      <integer>-24</integer>
+      <integer>0</integer>
       <key>question</key>
-      <integer>-52</integer>
+      <integer>-54</integer>
       <key>questiondown</key>
       <integer>-40</integer>
       <key>questiondown.case</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>rcaron</key>
       <integer>6</integer>
       <key>semicolon</key>
       <integer>-38</integer>
       <key>slash</key>
-      <integer>-30</integer>
+      <integer>-28</integer>
     </dict>
     <key>oslash</key>
     <dict>
@@ -12388,6 +12408,8 @@
       <key>lacute</key>
       <integer>24</integer>
       <key>one</key>
+      <integer>-22</integer>
+      <key>one.osf</key>
       <integer>-12</integer>
       <key>parenleft</key>
       <integer>-16</integer>
@@ -12505,9 +12527,9 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-20</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-24</integer>
       <key>parenleft</key>
@@ -12680,9 +12702,9 @@
       <key>ocircumflex</key>
       <integer>-38</integer>
       <key>one</key>
-      <integer>-28</integer>
+      <integer>-32</integer>
       <key>one.osf</key>
-      <integer>-40</integer>
+      <integer>-44</integer>
       <key>oslash</key>
       <integer>-32</integer>
       <key>otilde</key>
@@ -12849,9 +12871,9 @@
       <key>nine.osf</key>
       <integer>-20</integer>
       <key>one</key>
-      <integer>-30</integer>
+      <integer>-34</integer>
       <key>one.osf</key>
-      <integer>-38</integer>
+      <integer>-42</integer>
       <key>public.kern2.A</key>
       <integer>-24</integer>
       <key>public.kern2.B</key>
@@ -12988,9 +13010,9 @@
       <key>ocircumflex</key>
       <integer>-38</integer>
       <key>one</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>one.osf</key>
-      <integer>-18</integer>
+      <integer>-22</integer>
       <key>oslash</key>
       <integer>-14</integer>
       <key>otilde</key>
@@ -13137,9 +13159,9 @@
       <key>nine.osf</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-24</integer>
+      <integer>-28</integer>
       <key>one.osf</key>
-      <integer>-20</integer>
+      <integer>-24</integer>
       <key>public.kern2.A</key>
       <integer>-18</integer>
       <key>public.kern2.B</key>
@@ -13204,7 +13226,7 @@
       <key>nine</key>
       <integer>-26</integer>
       <key>one</key>
-      <integer>-24</integer>
+      <integer>-40</integer>
       <key>parenright</key>
       <integer>-42</integer>
       <key>public.kern2.Eth</key>
@@ -13473,7 +13495,7 @@
       <key>ocircumflex</key>
       <integer>-14</integer>
       <key>one.osf</key>
-      <integer>-18</integer>
+      <integer>-22</integer>
       <key>oslash</key>
       <integer>-10</integer>
       <key>otilde</key>
@@ -13729,7 +13751,7 @@
       <key>ocircumflex</key>
       <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-16</integer>
       <key>parenleft.case</key>
@@ -13853,6 +13875,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-16</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-12</integer>
       <key>parenleft</key>
@@ -14091,6 +14115,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-14</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-20</integer>
       <key>parenleft.case</key>
@@ -14221,7 +14247,7 @@
       <key>ocircumflex</key>
       <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-18</integer>
+      <integer>-22</integer>
       <key>otilde</key>
       <integer>-12</integer>
       <key>parenleft</key>
@@ -14408,9 +14434,9 @@
       <key>ocircumflex</key>
       <integer>-50</integer>
       <key>one</key>
-      <integer>-40</integer>
+      <integer>-44</integer>
       <key>one.osf</key>
-      <integer>-28</integer>
+      <integer>-30</integer>
       <key>oslash</key>
       <integer>-24</integer>
       <key>otilde</key>
@@ -14755,6 +14781,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-16</integer>
+      <key>one.osf</key>
+      <integer>-10</integer>
       <key>parenleft</key>
       <integer>-20</integer>
       <key>parenleft.case</key>
@@ -14899,9 +14927,9 @@
       <key>ocircumflex</key>
       <integer>-18</integer>
       <key>one</key>
-      <integer>-8</integer>
-      <key>one.osf</key>
       <integer>-12</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-14</integer>
       <key>parenleft</key>
@@ -15104,9 +15132,9 @@
       <key>ocircumflex</key>
       <integer>-46</integer>
       <key>one</key>
-      <integer>-24</integer>
+      <integer>2</integer>
       <key>one.osf</key>
-      <integer>-60</integer>
+      <integer>-68</integer>
       <key>oslash</key>
       <integer>-52</integer>
       <key>otilde</key>
@@ -15341,7 +15369,7 @@
       <key>ocircumflex</key>
       <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>oslash</key>
       <integer>-14</integer>
       <key>otilde</key>
@@ -15552,9 +15580,9 @@
       <key>ocircumflex</key>
       <integer>-48</integer>
       <key>one</key>
-      <integer>-38</integer>
+      <integer>-26</integer>
       <key>one.osf</key>
-      <integer>-62</integer>
+      <integer>-68</integer>
       <key>oslash</key>
       <integer>-54</integer>
       <key>otilde</key>
@@ -15819,9 +15847,9 @@
       <key>ocircumflex</key>
       <integer>-18</integer>
       <key>one</key>
-      <integer>-8</integer>
+      <integer>-12</integer>
       <key>one.osf</key>
-      <integer>-22</integer>
+      <integer>-28</integer>
       <key>oslash</key>
       <integer>-16</integer>
       <key>otilde</key>
@@ -16004,7 +16032,9 @@
       <key>lslash</key>
       <integer>10</integer>
       <key>one</key>
-      <integer>-18</integer>
+      <integer>-28</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-12</integer>
       <key>parenright</key>
@@ -16138,6 +16168,8 @@
       <integer>-38</integer>
       <key>one</key>
       <integer>-28</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-36</integer>
       <key>parenleft</key>
@@ -16325,7 +16357,7 @@
       <key>one</key>
       <integer>-56</integer>
       <key>one.osf</key>
-      <integer>-54</integer>
+      <integer>-68</integer>
       <key>otilde</key>
       <integer>-14</integer>
       <key>parenleft</key>
@@ -16430,7 +16462,7 @@
       <key>lslash</key>
       <integer>14</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-22</integer>
       <key>parenright</key>
       <integer>-30</integer>
       <key>public.kern2.T</key>
@@ -16603,8 +16635,6 @@
     <dict>
       <key>X</key>
       <integer>-28</integer>
-      <key>one</key>
-      <integer>0</integer>
       <key>public.kern2.Eth</key>
       <integer>12</integer>
       <key>public.kern2.T</key>
@@ -16700,7 +16730,7 @@
       <key>lslash</key>
       <integer>12</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-24</integer>
       <key>parenleft</key>
       <integer>-30</integer>
       <key>parenright</key>
@@ -16827,9 +16857,9 @@
       <key>ocircumflex</key>
       <integer>-22</integer>
       <key>one</key>
-      <integer>-50</integer>
+      <integer>-64</integer>
       <key>one.osf</key>
-      <integer>-20</integer>
+      <integer>-28</integer>
       <key>oslash</key>
       <integer>-18</integer>
       <key>otilde</key>
@@ -17131,9 +17161,9 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-54</integer>
+      <integer>-66</integer>
       <key>one.osf</key>
-      <integer>-22</integer>
+      <integer>-30</integer>
       <key>oslash</key>
       <integer>-20</integer>
       <key>otilde</key>
@@ -17296,9 +17326,9 @@
       <key>nine.osf</key>
       <integer>-20</integer>
       <key>one</key>
-      <integer>-26</integer>
+      <integer>-40</integer>
       <key>one.osf</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>public.kern2.A</key>
       <integer>-26</integer>
       <key>public.kern2.B</key>
@@ -17432,6 +17462,8 @@
       <integer>-40</integer>
       <key>one</key>
       <integer>-30</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-38</integer>
       <key>parenleft</key>
@@ -17542,7 +17574,7 @@
       <key>nine</key>
       <integer>-36</integer>
       <key>one</key>
-      <integer>-34</integer>
+      <integer>-50</integer>
       <key>parenright</key>
       <integer>-50</integer>
       <key>public.kern2.S</key>
@@ -17596,6 +17628,8 @@
       <integer>-16</integer>
       <key>X</key>
       <integer>-74</integer>
+      <key>one</key>
+      <integer>-16</integer>
       <key>public.kern2.S</key>
       <integer>-20</integer>
       <key>public.kern2.T</key>
@@ -17665,6 +17699,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-18</integer>
+      <key>one.osf</key>
+      <integer>-12</integer>
       <key>parenleft</key>
       <integer>-36</integer>
       <key>parenright</key>
@@ -17758,6 +17794,8 @@
       <integer>22</integer>
       <key>ocircumflex</key>
       <integer>-22</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -17888,9 +17926,9 @@
       <key>ocircumflex</key>
       <integer>-30</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>one.osf</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>otilde</key>
       <integer>-26</integer>
       <key>parenleft</key>
@@ -18013,7 +18051,9 @@
       <key>lacute</key>
       <integer>22</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-30</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-14</integer>
       <key>parenright</key>
@@ -18221,7 +18261,9 @@
       <key>ocircumflex</key>
       <integer>-6</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-30</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-6</integer>
       <key>parenright</key>
@@ -18292,7 +18334,7 @@
       <key>ampersand</key>
       <integer>-16</integer>
       <key>backslash</key>
-      <integer>-30</integer>
+      <integer>-32</integer>
       <key>braceleft</key>
       <integer>-32</integer>
       <key>braceleft.case</key>
@@ -18332,15 +18374,15 @@
       <key>lacute</key>
       <integer>26</integer>
       <key>ocircumflex</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
-      <integer>-20</integer>
-      <key>parenleft.case</key>
       <integer>-18</integer>
+      <key>parenleft.case</key>
+      <integer>-16</integer>
       <key>parenright</key>
-      <integer>-20</integer>
-      <key>parenright.case</key>
       <integer>-22</integer>
+      <key>parenright.case</key>
+      <integer>-24</integer>
       <key>public.kern2.Eth</key>
       <integer>6</integer>
       <key>public.kern2.Iacute</key>
@@ -18368,7 +18410,7 @@
       <key>semicolon</key>
       <integer>-36</integer>
       <key>slash</key>
-      <integer>-46</integer>
+      <integer>-44</integer>
     </dict>
     <key>public.kern1.period</key>
     <dict>
@@ -18413,7 +18455,7 @@
       <key>one</key>
       <integer>-62</integer>
       <key>one.osf</key>
-      <integer>-60</integer>
+      <integer>-74</integer>
       <key>oslash</key>
       <integer>-8</integer>
       <key>otilde</key>
@@ -18535,8 +18577,6 @@
       <integer>-10</integer>
       <key>ocircumflex</key>
       <integer>-42</integer>
-      <key>one.osf</key>
-      <integer>-20</integer>
       <key>oslash</key>
       <integer>-34</integer>
       <key>otilde</key>
@@ -18636,8 +18676,6 @@
       <integer>-26</integer>
       <key>ocircumflex</key>
       <integer>-58</integer>
-      <key>one.osf</key>
-      <integer>-22</integer>
       <key>oslash</key>
       <integer>-38</integer>
       <key>otilde</key>
@@ -18771,8 +18809,6 @@
       <integer>-24</integer>
       <key>ocircumflex</key>
       <integer>-56</integer>
-      <key>one.osf</key>
-      <integer>-48</integer>
       <key>oslash</key>
       <integer>-60</integer>
       <key>otilde</key>
@@ -19024,9 +19060,9 @@
       <key>lacute</key>
       <integer>22</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-30</integer>
       <key>one.osf</key>
-      <integer>-8</integer>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-14</integer>
       <key>parenright</key>
@@ -19248,7 +19284,7 @@
       <key>lslash</key>
       <integer>12</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-24</integer>
       <key>parenright</key>
       <integer>-34</integer>
       <key>public.kern2.T</key>
@@ -19427,6 +19463,8 @@
       <integer>-24</integer>
       <key>one</key>
       <integer>16</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>p</key>
       <integer>-22</integer>
       <key>parenleft</key>
@@ -19559,7 +19597,7 @@
       <key>one</key>
       <integer>14</integer>
       <key>one.osf</key>
-      <integer>-8</integer>
+      <integer>-12</integer>
       <key>otilde</key>
       <integer>-4</integer>
       <key>parenleft</key>
@@ -20010,7 +20048,7 @@
       <key>lslash</key>
       <integer>12</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-24</integer>
       <key>parenleft</key>
       <integer>-26</integer>
       <key>parenright</key>
@@ -20151,7 +20189,7 @@
       <key>one</key>
       <integer>-14</integer>
       <key>one.osf</key>
-      <integer>-46</integer>
+      <integer>-40</integer>
       <key>oslash</key>
       <integer>-40</integer>
       <key>otilde</key>
@@ -20392,9 +20430,9 @@
       <key>ocircumflex</key>
       <integer>-56</integer>
       <key>one</key>
-      <integer>-70</integer>
+      <integer>-80</integer>
       <key>one.osf</key>
-      <integer>-60</integer>
+      <integer>-64</integer>
       <key>oslash</key>
       <integer>-48</integer>
       <key>otilde</key>
@@ -20565,9 +20603,9 @@
       <key>nine.osf</key>
       <integer>-26</integer>
       <key>one</key>
-      <integer>-38</integer>
+      <integer>-42</integer>
       <key>one.osf</key>
-      <integer>-32</integer>
+      <integer>-36</integer>
       <key>public.kern2.A</key>
       <integer>-32</integer>
       <key>public.kern2.B</key>
@@ -20718,7 +20756,7 @@
       <key>one</key>
       <integer>26</integer>
       <key>one.osf</key>
-      <integer>-2</integer>
+      <integer>-8</integer>
       <key>oslash</key>
       <integer>4</integer>
       <key>otilde</key>
@@ -20897,9 +20935,9 @@
       <key>ocircumflex</key>
       <integer>-22</integer>
       <key>one</key>
-      <integer>-12</integer>
+      <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-18</integer>
       <key>parenleft</key>
@@ -21016,9 +21054,9 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>one.osf</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-18</integer>
       <key>parenleft</key>
@@ -21165,9 +21203,9 @@
       <key>ocircumflex</key>
       <integer>-20</integer>
       <key>one</key>
-      <integer>-20</integer>
+      <integer>-26</integer>
       <key>one.osf</key>
-      <integer>-24</integer>
+      <integer>-30</integer>
       <key>oslash</key>
       <integer>-16</integer>
       <key>otilde</key>
@@ -21776,9 +21814,9 @@
       <key>ocircumflex</key>
       <integer>-48</integer>
       <key>one</key>
-      <integer>-38</integer>
+      <integer>-42</integer>
       <key>one.osf</key>
-      <integer>-54</integer>
+      <integer>-60</integer>
       <key>oslash</key>
       <integer>-50</integer>
       <key>otilde</key>
@@ -21948,6 +21986,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-14</integer>
+      <key>one.osf</key>
+      <integer>-10</integer>
       <key>parenleft</key>
       <integer>-20</integer>
       <key>parenright</key>
@@ -22165,7 +22205,9 @@
       <key>ntilde</key>
       <integer>8</integer>
       <key>one</key>
-      <integer>6</integer>
+      <integer>4</integer>
+      <key>one.osf</key>
+      <integer>0</integer>
       <key>oslash</key>
       <integer>6</integer>
       <key>p</key>
@@ -22764,7 +22806,7 @@
       <key>ocircumflex</key>
       <integer>-28</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-22</integer>
       <key>parenleft</key>
@@ -22878,6 +22920,8 @@
       <integer>20</integer>
       <key>ocircumflex</key>
       <integer>-22</integer>
+      <key>one</key>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-18</integer>
       <key>parenleft</key>
@@ -22990,7 +23034,7 @@
       <key>ocircumflex</key>
       <integer>-24</integer>
       <key>one</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>otilde</key>
       <integer>-20</integer>
       <key>parenleft</key>
@@ -23090,6 +23134,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-14</integer>
+      <key>one.osf</key>
+      <integer>-10</integer>
       <key>parenleft</key>
       <integer>-28</integer>
       <key>parenright</key>
@@ -23171,6 +23217,8 @@
       <integer>24</integer>
       <key>ocircumflex</key>
       <integer>-14</integer>
+      <key>one.osf</key>
+      <integer>-10</integer>
       <key>parenleft</key>
       <integer>-30</integer>
       <key>parenright</key>
@@ -23337,9 +23385,9 @@
       <key>ocircumflex</key>
       <integer>-32</integer>
       <key>one</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>one.osf</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>oslash</key>
       <integer>-14</integer>
       <key>otilde</key>
@@ -23530,7 +23578,7 @@
       <key>lslash</key>
       <integer>12</integer>
       <key>one</key>
-      <integer>-16</integer>
+      <integer>-24</integer>
       <key>parenleft</key>
       <integer>-30</integer>
       <key>parenright</key>
@@ -23637,7 +23685,7 @@
       <key>ocircumflex</key>
       <integer>-22</integer>
       <key>one</key>
-      <integer>-10</integer>
+      <integer>-14</integer>
       <key>otilde</key>
       <integer>-18</integer>
       <key>parenleft</key>
@@ -23737,6 +23785,8 @@
       <integer>10</integer>
       <key>one</key>
       <integer>16</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>parenleft</key>
       <integer>-12</integer>
       <key>parenright</key>
@@ -23935,6 +23985,8 @@
       <integer>-14</integer>
       <key>one</key>
       <integer>16</integer>
+      <key>one.osf</key>
+      <integer>-14</integer>
       <key>p</key>
       <integer>-22</integer>
       <key>parenleft</key>
