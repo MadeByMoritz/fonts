@@ -1,0 +1,31 @@
+# Vorlage für einen GitHub-Workflow: baut bei jedem Push alle Schriften aus den Quellen und hängt
+# sie als Artefakt an. GitHub Actions ist für dieses Repo nicht eingerichtet (Entscheidung von Moritz
+# beim Erstaufbau). Zum Einschalten diese Datei nach .github/workflows/build.yml verschieben.
+name: Schriften bauen
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bau:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Werkzeuge installieren
+        run: python3 -m pip install -r requirements.txt
+      - name: Bauen und prüfen
+        run: python3 scripts/build.py
+      - name: Fonts als Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: moritz-fonts
+          path: |
+            fonts/
+            install/android/moritz-fonts-magisk.zip
+            docs/PRUEFUNG.md
+            docs/ZEICHEN.md

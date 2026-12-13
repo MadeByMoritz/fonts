@@ -1,0 +1,94 @@
+# Herkunft (Clean-Room-Nachweis)
+
+Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat und Moritz Beat-Cursive entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
+
+## Erklärung
+
+Für diese Schriften wurden keine fremden Schriftdaten verwendet.
+
+- Es wurde keine fremde Schriftdatei geöffnet, importiert, konvertiert, vermessen, nachgezeichnet oder als Vorlage gerendert – weder TTF, OTF, WOFF, UFO oder Glyphs-Dateien noch Bilder oder Screenshots fremder Schriften.
+- Aus keiner fremden Schrift wurde etwas übernommen: keine Umrisse, keine Einzelzeichen, keine Kerning-Tabellen, keine Metriken, kein Feature-Code, kein Hinting, keine Glyphen aus Editor-Vorlagen.
+- Kein Zeichen stammt aus einer Fallback-Schrift. Jedes Zeichen des Zeichensatzes ist selbst konstruiert.
+- Das Repo enthält keine fremde Schriftdatei, keinen Text einer fremden Schriftlizenz und keine fremden Copyright-Zeilen. `scripts/check.py` prüft das bei jedem Bau. Der Lizenztext in `LICENSE.md` ist die Moritz Open License (MOL) 1.0, von Moritz selbst geschrieben und unverändert aus seinem Repository MadeByMoritz/MOL übernommen.
+
+Die im Auftrag genannten Schriften (die heute in den Marken benutzt werden) dienten nur als Geschmacksbeschreibung in Worten. Im Styleguide-Repo liegen Dateien dieser Schriften; sie wurden nicht geöffnet. Gelesen wurden dort nur die Dateiliste, Moritz' eigenes Skript `moritzlabs/logos/build-logos.py` mit der Wortmarke und die Farbwerte der Marke 343.im aus `343im/logos/build_logos.py`.
+
+## Einzige Formvorlage
+
+Die MoritzLabs-Wortmarke (eigene Zeichnung von Moritz): zehn Buchstaben M O R I T Z L A B S als Mittellinien auf einem 20er-Raster, Strichstärke 3,6, Eckradius 4, stumpfe Enden, spitze Ecken. Die Pfade stehen im Auftrag und in `scripts/specimen.py` (für das Blatt „Logo-Abgleich“). Aus ihr sind der Baukasten und die zehn Versalien von Moritz Pulse abgeleitet.
+
+## Wie die Zeichen entstehen
+
+Quelle der Wahrheit ist Code. Jede Form ist als Skelett aus Geraden und Bögen beschrieben; ein Stift zieht das Skelett zum Umriss aus.
+
+| Schritt | Datei | Was dort passiert |
+|---|---|---|
+| Geometrie-Kern | `sources/baukasten/geometrie.py` | Skelettlinien (`Pfad`), elliptischer Stift (`Stift`), Ausziehen zum Umriss (`strichumriss`), gefüllte Grundformen |
+| Glyphen-Behälter | `sources/baukasten/glyphe.py` | sammelt Striche, Flächen, Komponenten, Anker; neigt das Skelett für die Kursive |
+| Buchstaben und Ziffern, Display | `sources/display/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen auf dem 20er-Raster der Wortmarke |
+| Buchstaben und Ziffern, Text | `sources/text/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen (Superellipsen-Bögen, weiche Enden) |
+| Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py`, `sources/cursive/uebernahme.py` | eigene kursive Formen, Neigung des Skeletts, Übernahme-Liste für alles andere |
+| Satzzeichen, Symbole, Pfeile | `sources/baukasten/zeichen.py` | gemeinsamer Bauplan; jede Familie zeichnet mit eigenem Stift, eigener Punktform, eigenen Maßen |
+| Akzente und Akzentbuchstaben | `sources/baukasten/akzente.py` | kombinierende Zeichen mit Ankern; Akzentbuchstaben als Komponenten |
+| Abgeleitete Zeichen | `sources/baukasten/familie.py` | Tabellen- und Mediävalziffern, Hoch-/Tiefstellungen, Brüche, Versal-Satzzeichen |
+| Zurichtung und Kerning | `sources/baukasten/kerning.py` | eigenes Messverfahren auf den fertigen Umrissen (siehe `docs/DESIGN.md`) |
+| Features | `sources/baukasten/features.py` | erzeugt `features.fea`; selbst geschriebener Code |
+| Ausgabe | `sources/baukasten/ufo.py`, `scripts/build.py`, `scripts/nachbearbeitung.py` | UFO-Master, Designspace, Bau und Tabellen der fertigen Fonts |
+
+Die UFO-Master in `sources/*/masters` und die Dateien `features.fea` werden bei jedem Bau aus diesen Skripten neu geschrieben.
+
+### Zeichen im Einzelnen
+
+- **A–Z, a–z, 0–9 und Sonderbuchstaben** (ß, ẞ, Æ, Œ, Ø, Ð, Þ, ŋ, ð, þ, ſ, ĸ, ƒ, &, ?): je ein Rezept in `display/formen.py` bzw. `text/formen.py`. Die Rezepte nennen nur Maße des Schnitts (Versalhöhe, x-Höhe, Stiftstärke, Radien, Breiten) und Punkte des Skeletts.
+- **Akzentbuchstaben**: Komponenten aus Grundbuchstabe und Akzent. Welcher Buchstabe aus welchen Teilen besteht, stammt aus den Unicode-Daten der Python-Standardbibliothek (`unicodedata.decomposition`), nicht aus einer Schrift. Die Lage der Akzente ergibt sich aus selbst gesetzten Ankern.
+- **Satzzeichen, Rechenzeichen, Währung, Pfeile, Oberflächen-Symbole**: Rezepte in `baukasten/zeichen.py`. Währungs- und Kreiszeichen setzen sich aus den eigenen Buchstaben der jeweiligen Familie zusammen (zum Beispiel $ aus S und zwei Strichen, @ aus Ring und kleinem a).
+- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Beat mit um 10 Grad geneigtem Skelett, dazu eigene Formen (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Beat; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
+- **.notdef**: eigenes Kästchen mit Diagonale (`baukasten/zeichen.py`).
+
+### Was keine Schriftdaten sind
+
+- **Glyphennamen**: Die Zuordnung Codepunkt → Name nach der Adobe Glyph List kommt aus `fontTools.agl`. Das ist eine Namensliste, keine Form.
+- **Unicode-Zerlegung**: siehe oben, aus `unicodedata`.
+- **Hinting**: ttfautohint berechnet die Anweisungen aus den eigenen Umrissen; es wird kein Hinting einer anderen Schrift übernommen.
+- **Magisk-Installationsskript**: selbst geschrieben, ruft nur die von Magisk bereitgestellte Funktion `install_module` auf.
+
+## Werkzeuge
+
+Alle Werkzeuge sind Open Source und liefern keine Buchstabenformen. Die Versionen sind in `requirements.txt` festgeschrieben.
+
+| Werkzeug | Version | Wofür |
+|---|---|---|
+| Python | 3.13.5 | Skripte |
+| fontTools | 4.69.1 | Tabellen lesen und schreiben, Designspace, WOFF2, Glyphennamen |
+| fontmake | 3.12.2 | Bau der variablen und statischen TTF aus UFO und Designspace |
+| ufo2ft | 3.11.0 | Übersetzung UFO → TrueType, Features `kern`, `mark`, `mkmk` aus eigenen Kerning-Werten und Ankern |
+| ufoLib2 | 0.19.1 | UFO schreiben und lesen |
+| skia-pathops | 0.9.2 | Überlappungen in den statischen Schnitten entfernen |
+| booleanOperations | 0.10.0 | Abhängigkeit von fontmake, im Bau nicht benutzt |
+| brotli | 1.2.1 | WOFF2-Kompression |
+| ttfautohint (ttfautohint-py) | 0.6.1 | Hinting der statischen TTF |
+| uharfbuzz | 0.57.0 | Textsatz für die Vorschauen (Kerning, Features) |
+| resvg (resvg_py) | 0.5.0 | PNG-Fassungen der Vorschau-Blätter |
+| fontbakery | 1.1.0 | Prüfung, Profil „universal“ |
+| rsvg-convert | 2.60.0 | nur während des Entwurfs zum Ansehen von Zwischenständen, kein Teil des Baus |
+
+## Entstehung
+
+Die Schriften wurden im Dezember 2026 im Auftrag von Moritz von Claude (Anthropic) als KI-Assistent in einer Arbeitssitzung entworfen und gebaut. Die Formen wurden als Code geschrieben, gerendert, angesehen und nachgebessert. Moritz hat die Richtung beider Familien anhand eines Entwurfsblatts der Kernzeichen freigegeben. Die Namen der Familien hat Moritz festgelegt (zur Umbenennung der Text-Schrift siehe unten).
+
+## Namensgleichheiten
+
+Die Text-Schrift hieß bis zum 13.12.2026 „Moritz Sans“. Weil es bereits eine Grotesk dieses Namens gibt (Moritz Zimmer, 2015–2016), hat Moritz sie am 14.12.2026 in „Moritz Beat“ umbenannt; die Kursive heißt entsprechend „Moritz Beat-Cursive“. An den Formen hat sich dabei nichts geändert. Die Schrift von Moritz Zimmer wurde nie geöffnet oder angesehen.
+
+Websuche am 13. und 14.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien oder Schriftbilder geöffnet):
+
+| Name | Befund |
+|---|---|
+| Moritz Pulse | keine Schrift dieses Namens gefunden |
+| Moritz Beat | keine Schrift dieses Namens gefunden |
+| Moritz Beat-Cursive | keine Schrift dieses Namens gefunden |
+| Moritz | eine Schrift namens „Moritz“ bei Solotype (Dan X. Solo) |
+| Pulse | mehrere Schriften: „Pulse“ und „Pulse Rounded“ (Cappello Designs), „Pulse JP“ (jpFonts), eine „Pulse“ bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface“ (HipFonts), „PulseDemo“ |
+| Beat | mehrere Schriften: „Beat“ (MADType), „EF Beat“ (Elsner+Flake), „Square Beat“ (Hanoded) |
+
+Die Schriften in diesem Repo haben mit keiner der genannten zu tun. Ob einer dieser Namen als Marke eingetragen ist, wurde nicht geprüft.

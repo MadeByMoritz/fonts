@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0237" format="2">
+  <advance width="334"/>
+  <anchor x="136" y="0" name="bottom"/>
+  <anchor x="223" y="525" name="top"/>
+  <outline>
+    <contour>
+      <point x="184" y="525" type="line"/>
+      <point x="184" y="-15" type="line" smooth="yes"/>
+      <point x="184" y="-83"/>
+      <point x="129" y="-135"/>
+      <point x="65" y="-135" type="curve" smooth="yes"/>
+      <point x="10" y="-135" type="line"/>
+      <point x="10" y="-210" type="line"/>
+      <point x="65" y="-210" type="line" smooth="yes"/>
+      <point x="175" y="-210"/>
+      <point x="262" y="-121"/>
+      <point x="262" y="-15" type="curve" smooth="yes"/>
+      <point x="262" y="525" type="line"/>
+    </contour>
+  </outline>
+</glyph>

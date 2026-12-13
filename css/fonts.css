@@ -1,0 +1,51 @@
+/* Moritz Pulse, Moritz Beat und Moritz Beat-Cursive – Einbindung im Web.
+   Automatisch erzeugt von scripts/build.py aus sources/config.py.
+   Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.
+   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */
+
+@font-face {
+  font-family: "Moritz Pulse";
+  src: url("../fonts/webfonts/MoritzPulse%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Moritz Beat";
+  src: url("../fonts/webfonts/MoritzBeat%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Die Kursive ist doppelt erreichbar: als font-style: italic der Familie "Moritz Beat" … */
+@font-face {
+  font-family: "Moritz Beat";
+  src: url("../fonts/webfonts/MoritzBeat-Cursive%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* … und unter ihrem eigenen Namen. */
+@font-face {
+  font-family: "Moritz Beat-Cursive";
+  src: url("../fonts/webfonts/MoritzBeat-Cursive%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Moritz Pulse", "Moritz Beat", system-ui, sans-serif;
+  --font-text: "Moritz Beat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-cursive: "Moritz Beat-Cursive", "Moritz Beat", system-ui, sans-serif;
+}
+
+/* Hilfsklassen für die OpenType-Features */
+.mediaevalziffern { font-variant-numeric: oldstyle-nums; }
+.tabellenziffern  { font-variant-numeric: tabular-nums; }
+.null-gestrichen  { font-variant-numeric: slashed-zero; }
+.zeitmarke        { font-feature-settings: "ss01"; }
+.versalsatz       { font-feature-settings: "case"; text-transform: uppercase; }

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.osf" format="2">
+  <advance width="420"/>
+  <outline>
+    <contour>
+      <point x="360" y="0" type="line"/>
+      <point x="360" y="525" type="line"/>
+      <point x="234" y="525" type="line"/>
+      <point x="234" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="143" y="525" type="line"/>
+      <point x="27" y="453" type="line"/>
+      <point x="27" y="317" type="line"/>
+      <point x="360" y="525" type="line"/>
+    </contour>
+  </outline>
+</glyph>

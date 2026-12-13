@@ -1,0 +1,28 @@
+/* Beispielseite: nutzt nur die Variablen aus ../css/fonts.css, keine Schriftnamen. */
+:root {
+  color-scheme: light dark;
+  --grund: #FFFFFF;
+  --schrift: #0B0B0F;
+  --leise: #6B6B78;
+  --linie: #DDDDE4;
+  --akzent: #7B4DFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --grund: #0B0B0F; --schrift: #FFFFFF; --leise: #9A9AA8; --linie: #2A2A35; --akzent: #F37B96; }
+}
+body { margin: 0; background: var(--grund); color: var(--schrift); font-family: var(--font-text); font-size: 18px; line-height: 1.5; }
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+h1, h2, .titel { font-family: var(--font-display); }
+h1 { font-weight: 900; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; margin: 0.2em 0 0.4em; text-wrap: balance; }
+h2 { font-weight: 700; font-size: 1.5rem; margin: 2.2em 0 0.5em; }
+.marke { font-family: var(--font-display); font-weight: 700; color: var(--akzent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; margin: 0; }
+.vorspann { font-size: 1.15rem; }
+code { font-family: var(--font-text); font-weight: 600; }
+.gewichte { font-size: 1.6rem; margin: 0.2em 0; display: flex; flex-wrap: wrap; gap: 0.2em 0.7em; }
+.g200 { font-weight: 200; } .g300 { font-weight: 300; } .g400 { font-weight: 400; }
+.g500 { font-weight: 500; } .g600 { font-weight: 600; } .g700 { font-weight: 700; } .g900 { font-weight: 900; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.35em 0; border-top: 1px solid var(--linie); vertical-align: baseline; }
+th { font-weight: 400; color: var(--leise); width: 14em; }
+td { font-size: 1.5rem; }
+td.titel { font-weight: 700; }

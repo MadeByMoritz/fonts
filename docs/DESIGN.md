@@ -1,0 +1,144 @@
+# Entwurf
+
+Entwurfsentscheidungen, Maße und Abweichungen vom Auftrag. Alle Zahlen in Einheiten bei 1000 Einheiten pro Geviert.
+
+## Gemeinsame Metriken
+
+| Maß | Moritz Pulse | Moritz Beat | Moritz Beat-Cursive |
+|---|---:|---:|---:|
+| Versalhöhe | 700 | 700 | 700 |
+| x-Höhe | 525 | 520 | 520 |
+| Oberlänge | 750 | 750 | 750 |
+| Unterlänge | −210 | −210 | −210 |
+| Zeile oben (hhea, OS/2 typo, win) | 950 | 950 | 950 |
+| Zeile unten (hhea, OS/2 typo, win) | −250 | −250 | −250 |
+| Zeilenabstand (lineGap) | 0 | 0 | 0 |
+| Unterstreichung (Lage / Stärke) | −110 / 64 | −110 / 64 | −110 / 64 |
+| Neigung | 0° | 0° | 10° |
+
+Die Zeilenmaße sind in allen 19 Font-Dateien identisch, `USE_TYPO_METRICS` ist gesetzt. Die Zeile ist damit 1200 Einheiten hoch (Zeilenhöhe 1,2). Der höchste Umriss ist ĥ (939 in Moritz Pulse Black), der tiefste der Unterstrich und die Klammern (−240).
+
+Die x-Höhe der Display liegt bei 525 statt 520, weil das genau 15 Rastereinheiten der Wortmarke sind (20 Einheiten = Versalhöhe).
+
+## Baukasten
+
+Jede Form ist ein Skelett aus Geraden und Bögen. Ein elliptischer Stift zieht es aus: `hx` ist die halbe Stärke senkrechter, `hy` die halbe Stärke waagerechter Striche. Dadurch sind Waagerechte von selbst etwas dünner als Senkrechte, und Rundungen haben überall die passende Stärke – auch nach dem Neigen für die Kursive, denn geneigt wird das Skelett, nicht der fertige Umriss.
+
+Weitere Mittel:
+
+- **Stärkefaktor je Knoten**: Bögen beginnen im Stamm ausgedünnt (Text: Faktor 0,90 im ExtraLight bis 0,58 im Bold), damit die Anschlüsse in fetten Schnitten nicht zulaufen.
+- **Kappen**: Strichenden sind stumpf; die Schnittrichtung ist wählbar (Schrägen enden waagerecht). In Moritz Beat sind die beiden Ecken jedes Strichendes leicht gerundet (Radius 5 bis 17).
+- **Überhang**: Rundungen in Moritz Beat ragen 9 bis 12 Einheiten über Grundlinie und x-Höhe hinaus.
+- **Dreistöckige Kleinbuchstaben** der Display (a, e, s) bekommen im Black dünnere Balken, damit zwei Innenräume von je mindestens 58 Einheiten bleiben.
+- **Mittelbalken** (A, B, E, H, 8) sind in den fetten Schnitten bis 14 % dünner als die Außenbalken.
+- **Schrägen** sind bis 10 % dünner als Stämme.
+
+Die Master unterscheiden sich nur in Zahlenwerten, nie im Aufbau. Deshalb sind alle Master punktkompatibel, und überlappende Striche bleiben in den Mastern und in den variablen Fonts als eigene Konturen stehen. In den statischen Schnitten entfernt der Bau die Überlappungen.
+
+## Moritz Pulse (Display)
+
+Rechteck-Groteske auf dem 20er-Raster der Wortmarke: 1 Rastereinheit = 35 Einheiten. Master bei 200, 400, 700 und 900 – jeder benannte Schnitt ist damit ein Master.
+
+| Schnitt | Stamm | Balken | Eckradius außen | Breitenfaktor | Vorbreite gerader Stämme |
+|---|---:|---:|---:|---:|---:|
+| ExtraLight 200 | 32 | 32 | 188 | 0,93 | 82 |
+| Regular 400 | 78 | 75 | 196 | 0,96 | 72 |
+| Bold 700 | 126 | 117 | 203 | 1,00 | 60 |
+| Black 900 | 184 | 156 | 214 | 1,07 | 50 |
+
+Entscheidungen:
+
+- **Versalien**: M, O, R, I, T, Z, L, A, B, S folgen der Wortmarke. A und M sind beide Bögen; A trägt den Querbalken, M den kurzen Mittelstamm und ist breiter.
+- **K und k** haben geknickte Arme (waagerecht, 45 Grad, senkrecht) wie das Bein des R. Von Moritz so bestätigt.
+- **Kleinbuchstaben**: n, h, m, u, b, d, p, q haben an der Stammseite eine spitze, an der anderen Seite eine runde Ecke – wie R, P und B der Wortmarke. a ist zweistöckig, g einstöckig mit geradem Abstrich und Haken.
+- **Ziffern**: Die 0 ist schmaler als das O und hat einen sehr großen Eckradius (Pillenform). Die 1 hat eine schräge Fahne mit flacher Oberkante, die 2 und die 7 eine Schräge, die 4 ist oben offen, die 5 hat links oben eine spitze Ecke.
+- **Unterscheidung**: O breit mit kleinem Radius, 0 schmal mit großem Radius, D mit spitzen Ecken links und großem Radius rechts, Q mit Schrägstrich. B mit gerader linker Kante, 8 aus zwei Ringen mit Taille. I ist ein reiner Stamm, l hat unten einen Bogen nach rechts, 1 die Fahne. S ist rundum gerundet, 5 hat die spitze Ecke.
+- **Punkte** sind Quadrate mit leicht gerundeten Ecken, Komma und Anführungszeichen schräge Striche.
+- **&** ist als Et-Form konstruiert (oben ein offener Bogen, unten ein Bauch, dessen Stamm den Mittelbalken kreuzt), damit es ohne spitze Winkel in den Baukasten passt.
+- **@** ist ein Kreisring mit dem kleinen a der Display.
+- **ss01** ersetzt O (und alle Akzent-O) durch das O mit Zeitmarke.
+
+Abweichungen von der Wortmarke im Bold („MORITZLABS“):
+
+- Die waagerechten Balken sind 117 statt 126 stark (optischer Ausgleich), die Mittelbalken von A und B noch etwas dünner.
+- Die Buchstabenabstände sind nicht einheitlich 3,4 Rastereinheiten: T, Z und L haben offene Seiten mit kleinerer Vorbreite, dazu kommt Kerning. Das gesetzte Wort ist etwa 3 % schmaler als die Wortmarke.
+- Das Z hat dieselbe Geometrie wie in der Wortmarke; seine Gehrungsspitzen liegen innerhalb der Dickte, statt in die Nachbarbuchstaben zu ragen.
+- Das O trägt die Zeitmarke nur über `ss01`.
+
+Das Blatt `specimen/display/logo-abgleich-*.svg` legt Schrift und Wortmarke übereinander.
+
+## Moritz Beat (Text)
+
+Grotesk mit leicht eckig gespannten Rundungen: Viertelbögen als kubische Kurven mit Griff-Faktor 0,60 (Kreis: 0,5523). Master bei 200, 400 und 700; Light, Medium und SemiBold sind interpoliert.
+
+| Schnitt | Stamm | Balken | Versalstamm | Breitenfaktor | Vorbreite gerade | Vorbreite rund |
+|---|---:|---:|---:|---:|---:|---:|
+| ExtraLight 200 | 38 | 36 | 40 | 0,955 | 80 | 52 |
+| Light 300 | 59 | 54 | 62 | 0,978 | 74 | 46 |
+| Regular 400 | 80 | 71 | 86 | 1,000 | 68 | 40 |
+| Medium 500 | 99 | 86 | 107 | 1,025 | 62 | 36 |
+| SemiBold 600 | 119 | 100 | 128 | 1,050 | 56 | 31 |
+| Bold 700 | 138 | 113 | 149 | 1,075 | 50 | 27 |
+
+Entscheidungen:
+
+- Zweistöckiges a, einstöckiges g, l mit Bogen nach rechts, 1 mit Fahne und flacher Oberkante.
+- Offene Öffnungen bei a, c, e, s; die Enden sind quer zum Strich geschnitten.
+- Die 0 ist deutlich schmaler als das O (Dickte der Null 641, des O 796 im Regular; Tabellenziffern 632); die durchgestrichene Null kommt über `zero`.
+- Punkte sind leicht eckig gespannte Kreise, passend zum i-Punkt. Komma, Anführungszeichen und Apostroph sind schlichte, leicht schräge Striche: „ ‚ , ’ ” neigen sich wie /, “ und ‘ gespiegelt.
+- @: geschlossener Ring mit dem kleinen zweistöckigen a; das a ist auf 64 % verkleinert und hat fast die Strichstärke des Rings.
+- ™: T und M auf 40 % verkleinert, darunter ein Unterstrich. ª, º und № tragen denselben Unterstrich.
+
+## Moritz Beat-Cursive
+
+- Neigung 10 Grad. Geneigt wird das Skelett um die halbe x-Höhe; der Stift zieht danach aus. Die Strichstärken in den Rundungen bleiben dadurch gleichmäßig.
+- Eigene Formen: einstöckiges a; Einlauf von links oben an i, j, m, n, p, r, u; Auslauf nach rechts unten an a, d, h, i, l, m, n, u. Das g bleibt einstöckig und schlicht.
+- Versalien, Ziffern und die übrigen Kleinbuchstaben sind die geneigten Formen von Moritz Beat und behalten deren Vor- und Nachbreiten. Die Ziffern haben exakt dieselben Dickten.
+- Laufweite: Die beiden Testsätze laufen in allen Gewichten 0,9 bis 1,5 % breiter als in Moritz Beat. Die eigenen kursiven Formen werden mit den Sollwerten von Moritz Beat zugerichtet.
+- Neu gezeichnet sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Beat (`sources/cursive/uebernahme.py`).
+- Die Akzente sind die aufrechten Akzente von Moritz Beat; ihre Lage folgt den geneigten Ankern der kursiven Grundbuchstaben.
+
+## Zurichtung und Kerning
+
+Eigenes Verfahren in `sources/baukasten/kerning.py`:
+
+1. **Vor- und Nachbreiten** setzt jedes Rezept nach der Form der Seite (gerader Stamm, Rundung, offene Seite, Schräge), gemessen ab der äußersten Kante des Umrisses.
+2. **Abgleich**: Aus den fertigen Umrissen werden Seitenprofile gelesen (Abstand der Form vom Rand der Dickte in Schritten von 10 Einheiten). Für ein Paar zählt der Kantenabstand plus 55 % der mittleren Einbuchtung. Einbuchtungen zählen nur, soweit sie nach oben oder unten offen sind, und höchstens bis zur Tiefe der vierfachen Stamm-Vorbreite. Bezug sind n–n für Kleinbuchstaben und H–H für Versalien und Ziffern. Jede Seite eines Buchstabens wird so verschoben, dass sie neben n und o (bzw. H und O) im Mittel keinen Ausgleich braucht – begrenzt auf −32 % bis +50 % der Stamm-Vorbreite.
+3. **Kerning**: Dasselbe Maß für jedes Paar von Klassen; die Differenz zum Bezug ist der Kerning-Wert. Ein Mindestabstand (40 % des Stammabstands) verhindert Berührungen. Aufweiten wird halbiert, zwischen Satzzeichen ganz unterlassen. Werte unter 14 Einheiten entfallen. Ziffern untereinander und Tabellenziffern bleiben ungekernt.
+4. **Klassen**: Zeichen mit gleichem Seitenprofil teilen eine Klasse; Akzentbuchstaben folgen ihrem Grundbuchstaben, solange der Akzent seitlich nicht herausragt (ï, ĩ und ähnliche bilden eigene Klassen).
+
+In der Kursiven laufen dieselben Schritte über geneigte Buchstaben und aufrechte Satzzeichen. Für die Formanalyse werden geneigte Zeichen aufgerichtet, damit die Neigung nicht als Einbuchtung zählt; der Versatz zwischen einem geneigten Buchstaben und einem aufrechten Satzzeichen geht voll in den Abstand ein. Buchstabenpaare bekommen dadurch dieselben Werte wie in Moritz Beat, die Übergänge wie `f.`, `r,`, `T:`, `(f)`, `„V` eigene (im Regular zum Beispiel `T.` −66 statt −32, `f.` −44 statt 0, `f)` +42 statt 0).
+
+Schrägen wie A und V tragen sehr kleine Vor- und Nachbreiten; das Paar AV braucht in Moritz Beat deshalb keinen eigenen Kerning-Wert.
+
+## OpenType-Features
+
+| Feature | Wirkung |
+|---|---|
+| `kern` | Klassen-Kerning |
+| `mark`, `mkmk` | kombinierende Akzente über Anker |
+| `ccmp` | i und j verlieren vor einem Akzent den Punkt; über Versalien stehen flache Akzente |
+| `case` | höher gestellte Striche, Klammern, Guillemets, ·, •, ¡, ¿ und @ zwischen Versalien |
+| `lnum` / `onum` | Versalziffern (Standard) / Mediävalziffern |
+| `pnum` / `tnum` | proportionale Ziffern (Standard) / Tabellenziffern |
+| `zero` | durchgestrichene Null |
+| `frac`, `numr`, `dnom` | Brüche aus Ziffer, Schrägstrich, Ziffer |
+| `sups`, `subs`, `sinf` | hoch- und tiefgestellte Ziffern |
+| `ordn` | a und o nach einer Ziffer werden ª und º; „No.“ wird № |
+| `ss01` | nur Moritz Pulse: O mit Zeitmarke |
+
+Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
+
+## Abweichungen vom Auftrag
+
+- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
+- **Mediävalziffern** gibt es nach Rücksprache in allen drei Schriften, nicht nur in der Display.
+- **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
+- **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.
+- **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
+- **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Beat-Cursive“ (mit Gewicht „Moritz Beat-Cursive Bold“). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic“ bzw. „Bold Italic“ (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive“, „Bold Cursive“, „Light Cursive“ und so weiter.
+- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
+- **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters.
+- **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
+- **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
+- **Farben der Kachel 343.im** stammen aus dem Styleguide-Repo (Türkis `#00B8D9`, Koralle `#FF4D3D`), weil der Auftrag keine Werte nennt.

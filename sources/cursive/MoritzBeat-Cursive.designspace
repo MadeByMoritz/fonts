@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="400">
+      <labels>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/MoritzBeat-Cursive-200.ufo" name="Moritz Beat Master 200" familyname="Moritz Beat" stylename="Master 200">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzBeat-Cursive-400.ufo" name="Moritz Beat Master 400" familyname="Moritz Beat" stylename="Master 400">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzBeat-Cursive-700.ufo" name="Moritz Beat Master 700" familyname="Moritz Beat" stylename="Master 700">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Moritz Beat ExtraLight Cursive" familyname="Moritz Beat" stylename="ExtraLight Cursive" filename="instances/MoritzBeat-CursiveExtraLight.ufo" postscriptfontname="MoritzBeat-CursiveExtraLight" stylemapfamilyname="Moritz Beat ExtraLight" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Light Cursive" familyname="Moritz Beat" stylename="Light Cursive" filename="instances/MoritzBeat-CursiveLight.ufo" postscriptfontname="MoritzBeat-CursiveLight" stylemapfamilyname="Moritz Beat Light" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Cursive" familyname="Moritz Beat" stylename="Cursive" filename="instances/MoritzBeat-Cursive.ufo" postscriptfontname="MoritzBeat-Cursive" stylemapfamilyname="Moritz Beat" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Medium Cursive" familyname="Moritz Beat" stylename="Medium Cursive" filename="instances/MoritzBeat-CursiveMedium.ufo" postscriptfontname="MoritzBeat-CursiveMedium" stylemapfamilyname="Moritz Beat Medium" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat SemiBold Cursive" familyname="Moritz Beat" stylename="SemiBold Cursive" filename="instances/MoritzBeat-CursiveSemiBold.ufo" postscriptfontname="MoritzBeat-CursiveSemiBold" stylemapfamilyname="Moritz Beat SemiBold" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Bold Cursive" familyname="Moritz Beat" stylename="Bold Cursive" filename="instances/MoritzBeat-CursiveBold.ufo" postscriptfontname="MoritzBeat-CursiveBold" stylemapfamilyname="Moritz Beat" stylemapstylename="bold italic">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

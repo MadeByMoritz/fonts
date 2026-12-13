@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="j" format="2">
+  <advance width="276"/>
+  <unicode hex="006A"/>
+  <anchor x="16" y="0" name="bottom"/>
+  <anchor x="217" y="520" name="top"/>
+  <outline>
+    <contour>
+      <point x="157" y="482" type="curve"/>
+      <point x="184" y="487"/>
+      <point x="196" y="485"/>
+      <point x="201" y="485" type="curve" smooth="yes"/>
+      <point x="206" y="485"/>
+      <point x="191" y="480"/>
+      <point x="188" y="465" type="curve" smooth="yes"/>
+      <point x="100" y="-33" type="line" smooth="yes"/>
+      <point x="85" y="-121"/>
+      <point x="27" y="-174"/>
+      <point x="-40" y="-174" type="curve" smooth="yes"/>
+      <point x="-57" y="-174"/>
+      <point x="-70" y="-170"/>
+      <point x="-84" y="-146" type="curve"/>
+      <point x="-86" y="-143"/>
+      <point x="-89" y="-141"/>
+      <point x="-91" y="-142" type="curve"/>
+      <point x="-111" y="-154" type="line"/>
+      <point x="-114" y="-155"/>
+      <point x="-115" y="-159"/>
+      <point x="-113" y="-161" type="curve"/>
+      <point x="-98" y="-190"/>
+      <point x="-76" y="-210"/>
+      <point x="-40" y="-210" type="curve" smooth="yes"/>
+      <point x="51" y="-210"/>
+      <point x="120" y="-138"/>
+      <point x="138" y="-39" type="curve" smooth="yes"/>
+      <point x="226" y="459" type="line" smooth="yes"/>
+      <point x="228" y="472"/>
+      <point x="236" y="521"/>
+      <point x="201" y="521" type="curve" smooth="yes"/>
+      <point x="194" y="521"/>
+      <point x="178" y="518"/>
+      <point x="155" y="513" type="curve"/>
+      <point x="151" y="513"/>
+      <point x="147" y="510"/>
+      <point x="147" y="507" type="curve" smooth="yes"/>
+      <point x="148" y="485" type="line"/>
+      <point x="149" y="483"/>
+      <point x="153" y="481"/>
+    </contour>
+    <contour>
+      <point x="272" y="663" type="curve" smooth="yes"/>
+      <point x="275" y="681"/>
+      <point x="266" y="692"/>
+      <point x="248" y="692" type="curve" smooth="yes"/>
+      <point x="229" y="692"/>
+      <point x="216" y="681"/>
+      <point x="213" y="663" type="curve" smooth="yes"/>
+      <point x="210" y="644"/>
+      <point x="219" y="633"/>
+      <point x="237" y="633" type="curve" smooth="yes"/>
+      <point x="255" y="633"/>
+      <point x="269" y="644"/>
+    </contour>
+  </outline>
+</glyph>
