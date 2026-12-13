@@ -34,6 +34,7 @@
       <string>Ebreve</string>
       <string>Edotaccent</string>
       <string>Eogonek</string>
+      <string>OE</string>
     </array>
     <key>public.kern1.G</key>
     <array>
@@ -141,20 +142,28 @@
     <key>public.kern1.a</key>
     <array>
       <string>a</string>
+      <string>u</string>
       <string>agrave</string>
       <string>aacute</string>
-      <string>acircumflex</string>
-      <string>atilde</string>
       <string>adieresis</string>
       <string>aring</string>
+      <string>ugrave</string>
+      <string>uacute</string>
+      <string>udieresis</string>
       <string>amacron</string>
       <string>abreve</string>
+      <string>umacron</string>
+      <string>ubreve</string>
+      <string>uring</string>
+    </array>
+    <key>public.kern1.aogonek</key>
+    <array>
       <string>aogonek</string>
+      <string>uogonek</string>
     </array>
     <key>public.kern1.b</key>
     <array>
       <string>b</string>
-      <string>p</string>
       <string>thorn</string>
     </array>
     <key>public.kern1.c</key>
@@ -170,15 +179,19 @@
       <string>quotesinglbase</string>
       <string>quotedblbase</string>
     </array>
+    <key>public.kern1.d</key>
+    <array>
+      <string>d</string>
+      <string>l</string>
+      <string>uni013C</string>
+    </array>
     <key>public.kern1.e</key>
     <array>
       <string>e</string>
-      <string>ae</string>
       <string>egrave</string>
       <string>eacute</string>
       <string>edotaccent</string>
       <string>eogonek</string>
-      <string>oe</string>
     </array>
     <key>public.kern1.eight</key>
     <array>
@@ -228,7 +241,6 @@
     <array>
       <string>h</string>
       <string>hcircumflex</string>
-      <string>hbar</string>
     </array>
     <key>public.kern1.hyphen</key>
     <array>
@@ -246,29 +258,19 @@
     <array>
       <string>i</string>
       <string>iogonek</string>
-    </array>
-    <key>public.kern1.j</key>
-    <array>
-      <string>j</string>
       <string>ij</string>
     </array>
     <key>public.kern1.k</key>
     <array>
       <string>k</string>
       <string>uni0137</string>
-    </array>
-    <key>public.kern1.l</key>
-    <array>
-      <string>l</string>
-      <string>uni013C</string>
+      <string>kgreenlandic</string>
     </array>
     <key>public.kern1.n</key>
     <array>
       <string>n</string>
-      <string>ntilde</string>
       <string>nacute</string>
       <string>uni0146</string>
-      <string>ncaron</string>
       <string>napostrophe</string>
     </array>
     <key>public.kern1.o</key>
@@ -321,20 +323,6 @@
       <string>uni0163</string>
       <string>uni021B</string>
     </array>
-    <key>public.kern1.u</key>
-    <array>
-      <string>u</string>
-      <string>ugrave</string>
-      <string>uacute</string>
-      <string>ucircumflex</string>
-      <string>udieresis</string>
-      <string>utilde</string>
-      <string>umacron</string>
-      <string>ubreve</string>
-      <string>uring</string>
-      <string>uhungarumlaut</string>
-      <string>uogonek</string>
-    </array>
     <key>public.kern1.w</key>
     <array>
       <string>w</string>
@@ -379,12 +367,14 @@
       <string>I</string>
       <string>K</string>
       <string>L</string>
+      <string>N</string>
       <string>P</string>
       <string>R</string>
       <string>Egrave</string>
       <string>Eacute</string>
       <string>Ecircumflex</string>
       <string>Edieresis</string>
+      <string>Ntilde</string>
       <string>Thorn</string>
       <string>Dcaron</string>
       <string>Emacron</string>
@@ -398,6 +388,9 @@
       <string>uni013B</string>
       <string>Lcaron</string>
       <string>Ldot</string>
+      <string>Nacute</string>
+      <string>uni0145</string>
+      <string>Ncaron</string>
       <string>Racute</string>
       <string>uni0156</string>
       <string>Rcaron</string>
@@ -438,14 +431,6 @@
     <array>
       <string>J</string>
       <string>Jcircumflex</string>
-    </array>
-    <key>public.kern2.N</key>
-    <array>
-      <string>N</string>
-      <string>Ntilde</string>
-      <string>Nacute</string>
-      <string>uni0145</string>
-      <string>Ncaron</string>
     </array>
     <key>public.kern2.O</key>
     <array>
@@ -519,19 +504,12 @@
       <string>agrave</string>
       <string>aacute</string>
       <string>acircumflex</string>
-      <string>atilde</string>
       <string>adieresis</string>
       <string>aring</string>
+      <string>ae</string>
       <string>amacron</string>
       <string>abreve</string>
       <string>aogonek</string>
-    </array>
-    <key>public.kern2.b</key>
-    <array>
-      <string>b</string>
-      <string>h</string>
-      <string>k</string>
-      <string>uni0137</string>
     </array>
     <key>public.kern2.c</key>
     <array>
@@ -551,9 +529,7 @@
     <key>public.kern2.d</key>
     <array>
       <string>d</string>
-      <string>q</string>
       <string>dcaron</string>
-      <string>dcroat</string>
     </array>
     <key>public.kern2.e</key>
     <array>
@@ -629,6 +605,11 @@
     <array>
       <string>i</string>
       <string>ij</string>
+    </array>
+    <key>public.kern2.k</key>
+    <array>
+      <string>k</string>
+      <string>uni0137</string>
     </array>
     <key>public.kern2.l</key>
     <array>

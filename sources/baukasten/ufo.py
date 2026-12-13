@@ -84,6 +84,7 @@ def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0):
         openTypeNameManufacturer=cfg.DESIGNER,
         openTypeNameLicense=cfg.LICENSE_NAME,
         openTypeNameVersion="Version %s" % cfg.VERSION,
+        openTypeHeadCreated="2026/12/13 00:00:00",
         openTypeOS2VendorID=cfg.VENDOR_ID,
         openTypeOS2Type=[],
         openTypeOS2WeightClass=int(gewicht),
@@ -92,8 +93,9 @@ def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0):
         openTypeHheaAscender=ZEILE_OBEN, openTypeHheaDescender=ZEILE_UNTEN, openTypeHheaLineGap=0,
         openTypeOS2TypoAscender=ZEILE_OBEN, openTypeOS2TypoDescender=ZEILE_UNTEN, openTypeOS2TypoLineGap=0,
         openTypeOS2WinAscent=ZEILE_OBEN, openTypeOS2WinDescent=-ZEILE_UNTEN,
-        postscriptUnderlinePosition=-100, postscriptUnderlineThickness=int(round(max(30, 2 * P.hy * 0.9))),
-        openTypeOS2StrikeoutPosition=int(P.xh * 0.52), openTypeOS2StrikeoutSize=int(round(max(30, 2 * P.hy * 0.9))),
+        # Unterstreichung und Durchstreichung in allen Schnitten gleich (mischbar in einer Zeile)
+        postscriptUnderlinePosition=-110, postscriptUnderlineThickness=64,
+        openTypeOS2StrikeoutPosition=290, openTypeOS2StrikeoutSize=64,
     )
     if cfg.LICENSE_URL:
         info["openTypeNameLicenseURL"] = cfg.LICENSE_URL

@@ -2,6 +2,6 @@
 <glyph name="nine.osf.tf" format="2">
   <advance width="646"/>
   <outline>
-    <component base="nine.osf" xOffset="17"/>
+    <component base="nine.osf" xOffset="9"/>
   </outline>
 </glyph>

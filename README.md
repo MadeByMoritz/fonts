@@ -1,3 +1,121 @@
 # Moritz Fonts
 
-Eigene Schriften für Made by Moritz. Der Erstaufbau liegt auf dem Branch `erstaufbau`.
+Zwei eigene Schriftfamilien und eine Kursive für Made by Moritz, von Grund auf selbst konstruiert: Quellen als Python-Skripte, UFO-Master, fertige TTF, Webfonts, Vorschauen und Installationspakete.
+
+| Schrift | Wofür | Schnitte |
+|---|---|---|
+| **Moritz Pulse** (Display) | Titel, Überschriften, große Schrift | ExtraLight 200, Regular 400, Bold 700, Black 900; variabel `wght` 200–900 |
+| **Moritz Sans** (Text) | Fließtext und Oberflächen: Websites, Apps, Betriebssystem, Handy | ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700; variabel `wght` 200–700 |
+| **Moritz Sans-Cursive** (Kursive) | Hervorhebungen im Fließtext | dieselben sechs Schnitte wie Moritz Sans; variabel `wght` 200–700 |
+
+![Moritz Pulse](specimen/vorschau-display-hell.png#gh-light-mode-only)
+![Moritz Pulse](specimen/vorschau-display-dunkel.png#gh-dark-mode-only)
+
+![Moritz Sans](specimen/vorschau-text-hell.png#gh-light-mode-only)
+![Moritz Sans](specimen/vorschau-text-dunkel.png#gh-dark-mode-only)
+
+![Moritz Sans-Cursive](specimen/vorschau-cursive-hell.png#gh-light-mode-only)
+![Moritz Sans-Cursive](specimen/vorschau-cursive-dunkel.png#gh-dark-mode-only)
+
+Jeder Schnitt enthält denselben Zeichensatz: Basis-Latein, Latin-1, Latin Extended-A, Typografie, Währung, Mathematik, Pfeile und Oberflächen-Symbole. Die vollständige Liste steht in [`docs/ZEICHEN.md`](docs/ZEICHEN.md), alle Blätter liegen in [`specimen/`](specimen/), jedes Zeichen einzeln in [`svg/`](svg/).
+
+## Die Kursive
+
+Moritz Sans-Cursive ist eine echte Kursive mit eigenen Formen – einstöckiges a, weiche Ein- und Ausläufe –, kein schräggestelltes Moritz Sans. Sie zeichnet nur Buchstaben und Ziffern neu. Satzzeichen, Symbole, Währung, Pfeile, `@` und `™` stammen unverändert aus dem gleich schweren Schnitt von Moritz Sans und liegen in den Dateien der Kursiven, damit auch außerhalb des Webs nichts aus einer Systemschrift nachrückt.
+
+In Programmen ist sie der kursive Stil der Familie „Moritz Sans": Die Kursiv-Schaltfläche und `font-style: italic` greifen von selbst auf sie zu. Wer sie lieber als eigene Familie führt, stellt in `sources/config.py` `CURSIVE_EIGENE_FAMILIE = True` und baut neu.
+
+## Einbindung im Web
+
+Die Schriften immer lokal ausliefern, nicht über ein CDN. `css/fonts.css` bindet die drei variablen WOFF2-Dateien aus `fonts/webfonts` ein und setzt `font-display: swap`.
+
+```html
+<link rel="stylesheet" href="css/fonts.css">
+```
+
+```css
+:root {
+  --font-display: "Moritz Pulse", "Moritz Sans", system-ui, sans-serif;
+  --font-text: "Moritz Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-text);
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+em {
+  font-style: italic; /* greift auf Moritz Sans-Cursive zu */
+}
+```
+
+Die Kursive ist zusätzlich unter ihrem eigenen Namen erreichbar: `font-family: "Moritz Sans-Cursive"`. Für ältere Browser ohne variable Fonts liegen alle Schnitte auch einzeln als WOFF2 in `fonts/webfonts`.
+
+## OpenType-Features
+
+```css
+.preis   { font-variant-numeric: oldstyle-nums; }   /* onum: Mediävalziffern */
+.tabelle { font-variant-numeric: tabular-nums; }    /* tnum: Tabellenziffern */
+.code    { font-variant-numeric: slashed-zero; }    /* zero: durchgestrichene Null */
+.marke   { font-feature-settings: "ss01"; }         /* ss01: O mit Zeitmarke, nur Moritz Pulse */
+```
+
+Dazu kommen `case` (höher gestellte Satzzeichen im Versalsatz), `frac`, `sups`, `subs` und `ordn`. Kerning und Akzentpositionierung sind immer aktiv.
+
+## Installation
+
+- **Windows**: die Dateien aus `fonts/ttf` markieren, Rechtsklick, „Für alle Benutzer installieren". Mehr, auch zum Ersetzen der Systemschrift: [`install/windows.md`](install/windows.md).
+- **Linux**: `fonts/ttf/*.ttf` nach `~/.local/share/fonts/moritz/` kopieren, `fc-cache -f`. Mit der fontconfig-Datei wird Moritz Sans zur Standardschrift: [`install/linux/`](install/linux/).
+- **Android**: Magisk-Modul `install/android/moritz-fonts-magisk.zip` für Geräte mit Root, dazu Hinweise für Samsung ohne Root: [`install/android/`](install/android/).
+
+Die statischen TTF in `fonts/ttf` sind mit ttfautohint gehintet, die variablen in `fonts/variable` ungehintet. Je Familie entweder die statischen oder die variablen Dateien installieren, nicht beide.
+
+## Selbst bauen
+
+Voraussetzungen: Python 3 (getestet mit 3.13) und die Pakete aus `requirements.txt` (nur Open-Source-Werkzeuge, Versionen festgeschrieben).
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python3 scripts/build.py
+```
+
+Der eine Befehl schreibt aus den Rezepten in `sources/` alles neu: UFO-Master, `features.fea` und Designspace je Familie, die Fonts in `fonts/`, das Magisk-Modul, die Vorschauen in `svg/` und `specimen/`, dazu `docs/ZEICHEN.md` und `docs/PRUEFUNG.md`. Namen, Copyright und Lizenzangaben stehen an einer Stelle: `sources/config.py`.
+
+| Befehl | Zweck |
+|---|---|
+| `python3 scripts/build.py --nur text` | nur eine Familie bauen (`display`, `text`, `cursive`) |
+| `python3 scripts/specimen.py` | nur die Vorschauen neu erzeugen |
+| `python3 scripts/check.py --fontbakery` | Prüfung einschließlich fontbakery |
+| `python3 scripts/entwurf.py aus.svg text:400:"Hallo"` | schnelle Probe direkt aus den Rezepten, ohne Font-Bau |
+
+Wie die Formen entstehen, steht in [`docs/DESIGN.md`](docs/DESIGN.md). Die UFO-Master und Designspace-Dateien in `sources/*/` lassen sich in Fontra, FontForge oder Glyphs öffnen; sie werden bei jedem Bau überschrieben.
+
+## Umstieg im Styleguide
+
+Die fünf fremden Schriften in `madebymoritz/styleguide-for-all` werden in Überschriften und Fließtext so ersetzt:
+
+| Heute | Marke | Künftig |
+|---|---|---|
+| Poppins 600 / 700 | Made by Moritz | Überschriften: Moritz Pulse Bold 700. Text und Oberfläche: Moritz Sans Regular 400, Hervorhebung SemiBold 600 |
+| Outfit Medium | Moritzsoft | Moritz Sans Medium 500 |
+| Outfit Black | Moritzsoft | Moritz Pulse Black 900 |
+| Syne 400 | LayerNX Classic | Moritz Sans Regular 400 |
+| Syne 700 / 800 | LayerNX Classic, MoritzLabs | Moritz Pulse Bold 700 / Black 900 |
+| Space Mono, soweit für Überschriften und Text benutzt | LayerNX Classic, MoritzLabs | Beschriftungen und Werte: Moritz Sans Regular 400 mit Tabellenziffern (`tnum`), für die Null in Kennungen `zero`. Für Code bleibt eine Monospace-Schrift nötig; sie ist nicht Teil dieses Repos |
+| Nunito Black | 343.im | Moritz Pulse Black 900, Text in Moritz Sans |
+
+Kursiver Text läuft überall in Moritz Sans-Cursive. Die Logos und Wortmarken bleiben unverändert; sie sind in Pfade umgewandelt.
+
+## Lizenz und Herkunft
+
+Die Schriften stehen unter der Moritz Open License (MOL), siehe [`LICENSE.md`](LICENSE.md).
+
+Alle Formen sind aus eigener Geometrie entstanden, ohne fremde Schriftdaten – der Nachweis steht in [`docs/HERKUNFT.md`](docs/HERKUNFT.md).

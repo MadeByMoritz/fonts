@@ -1,0 +1,13 @@
+{
+  "opentype/name/match_familyname_fullfont": "Folge der Namensvorgabe im Auftrag: Der volle Name der Kursiven lautet „Moritz Sans-Cursive“ plus Gewicht (zum Beispiel „Moritz Sans-Cursive Light“). Für die Stilverknüpfung steht in Name 1 aber „Moritz Sans Light“. Der volle Name beginnt deshalb bei ExtraLight, Light, Medium und SemiBold nicht mit dem Familiennamen. Regular und Bold sind nicht betroffen. Die Stilverknüpfung selbst (Stil-Bits, Name 1/2, Name 16/17) prüft check.py.",
+  "opentype/fsselection": "fontbakery liest den Stil aus dem Dateinamen und kennt „Cursive“ nicht; es hält den variablen Font deshalb für aufrecht. Der Font ist der kursive Stil von Moritz Sans, das Kursiv-Bit ist nach Auftrag gesetzt.",
+  "opentype/mac_style": "Wie bei opentype/fsselection: fontbakery erkennt „Cursive“ im Dateinamen nicht als kursiv. Das Kursiv-Bit in head.macStyle ist gewollt.",
+  "opentype/italic_angle": "Wie bei opentype/fsselection: Der Font ist kursiv (Neigung 10 Grad), italicAngle ist nach Auftrag gesetzt.",
+  "opentype/fvar/regular_coords_correct": "Die benannten Instanzen der Kursiven heißen nach Auftrag „Cursive“, „Bold Cursive“ und so weiter, nicht „Regular“ und „Bold“. Die Instanz bei wght 400 ist vorhanden.",
+  "varfont/bold_wght_coord": "Wie bei regular_coords_correct: Die Instanz bei wght 700 heißt „Bold Cursive“.",
+  "opentype/STAT/ital_axis": "fontbakery sucht den aufrechten Partner über den Dateinamen („Italic“ gegen „Regular“) und findet ihn wegen des Namens „Cursive“ nicht. Beide variablen Fonts tragen eine STAT-Tabelle mit der Achse ital (Moritz Sans: 0, verknüpft mit 1; Kursive: 1).",
+  "contour_count": "Die Prüfung vergleicht die Zahl der Konturen mit dem, was in einer Sammlung anderer Schriften üblich ist. Abweichungen sind hier Entwurf: zum Beispiel das @ als geschlossener Ring mit eingestelltem a, das ™ mit Unterstrich, ª und º mit Unterstrich, das konstruierte & der Display.",
+  "mandatory_avar_table": "Die Gewichtsachse verläuft zwischen den Mastern linear; eine avar-Tabelle ist nicht nötig.",
+  "overlapping_path_segments": "Betrifft einzelne Zeichen, in denen zwei Striche mit deckungsgleichen Eckrundungen aufeinanderliegen (zum Beispiel Stamm und Arm am selben Eckpunkt) oder in denen nach dem Entfernen der Überlappungen ein doppelter Kurvenabschnitt stehen bleibt. Die Darstellung ist davon nicht betroffen.",
+  "soft_hyphen": "U+00AD gehört zum Pflicht-Zeichensatz des Auftrags."
+}

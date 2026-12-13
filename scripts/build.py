@@ -4,7 +4,7 @@
 #   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
 #   2. variable TTF (fontmake), statische TTF je Schnitt (Interpolation, Überlappungen entfernt)
 #   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
-#   4. WOFF2
+#   4. WOFF2 und das Magisk-Modul für Android
 #   5. Vorschauen (specimen.py) und Prüfung (check.py)
 #
 #   python3 scripts/build.py                 alles
@@ -32,6 +32,8 @@ FAMILIEN = {
 }
 REIHENFOLGE = ["display", "text", "cursive"]
 BAU = os.path.join(WURZEL, "build")
+# Fester Zeitstempel: Derselbe Quellstand ergibt Byte für Byte dieselben Dateien.
+ZEITSTEMPEL = "1797120000"          # 2026-12-13 00:00:00 UTC
 
 
 def log(*a):
@@ -99,7 +101,8 @@ def quellen(art):
 # ------------------------------------------------------------------ 2. Fonts bauen
 def fontmake(args):
     cmd = [sys.executable, "-m", "fontmake"] + args
-    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                       env=dict(os.environ, SOURCE_DATE_EPOCH=ZEITSTEMPEL))
     if r.returncode != 0:
         print(r.stdout)
         raise SystemExit("fontmake ist fehlgeschlagen: " + " ".join(args))
@@ -135,7 +138,58 @@ def baue_fonts(art, ds):
     return aus
 
 
-# ------------------------------------------------------------------ 3. Nachbearbeitung
+# ------------------------------------------------------------------ 3. Pakete
+def magisk_paket():
+    """Packt das Magisk-Modul für Android aus den fertigen Fonts (install/android)."""
+    import zipfile
+    ttf = os.path.join(WURZEL, "fonts", "ttf")
+    var = os.path.join(WURZEL, "fonts", "variable")
+    inhalt = {
+        "Roboto-Regular.ttf": os.path.join(var, "MoritzSans[wght].ttf"),
+        "RobotoStatic-Regular.ttf": os.path.join(ttf, "MoritzSans-Regular.ttf"),
+        "Roboto-Thin.ttf": os.path.join(ttf, "MoritzSans-ExtraLight.ttf"),
+        "Roboto-Light.ttf": os.path.join(ttf, "MoritzSans-Light.ttf"),
+        "Roboto-Medium.ttf": os.path.join(ttf, "MoritzSans-Medium.ttf"),
+        "Roboto-Bold.ttf": os.path.join(ttf, "MoritzSans-Bold.ttf"),
+        "Roboto-Black.ttf": os.path.join(ttf, "MoritzSans-Bold.ttf"),
+        "Roboto-Italic.ttf": os.path.join(ttf, "MoritzSans-Cursive.ttf"),
+        "Roboto-ThinItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveExtraLight.ttf"),
+        "Roboto-LightItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveLight.ttf"),
+        "Roboto-MediumItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveMedium.ttf"),
+        "Roboto-BoldItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveBold.ttf"),
+        "Roboto-BlackItalic.ttf": os.path.join(ttf, "MoritzSans-CursiveBold.ttf"),
+    }
+    if not all(os.path.exists(p) for p in inhalt.values()):
+        log("Magisk-Modul übersprungen (es fehlen Fonts)")
+        return
+    version = config.VERSION
+    code = int(float(version) * 1000)
+    prop = ("id=moritz-fonts\nname=Moritz Sans als Systemschrift\nversion=v%s\nversionCode=%d\n"
+            "author=Made by Moritz\ndescription=Legt Moritz Sans und Moritz Sans-Cursive systemlos ueber Roboto.\n" % (version, code))
+    installer = ("#!/sbin/sh\n# Author: Moritz\n# Uebergibt die Installation an Magisk.\numask 022\nOUTFD=$2\nZIPFILE=$3\n"
+                 "ui_print() { echo \"ui_print $1\" >> /proc/self/fd/$OUTFD; }\n"
+                 "if [ ! -f /data/adb/magisk/util_functions.sh ]; then\n  ui_print \"Bitte Magisk 20.4 oder neuer installieren\"\n  exit 1\nfi\n"
+                 ". /data/adb/magisk/util_functions.sh\ninstall_module\nexit 0\n")
+    ziel = os.path.join(WURZEL, "install", "android", "moritz-fonts-magisk.zip")
+    datum = (2026, 12, 13, 0, 0, 0)
+
+    def eintrag(z, name, daten, modus=0o644):
+        zi = zipfile.ZipInfo(name, datum)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = (modus & 0xFFFF) << 16
+        z.writestr(zi, daten)
+
+    with zipfile.ZipFile(ziel, "w") as z:
+        eintrag(z, "META-INF/com/google/android/update-binary", installer, 0o755)
+        eintrag(z, "META-INF/com/google/android/updater-script", "#MAGISK\n")
+        eintrag(z, "module.prop", prop)
+        for name in sorted(inhalt):
+            with open(inhalt[name], "rb") as f:
+                eintrag(z, "system/fonts/" + name, f.read())
+    log("Magisk-Modul gepackt: install/android/moritz-fonts-magisk.zip")
+
+
+# ------------------------------------------------------------------ 4. Ablauf
 def main():
     ap = argparse.ArgumentParser(description="Baut Moritz Pulse, Moritz Sans und Moritz Sans-Cursive.")
     ap.add_argument("--nur", choices=REIHENFOLGE, action="append")
@@ -145,11 +199,13 @@ def main():
     a = ap.parse_args()
     import nachbearbeitung
     arten = a.nur or REIHENFOLGE
+    os.environ["SOURCE_DATE_EPOCH"] = ZEITSTEMPEL
     t0 = time.time()
     for art in arten:
         ds, glyphen, kerndaten = quellen(art)
         aus = baue_fonts(art, ds)
         nachbearbeitung.alles(art, aus, hinting=not a.ohne_hinting)
+    magisk_paket()
     if not a.ohne_vorschau:
         import specimen
         specimen.main(arten)

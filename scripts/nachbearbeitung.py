@@ -27,8 +27,7 @@ def log(*a):
 
 
 def _name(font, nid, text):
-    font["name"].setName(text, nid, 3, 1, 0x409)
-    font["name"].setName(text, nid, 1, 0, 0)
+    font["name"].setName(text, nid, 3, 1, 0x409)      # nur Windows/Unicode, keine Mac-Einträge
 
 
 def _name_weg(font, nid):
@@ -76,6 +75,23 @@ def _gasp_ungehintet(font):
     font["gasp"] = g
 
 
+def _stat(font, art, werte):
+    ist_kursiv = art == "cursive" and not config.CURSIVE_EIGENE_FAMILIE
+    ital = [dict(value=1, name="Cursive")] if ist_kursiv else [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]
+    if "STAT" in font:
+        del font["STAT"]
+    buildStatTable(font, [dict(tag="wght", name="Weight", values=werte), dict(tag="ital", name="Italic", values=ital)],
+                   elidedFallbackName="Cursive" if ist_kursiv else "Regular", macNames=False)
+
+
+def _stat_wert(d):
+    w = dict(value=d["gewicht"], name=d["achsname"])
+    if d["gewicht"] == 400:
+        w["flags"] = 0x2
+        w["linkedValue"] = 700
+    return w
+
+
 def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
     font = TTFont(quelle)
     _gemeinsam(font, d["ps"])
@@ -86,6 +102,7 @@ def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
     _stilbits(font, d["kursiv"], d["fett"])
     font["OS/2"].usWeightClass = d["gewicht"]
     _gasp_ungehintet(font)
+    _stat(font, art, [_stat_wert(d)])
     zw = quelle[:-4] + "-fertig.ttf"
     font.save(zw)
     gehintet = False
@@ -98,6 +115,10 @@ def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
             log("Hinting fehlgeschlagen für %s: %s" % (d["ps"], e))
     if not gehintet:
         shutil.copyfile(zw, ziel_ttf)
+    else:
+        f1 = TTFont(ziel_ttf)
+        f1["head"].flags |= 1 << 3             # gehintet: Größen auf ganze Pixel runden
+        f1.save(ziel_ttf)
     f2 = TTFont(ziel_ttf)
     f2.flavor = "woff2"
     f2.save(ziel_woff2)
@@ -112,7 +133,8 @@ def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
         _name_weg(font, nid)
     for nid, text in namen.namenstabelle(reg).items():
         _name(font, nid, text)
-    _name(font, 25, reg["ps"].split("-Regular")[0] if reg["ps"].endswith("-Regular") else reg["ps"])
+    praefix = reg["ps"].split("-Regular")[0] if reg["ps"].endswith("-Regular") else reg["ps"]
+    _name(font, 25, "".join(c for c in praefix if c.isalnum()))
     _stilbits(font, reg["kursiv"], False)
     # fvar-Instanzen benennen
     nach_gewicht = {d["gewicht"]: d for d in schn}
@@ -123,19 +145,7 @@ def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
         _name(font, nid, d["typo_stil"]); inst.subfamilyNameID = nid; nid += 1
         _name(font, nid, d["ps"]); inst.postscriptNameID = nid; nid += 1
     # STAT: Gewichtsachse und Kursiv-Achse
-    werte = []
-    for d in schn:
-        w = dict(value=d["gewicht"], name=d["achsname"])
-        if d["gewicht"] == 400:
-            w["flags"] = 0x2
-            w["linkedValue"] = 700
-        werte.append(w)
-    ist_kursiv = art == "cursive"
-    ital = [dict(value=1, name="Cursive")] if ist_kursiv else [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]
-    if "STAT" in font:
-        del font["STAT"]
-    buildStatTable(font, [dict(tag="wght", name="Weight", values=werte), dict(tag="ital", name="Italic", values=ital)],
-                   elidedFallbackName="Cursive" if ist_kursiv else "Regular")
+    _stat(font, art, [_stat_wert(d) for d in schn])
     # ungehintet: gasp und Standard-prep (Aussetzer-Kontrolle)
     _gasp_ungehintet(font)
     from fontTools.ttLib.tables import ttProgram

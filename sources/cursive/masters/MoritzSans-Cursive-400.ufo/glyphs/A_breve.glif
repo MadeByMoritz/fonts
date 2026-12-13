@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Abreve" format="2">
-  <advance width="653"/>
+  <advance width="666"/>
   <unicode hex="0102"/>
-  <anchor x="288" y="0" name="bottom"/>
-  <anchor x="554" y="0" name="ogonek"/>
-  <anchor x="412" y="853" name="top"/>
+  <anchor x="290" y="0" name="bottom"/>
+  <anchor x="555" y="0" name="ogonek"/>
+  <anchor x="413" y="853" name="top"/>
   <outline>
     <component base="A"/>
-    <component base="uni0306.case" xOffset="412"/>
+    <component base="uni0306.case" xOffset="413"/>
   </outline>
 </glyph>

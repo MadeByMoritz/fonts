@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Emacron" format="2">
-  <advance width="613"/>
+  <advance width="635"/>
   <unicode hex="0112"/>
-  <anchor x="279" y="0" name="bottom"/>
-  <anchor x="434" y="0" name="ogonek"/>
-  <anchor x="403" y="853" name="top"/>
+  <anchor x="289" y="0" name="bottom"/>
+  <anchor x="444" y="0" name="ogonek"/>
+  <anchor x="412" y="853" name="top"/>
   <outline>
     <component base="E"/>
-    <component base="uni0304.case" xOffset="403"/>
+    <component base="uni0304.case" xOffset="412"/>
   </outline>
 </glyph>

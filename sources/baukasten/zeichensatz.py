@@ -35,6 +35,9 @@ for _n, _l in GRUPPEN:
             ALLE.append(_c)
 
 LEERZEICHEN = {0x20, 0xA0, 0x2002, 0x2003, 0x2007, 0x2009, 0x200A, 0x200B, 0x202F, 0xAD}
+# Das weiche Trennzeichen U+00AD trägt die Form des Bindestrichs: Es wird nur sichtbar,
+# wenn an dieser Stelle getrennt wird. Alle anderen Leerzeichen haben keinen Umriss.
+OHNE_UMRISS = LEERZEICHEN - {0xAD}
 
 _EIGENE = {0x162: "uni0162", 0x163: "uni0163", 0x2C6: "circumflex", 0x20: "space"}
 

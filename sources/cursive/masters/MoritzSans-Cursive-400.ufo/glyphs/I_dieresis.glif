@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Idieresis" format="2">
-  <advance width="220"/>
+  <advance width="239"/>
   <unicode hex="00CF"/>
-  <anchor x="64" y="0" name="bottom"/>
-  <anchor x="64" y="0" name="ogonek"/>
-  <anchor x="188" y="853" name="top"/>
+  <anchor x="74" y="0" name="bottom"/>
+  <anchor x="74" y="0" name="ogonek"/>
+  <anchor x="197" y="853" name="top"/>
   <outline>
     <component base="I"/>
-    <component base="uni0308.case" xOffset="188"/>
+    <component base="uni0308.case" xOffset="197"/>
   </outline>
 </glyph>

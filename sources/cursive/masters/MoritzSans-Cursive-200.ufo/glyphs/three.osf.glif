@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="three.osf" format="2">
-  <advance width="543"/>
+  <advance width="579"/>
   <outline>
     <component base="three" xOffset="-32" yOffset="-180"/>
   </outline>

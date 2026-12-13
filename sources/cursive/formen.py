@@ -17,7 +17,19 @@ SCHRAEG = math.tan(math.radians(NEIGUNG_GRAD))
 
 MASTER = T.MASTER
 INSTANZEN = T.INSTANZEN
-Param = T.Param
+
+
+class Param(T.Param):
+    """Maße wie Moritz Sans; die Kleinbuchstaben laufen etwas schmaler, damit die
+    Ein- und Ausläufe die Laufweite nicht vergrößern."""
+
+    def __init__(self, gewicht, m=1.0, sf=None):
+        T.Param.__init__(self, gewicht, m, sf)
+        self.kursiv = True
+
+    def klein(self, m, sf):
+        return Param(self.gewicht, m, sf)
+
 
 R = Rezepte(T.R)       # Ausgangspunkt: alle Rezepte von Moritz Sans
 z = R.z
@@ -28,25 +40,25 @@ def einlauf(P, x, H, st=None):
     """Beginn eines Stamms mit weichem Einlauf von links oben. Liefert den Pfad am
     Stamm, bereit zum Weiterzeichnen nach unten."""
     st = st or P.stift
-    e = P.xh * 0.105 + st.hx * 1.25
+    e = P.xh * 0.085 + st.hx * 1.1
     y = H - st.hy * 0.96
     return Pfad(x - e, y - e * 0.10, s=0.86).kurve((x - e * 0.55, y), (x - e * 0.30, y), (x - e * 0.20, y)) \
         .kurve((x - e * 0.08, y), (x, y - e * 0.22), (x, y - e * 0.62))
 
 
 def auslauf(p, P, st=None, r=None):
-    """Führt einen Stamm unten in einen weichen Auslauf nach rechts."""
+    """Führt einen Stamm unten in einen weichen, kurzen Auslauf nach rechts.
+    Liefert, wie weit der Auslauf über die Stammmitte hinausreicht."""
     st = st or P.stift
-    r = r or (P.xh * 0.17 + st.hx * 0.9)
+    r = r or (P.xh * 0.125 + st.hx * 0.5)
     yb = st.hy - P.os * 0.4
     x = p.pos[0]
-    p.v(yb + r * 1.0).bogen(x + r * 0.92, yb, "v", P.k)
-    p.kurve((x + r * 1.15, yb), (x + r * 1.32, yb + st.hy * 0.25), (x + r * 1.48, yb + st.hy * 0.9), s=0.9)
-    return r * 1.48
+    p.v(yb + r * 1.0).bogen(x + r * 0.95, yb, "v", P.k).h(x + r * 1.14, s=0.9)
+    return r * 1.14
 
 
 def _rsb(P):
-    return P.so * 0.7
+    return P.so * 0.35 + P.xh * 0.16
 
 
 @z("dotlessi")
@@ -58,7 +70,7 @@ def _dotlessi(P):
     W = st.hx + a
     g.merk["stamm"] = st.hx
     g.ank("top", st.hx, P.xh); g.ank("bottom", st.hx, 0)
-    return g.fertig(P.sg * 0.55, W, _rsb(P))
+    return g.fertig(P.sg * 0.5, W, _rsb(P) - P.xh * 0.16)
 
 
 @z("i")
@@ -85,23 +97,23 @@ def _l(P):
     g.strich(p)
     g.merk["stamm"] = st.hx
     g.ank("top", st.hx, P.asc); g.ank("bottom", st.hx, 0)
-    return g.fertig(P.sg, st.hx + a, _rsb(P))
+    return g.fertig(P.sg, st.hx + a, _rsb(P) - P.xh * 0.16)
 
 
 @z("n")
 def _n(P):
-    g = G(P); W = P.w(496); st = P.stift
+    g = G(P); W = P.w(482); st = P.stift
     g.strich(einlauf(P, st.hx, P.xh).v(0))
     p = T.n_bogen(P, 0, W, P.xh, y_fuss=st.hy + P.xh * 0.3)
     auslauf(p, P)
     g.strich(p)
     g.ank("top", W * 0.5, P.xh); g.ank("bottom", W * 0.5, 0)
-    return g.fertig(P.sg * 0.62, W, _rsb(P) - P.xh * 0.16)
+    return g.fertig(P.sg * 0.5, W, _rsb(P) - P.xh * 0.16)
 
 
 @z("h")
 def _h(P):
-    g = G(P); W = P.w(496); st = P.stift
+    g = G(P); W = P.w(482); st = P.stift
     g.strich(Pfad(st.hx, 0).v(P.asc))
     p = T.n_bogen(P, 0, W, P.xh, y_fuss=st.hy + P.xh * 0.3)
     auslauf(p, P)
@@ -112,14 +124,14 @@ def _h(P):
 
 @z("m")
 def _m(P):
-    g = G(P); W = P.w(776); st = P.stift; wb = (W + 2 * st.hx) / 2.0
+    g = G(P); W = P.w(752); st = P.stift; wb = (W + 2 * st.hx) / 2.0
     g.strich(einlauf(P, st.hx, P.xh).v(0))
     g.strich(T.n_bogen(P, 0, wb, P.xh))
     p = T.n_bogen(P, wb - 2 * st.hx, wb, P.xh, y_fuss=st.hy + P.xh * 0.3)
     auslauf(p, P)
     g.strich(p)
     g.ank("top", W * 0.5, P.xh); g.ank("bottom", W * 0.5, 0)
-    return g.fertig(P.sg * 0.62, W, _rsb(P) - P.xh * 0.16)
+    return g.fertig(P.sg * 0.5, W, _rsb(P) - P.xh * 0.16)
 
 
 @z("r")
@@ -134,12 +146,12 @@ def _r(P):
     p.kurve((xt + (ex - xt) * 0.5, yt), (ex - (ex - xt) * 0.3, ey + (yt - ey) * 0.55), (ex, ey))
     g.strich(p)
     g.ank("top", W * 0.52, P.xh); g.ank("bottom", st.hx, 0)
-    return g.fertig(P.sg * 0.62, W, P.so * 0.5)
+    return g.fertig(P.sg * 0.5, W, P.so * 0.5)
 
 
 @z("u")
 def _u(P):
-    g = G(P); W = P.w(496); st = P.stift
+    g = G(P); W = P.w(482); st = P.stift
     # linker Stamm mit Einlauf, Bogen unten, ausgedünnter Anschluss an den rechten Stamm
     xl, xr = st.hx, W - st.hx
     yb = -P.os + st.hy
@@ -153,7 +165,7 @@ def _u(P):
     g.strich(q)
     g.ank("top", W * 0.5, P.xh); g.ank("bottom", W * 0.5, 0)
     g.ank("ogonek", xr + a * 0.6, 0)
-    return g.fertig(P.sg * 0.62, W, _rsb(P) - P.xh * 0.16)
+    return g.fertig(P.sg * 0.5, W, _rsb(P) - P.xh * 0.16)
 
 
 def _bauch_rechts(g, P, W, st):
@@ -164,7 +176,7 @@ def _bauch_rechts(g, P, W, st):
 @z("a")
 def _a(P):
     """Einstöckiges kursives a: Bauch und Stamm mit Auslauf."""
-    g = G(P); W = P.w(520); st = P.stift
+    g = G(P); W = P.w(500); st = P.stift
     _bauch_rechts(g, P, W, st)
     q = Pfad(W - st.hx, P.xh)
     a = auslauf(q, P)
@@ -176,7 +188,7 @@ def _a(P):
 
 @z("d")
 def _d(P):
-    g = G(P); W = P.w(532); st = P.stift
+    g = G(P); W = P.w(512); st = P.stift
     _bauch_rechts(g, P, W, st)
     q = Pfad(W - st.hx, P.asc)
     auslauf(q, P)
@@ -210,7 +222,7 @@ def _p(P):
     g = G(P); W = P.w(532); st = P.stift
     g.strich(einlauf(P, st.hx, P.xh).v(P.desc))
     g.strich(T.bauch(P, 0, W, 0, P.xh))
-    return g.fertig(P.sg * 0.62, W, P.sr)
+    return g.fertig(P.sg * 0.5, W, P.sr)
 
 
 @z("ae")
@@ -235,3 +247,8 @@ def _ae(P):
     W = dx + We
     g.ank("top", W * 0.5, P.xh); g.ank("bottom", W * 0.5, 0)
     return g.fertig(P.sr, W, P.sr * 0.85)
+
+
+# Kleinbuchstaben mit eigener kursiver Form. Nur sie werden eigens zugerichtet; alle
+# anderen Buchstaben und die Ziffern behalten die Vor- und Nachbreiten von Moritz Sans.
+EIGENE_FORMEN = ("a", "d", "h", "i", "dotlessi", "j", "uni0237", "l", "m", "n", "p", "r", "u", "ae")

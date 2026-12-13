@@ -131,8 +131,6 @@
       <integer>-6</integer>
       <key>ampersand</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-48</integer>
       <key>braceleft</key>
@@ -351,8 +349,6 @@
       <integer>-6</integer>
       <key>ampersand</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-46</integer>
       <key>braceleft</key>
@@ -4873,16 +4869,12 @@
       <integer>-36</integer>
       <key>parenleft</key>
       <integer>-44</integer>
-      <key>public.kern2.A</key>
-      <integer>-10</integer>
       <key>public.kern2.J</key>
       <integer>-74</integer>
       <key>public.kern2.O</key>
       <integer>-6</integer>
       <key>public.kern2.Z</key>
       <integer>0</integer>
-      <key>public.kern2.a</key>
-      <integer>-6</integer>
       <key>public.kern2.c</key>
       <integer>-22</integer>
       <key>public.kern2.e</key>
@@ -4893,10 +4885,6 @@
       <integer>-22</integer>
       <key>public.kern2.o</key>
       <integer>-24</integer>
-      <key>public.kern2.quoteright</key>
-      <integer>-6</integer>
-      <key>public.kern2.s</key>
-      <integer>0</integer>
       <key>public.kern2.z</key>
       <integer>0</integer>
       <key>public.kern2.zero</key>
@@ -13307,8 +13295,6 @@
       <integer>-6</integer>
       <key>ampersand</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-34</integer>
       <key>braceleft</key>
@@ -13581,8 +13567,6 @@
       <integer>-4</integer>
       <key>ampersand</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-12</integer>
       <key>backslash</key>
       <integer>-36</integer>
       <key>braceleft</key>
@@ -18612,8 +18596,6 @@
       <integer>-24</integer>
       <key>ampersand</key>
       <integer>-38</integer>
-      <key>asterisk</key>
-      <integer>-6</integer>
       <key>atilde</key>
       <integer>-16</integer>
       <key>braceleft</key>
@@ -22642,8 +22624,6 @@
       <integer>-16</integer>
       <key>V</key>
       <integer>-6</integer>
-      <key>asterisk</key>
-      <integer>0</integer>
       <key>backslash</key>
       <integer>-32</integer>
       <key>bullet</key>

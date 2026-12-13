@@ -190,12 +190,12 @@ def _at(P, R_familie=None):
     g.strich(Pfad(D - sr.hx, cy).bogen(r, yb + D - sr.hy, "v", k).bogen(sr.hx, cy, "h", k)
              .bogen(r, yb + sr.hy, "v", k).bogen(D - sr.hx, cy, "h", k).schliesse(), sr)
     # kleines a der Familie in der Mitte, Strichstärke an den Ring angeglichen
-    m = interp(w, {200: 0.62, 400: 0.60, 700: 0.585, 900: 0.56})
+    m = interp(w, {200: 0.66, 400: 0.64, 700: 0.61, 900: 0.58})
     Pk = P.klein(m, fr * interp(w, {200: 0.97, 400: 0.92, 700: 0.84, 900: 0.80}))
     a = R_familie["a"](Pk)
     x0, x1 = a.koerper
     g.einfuegen(a, r - (x0 + x1) / 2.0, cy - Pk.xh / 2.0)
-    return g.fertig(P.sr * 1.2, D, P.sr * 1.2)
+    return g.fertig(P.sg * 1.05, D, P.sg * 1.05)
 
 
 @z("trademark")
@@ -644,9 +644,9 @@ def _numbersign(P):
 @z("asterisk")
 def _asterisk(P):
     g = G(P)
-    t = P.vy * interp(P.gewicht, {200: 1.0, 400: 0.88, 700: 0.78, 900: 0.70})
+    t = P.vy * interp(P.gewicht, {200: 1.0, 400: 0.84, 700: 0.62, 900: 0.48})
     st = Stift(t, t)
-    r = P.cap * 0.19
+    r = P.cap * interp(P.gewicht, {200: 0.19, 700: 0.205, 900: 0.215})
     cy = P.cap - r * 0.92
     W = 2 * r
     for wi in (90, 30, 150):

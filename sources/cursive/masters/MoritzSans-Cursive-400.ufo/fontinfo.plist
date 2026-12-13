@@ -14,6 +14,8 @@
     <string>Moritz Sans</string>
     <key>italicAngle</key>
     <real>-10.0</real>
+    <key>openTypeHeadCreated</key>
+    <string>2026/12/13 00:00:00</string>
     <key>openTypeHheaAscender</key>
     <integer>950</integer>
     <key>openTypeHheaCaretSlopeRise</key>
@@ -37,7 +39,7 @@
       <integer>7</integer>
     </array>
     <key>openTypeOS2StrikeoutPosition</key>
-    <integer>270</integer>
+    <integer>290</integer>
     <key>openTypeOS2StrikeoutSize</key>
     <integer>64</integer>
     <key>openTypeOS2Type</key>
@@ -59,7 +61,7 @@
     <key>openTypeOS2WinDescent</key>
     <integer>250</integer>
     <key>postscriptUnderlinePosition</key>
-    <integer>-100</integer>
+    <integer>-110</integer>
     <key>postscriptUnderlineThickness</key>
     <integer>64</integer>
     <key>styleName</key>

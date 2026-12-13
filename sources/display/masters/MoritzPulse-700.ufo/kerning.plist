@@ -131,8 +131,6 @@
       <integer>-14</integer>
       <key>ampersand</key>
       <integer>-16</integer>
-      <key>asterisk</key>
-      <integer>-12</integer>
       <key>backslash</key>
       <integer>-42</integer>
       <key>braceleft</key>
@@ -351,8 +349,6 @@
       <integer>-14</integer>
       <key>ampersand</key>
       <integer>-16</integer>
-      <key>asterisk</key>
-      <integer>-12</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -3707,7 +3703,7 @@
       <key>ampersand</key>
       <integer>-18</integer>
       <key>asterisk</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>backslash</key>
       <integer>-36</integer>
       <key>braceleft</key>
@@ -4433,7 +4429,7 @@
       <key>ampersand</key>
       <integer>-28</integer>
       <key>asterisk</key>
-      <integer>-42</integer>
+      <integer>-40</integer>
       <key>atilde</key>
       <integer>-8</integer>
       <key>backslash</key>
@@ -4580,7 +4576,7 @@
       <key>ampersand</key>
       <integer>-34</integer>
       <key>asterisk</key>
-      <integer>-30</integer>
+      <integer>-26</integer>
       <key>atilde</key>
       <integer>-14</integer>
       <key>backslash</key>
@@ -4735,7 +4731,7 @@
       <key>V</key>
       <integer>-32</integer>
       <key>asterisk</key>
-      <integer>-40</integer>
+      <integer>-34</integer>
       <key>backslash</key>
       <integer>-58</integer>
       <key>braceleft</key>
@@ -4826,103 +4822,95 @@
       <key>acircumflex</key>
       <integer>-10</integer>
       <key>adieresis</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>ampersand</key>
       <integer>-38</integer>
       <key>braceleft</key>
       <integer>-54</integer>
       <key>ccaron</key>
-      <integer>-32</integer>
+      <integer>-30</integer>
       <key>ccircumflex</key>
       <integer>-14</integer>
       <key>ecaron</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>ecircumflex</key>
       <integer>-24</integer>
       <key>eth</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>gcircumflex</key>
       <integer>-24</integer>
       <key>ibreve</key>
-      <integer>28</integer>
+      <integer>30</integer>
       <key>icircumflex</key>
-      <integer>76</integer>
+      <integer>74</integer>
       <key>idieresis</key>
-      <integer>50</integer>
+      <integer>48</integer>
       <key>imacron</key>
-      <integer>50</integer>
+      <integer>48</integer>
       <key>itilde</key>
-      <integer>80</integer>
+      <integer>78</integer>
       <key>j</key>
       <integer>-8</integer>
       <key>jcircumflex</key>
       <integer>26</integer>
       <key>ncaron</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>nine.osf</key>
-      <integer>-28</integer>
+      <integer>-20</integer>
       <key>ntilde</key>
       <integer>-10</integer>
       <key>ocircumflex</key>
-      <integer>-36</integer>
-      <key>one.osf</key>
-      <integer>-20</integer>
-      <key>oslash</key>
       <integer>-34</integer>
+      <key>one.osf</key>
+      <integer>-16</integer>
+      <key>oslash</key>
+      <integer>-30</integer>
       <key>otilde</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>parenleft</key>
-      <integer>-38</integer>
-      <key>public.kern2.A</key>
-      <integer>-12</integer>
+      <integer>-36</integer>
       <key>public.kern2.J</key>
-      <integer>-72</integer>
+      <integer>-70</integer>
       <key>public.kern2.O</key>
-      <integer>-14</integer>
+      <integer>-12</integer>
       <key>public.kern2.Z</key>
-      <integer>-8</integer>
-      <key>public.kern2.a</key>
       <integer>-12</integer>
       <key>public.kern2.c</key>
-      <integer>-30</integer>
+      <integer>-22</integer>
       <key>public.kern2.e</key>
-      <integer>-30</integer>
+      <integer>-22</integer>
       <key>public.kern2.eight</key>
       <integer>-12</integer>
       <key>public.kern2.g</key>
-      <integer>-30</integer>
+      <integer>-22</integer>
       <key>public.kern2.o</key>
-      <integer>-38</integer>
-      <key>public.kern2.quoteright</key>
-      <integer>-14</integer>
-      <key>public.kern2.s</key>
-      <integer>-20</integer>
+      <integer>-30</integer>
       <key>public.kern2.z</key>
       <integer>0</integer>
       <key>public.kern2.zero</key>
-      <integer>-14</integer>
+      <integer>-12</integer>
       <key>public.kern2.zero.osf</key>
-      <integer>-56</integer>
+      <integer>-48</integer>
       <key>questiondown</key>
-      <integer>-102</integer>
+      <integer>-98</integer>
       <key>scaron</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>scircumflex</key>
       <integer>-12</integer>
       <key>semicolon</key>
-      <integer>-34</integer>
+      <integer>-32</integer>
       <key>slash</key>
-      <integer>-84</integer>
+      <integer>-82</integer>
       <key>two</key>
-      <integer>-8</integer>
+      <integer>-10</integer>
       <key>two.osf</key>
-      <integer>-40</integer>
+      <integer>-36</integer>
       <key>ucircumflex</key>
       <integer>-14</integer>
       <key>udieresis</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>uhungarumlaut</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>utilde</key>
       <integer>-4</integer>
     </dict>
@@ -5084,7 +5072,7 @@
       <key>ampersand</key>
       <integer>-60</integer>
       <key>asterisk</key>
-      <integer>-84</integer>
+      <integer>-82</integer>
       <key>atilde</key>
       <integer>-44</integer>
       <key>backslash</key>
@@ -7281,7 +7269,7 @@
       <key>ampersand</key>
       <integer>-26</integer>
       <key>asterisk</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -7400,7 +7388,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>atilde</key>
       <integer>-4</integer>
       <key>backslash</key>
@@ -7525,7 +7513,7 @@
       <key>V</key>
       <integer>-32</integer>
       <key>asterisk</key>
-      <integer>-40</integer>
+      <integer>-34</integer>
       <key>backslash</key>
       <integer>-54</integer>
       <key>braceleft</key>
@@ -8023,7 +8011,7 @@
       <key>ampersand</key>
       <integer>-18</integer>
       <key>asterisk</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>backslash</key>
       <integer>-34</integer>
       <key>braceleft</key>
@@ -8471,7 +8459,7 @@
       <key>V</key>
       <integer>-34</integer>
       <key>asterisk</key>
-      <integer>-22</integer>
+      <integer>-18</integer>
       <key>backslash</key>
       <integer>-52</integer>
       <key>braceleft</key>
@@ -8574,7 +8562,7 @@
       <key>ampersand</key>
       <integer>-24</integer>
       <key>asterisk</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>backslash</key>
       <integer>-48</integer>
       <key>braceleft</key>
@@ -8695,7 +8683,7 @@
       <key>ampersand</key>
       <integer>-24</integer>
       <key>asterisk</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>backslash</key>
       <integer>-38</integer>
       <key>braceleft</key>
@@ -9060,7 +9048,7 @@
       <key>adieresis</key>
       <integer>28</integer>
       <key>asterisk</key>
-      <integer>24</integer>
+      <integer>26</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -9303,7 +9291,7 @@
       <key>ampersand</key>
       <integer>42</integer>
       <key>asterisk</key>
-      <integer>74</integer>
+      <integer>72</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -9544,7 +9532,7 @@
       <key>adieresis</key>
       <integer>28</integer>
       <key>asterisk</key>
-      <integer>48</integer>
+      <integer>46</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -9928,7 +9916,7 @@
       <key>adieresis</key>
       <integer>28</integer>
       <key>asterisk</key>
-      <integer>48</integer>
+      <integer>46</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -10254,7 +10242,7 @@
       <key>adieresis</key>
       <integer>28</integer>
       <key>asterisk</key>
-      <integer>74</integer>
+      <integer>70</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -10501,7 +10489,7 @@
       <key>ampersand</key>
       <integer>44</integer>
       <key>asterisk</key>
-      <integer>76</integer>
+      <integer>74</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -10913,7 +10901,7 @@
       <key>adieresis</key>
       <integer>28</integer>
       <key>asterisk</key>
-      <integer>36</integer>
+      <integer>40</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -11136,7 +11124,7 @@
       <key>ampersand</key>
       <integer>-50</integer>
       <key>asterisk</key>
-      <integer>-74</integer>
+      <integer>-70</integer>
       <key>atilde</key>
       <integer>-36</integer>
       <key>backslash</key>
@@ -11526,7 +11514,7 @@
       <key>ampersand</key>
       <integer>-28</integer>
       <key>asterisk</key>
-      <integer>-34</integer>
+      <integer>-32</integer>
       <key>atilde</key>
       <integer>-10</integer>
       <key>backslash</key>
@@ -11687,7 +11675,7 @@
       <key>ampersand</key>
       <integer>-34</integer>
       <key>asterisk</key>
-      <integer>-50</integer>
+      <integer>-48</integer>
       <key>atilde</key>
       <integer>-14</integer>
       <key>backslash</key>
@@ -11860,7 +11848,7 @@
       <key>V</key>
       <integer>-26</integer>
       <key>asterisk</key>
-      <integer>-34</integer>
+      <integer>-28</integer>
       <key>backslash</key>
       <integer>-52</integer>
       <key>braceleft</key>
@@ -12098,7 +12086,7 @@
       <key>ampersand</key>
       <integer>-30</integer>
       <key>asterisk</key>
-      <integer>-36</integer>
+      <integer>-34</integer>
       <key>atilde</key>
       <integer>-12</integer>
       <key>backslash</key>
@@ -12455,7 +12443,7 @@
       <key>ampersand</key>
       <integer>-30</integer>
       <key>asterisk</key>
-      <integer>-34</integer>
+      <integer>-32</integer>
       <key>atilde</key>
       <integer>-10</integer>
       <key>backslash</key>
@@ -12932,7 +12920,7 @@
       <key>ampersand</key>
       <integer>-34</integer>
       <key>asterisk</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>atilde</key>
       <integer>-20</integer>
       <key>backslash</key>
@@ -13307,8 +13295,6 @@
       <integer>-14</integer>
       <key>ampersand</key>
       <integer>-16</integer>
-      <key>asterisk</key>
-      <integer>-12</integer>
       <key>backslash</key>
       <integer>-34</integer>
       <key>braceleft</key>
@@ -13581,8 +13567,6 @@
       <integer>-12</integer>
       <key>ampersand</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-14</integer>
       <key>backslash</key>
       <integer>-34</integer>
       <key>braceleft</key>
@@ -14597,7 +14581,7 @@
       <key>ampersand</key>
       <integer>-22</integer>
       <key>asterisk</key>
-      <integer>-14</integer>
+      <integer>-12</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -14853,7 +14837,7 @@
       <key>ampersand</key>
       <integer>-26</integer>
       <key>asterisk</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>backslash</key>
       <integer>-42</integer>
       <key>braceleft</key>
@@ -15984,7 +15968,7 @@
       <key>V</key>
       <integer>-32</integer>
       <key>asterisk</key>
-      <integer>-40</integer>
+      <integer>-34</integer>
       <key>backslash</key>
       <integer>-50</integer>
       <key>braceleft</key>
@@ -16079,7 +16063,7 @@
       <key>ampersand</key>
       <integer>-36</integer>
       <key>asterisk</key>
-      <integer>-66</integer>
+      <integer>-62</integer>
       <key>atilde</key>
       <integer>-24</integer>
       <key>backslash</key>
@@ -16410,7 +16394,7 @@
       <key>Tbar</key>
       <integer>-34</integer>
       <key>asterisk</key>
-      <integer>-32</integer>
+      <integer>-26</integer>
       <key>backslash</key>
       <integer>-44</integer>
       <key>braceleft</key>
@@ -17373,7 +17357,7 @@
       <key>ampersand</key>
       <integer>-38</integer>
       <key>asterisk</key>
-      <integer>-74</integer>
+      <integer>-70</integer>
       <key>atilde</key>
       <integer>-26</integer>
       <key>backslash</key>
@@ -17995,7 +17979,7 @@
       <key>ampersand</key>
       <integer>-14</integer>
       <key>asterisk</key>
-      <integer>-44</integer>
+      <integer>-36</integer>
       <key>backslash</key>
       <integer>-52</integer>
       <key>braceleft</key>
@@ -18203,7 +18187,7 @@
       <key>ampersand</key>
       <integer>-16</integer>
       <key>asterisk</key>
-      <integer>-38</integer>
+      <integer>-30</integer>
       <key>backslash</key>
       <integer>-54</integer>
       <key>braceleft</key>
@@ -18612,8 +18596,6 @@
       <integer>-24</integer>
       <key>ampersand</key>
       <integer>-44</integer>
-      <key>asterisk</key>
-      <integer>-14</integer>
       <key>atilde</key>
       <integer>-8</integer>
       <key>braceleft</key>
@@ -19004,7 +18986,7 @@
       <key>ampersand</key>
       <integer>-14</integer>
       <key>asterisk</key>
-      <integer>-20</integer>
+      <integer>-16</integer>
       <key>backslash</key>
       <integer>-52</integer>
       <key>braceleft</key>
@@ -19115,7 +19097,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>backslash</key>
       <integer>-34</integer>
       <key>braceleft</key>
@@ -19674,7 +19656,7 @@
       <key>ampersand</key>
       <integer>-18</integer>
       <key>asterisk</key>
-      <integer>-14</integer>
+      <integer>-12</integer>
       <key>backslash</key>
       <integer>-36</integer>
       <key>braceleft</key>
@@ -19805,7 +19787,7 @@
       <key>ampersand</key>
       <integer>-28</integer>
       <key>asterisk</key>
-      <integer>-56</integer>
+      <integer>-48</integer>
       <key>atilde</key>
       <integer>-16</integer>
       <key>backslash</key>
@@ -20338,7 +20320,7 @@
       <key>ampersand</key>
       <integer>-56</integer>
       <key>asterisk</key>
-      <integer>-60</integer>
+      <integer>-56</integer>
       <key>atilde</key>
       <integer>-44</integer>
       <key>backslash</key>
@@ -20865,7 +20847,7 @@
       <key>ampersand</key>
       <integer>-26</integer>
       <key>asterisk</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>backslash</key>
       <integer>-38</integer>
       <key>braceleft</key>
@@ -21933,7 +21915,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-10</integer>
+      <integer>-8</integer>
       <key>backslash</key>
       <integer>-38</integer>
       <key>braceleft</key>
@@ -22014,7 +21996,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-14</integer>
+      <integer>-12</integer>
       <key>backslash</key>
       <integer>-38</integer>
       <key>braceleft</key>
@@ -22435,7 +22417,7 @@
       <key>ampersand</key>
       <integer>-12</integer>
       <key>asterisk</key>
-      <integer>-42</integer>
+      <integer>-34</integer>
       <key>backslash</key>
       <integer>-54</integer>
       <key>braceleft</key>
@@ -22642,8 +22624,6 @@
       <integer>-20</integer>
       <key>V</key>
       <integer>-14</integer>
-      <key>asterisk</key>
-      <integer>-4</integer>
       <key>backslash</key>
       <integer>-32</integer>
       <key>bullet</key>
@@ -22730,7 +22710,7 @@
       <key>ampersand</key>
       <integer>-24</integer>
       <key>asterisk</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -22851,7 +22831,7 @@
       <key>ampersand</key>
       <integer>-24</integer>
       <key>asterisk</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -22958,7 +22938,7 @@
       <key>ampersand</key>
       <integer>-26</integer>
       <key>asterisk</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>backslash</key>
       <integer>-40</integer>
       <key>braceleft</key>
@@ -23077,7 +23057,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-10</integer>
+      <integer>-8</integer>
       <key>backslash</key>
       <integer>-44</integer>
       <key>braceleft</key>
@@ -23158,7 +23138,7 @@
       <key>ampersand</key>
       <integer>-20</integer>
       <key>asterisk</key>
-      <integer>-10</integer>
+      <integer>-8</integer>
       <key>backslash</key>
       <integer>-44</integer>
       <key>braceleft</key>

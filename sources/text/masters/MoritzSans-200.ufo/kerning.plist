@@ -4943,8 +4943,6 @@
       <integer>80</integer>
       <key>jcircumflex</key>
       <integer>4</integer>
-      <key>oe</key>
-      <integer>-14</integer>
       <key>one.osf</key>
       <integer>-22</integer>
       <key>oslash</key>
@@ -4955,22 +4953,16 @@
       <integer>-66</integer>
       <key>public.kern2.T</key>
       <integer>0</integer>
-      <key>public.kern2.c</key>
-      <integer>-12</integer>
       <key>public.kern2.d</key>
       <integer>-50</integer>
-      <key>public.kern2.e</key>
-      <integer>-12</integer>
-      <key>public.kern2.g</key>
-      <integer>-12</integer>
-      <key>public.kern2.o</key>
-      <integer>-8</integer>
       <key>public.kern2.zero.osf</key>
       <integer>-4</integer>
       <key>questiondown</key>
       <integer>-60</integer>
       <key>seven</key>
       <integer>0</integer>
+      <key>seven.osf</key>
+      <integer>10</integer>
       <key>slash</key>
       <integer>-70</integer>
     </dict>
@@ -8561,8 +8553,6 @@
       <integer>36</integer>
       <key>ampersand</key>
       <integer>-14</integer>
-      <key>asterisk</key>
-      <integer>0</integer>
       <key>backslash</key>
       <integer>-30</integer>
       <key>braceleft</key>
@@ -11467,8 +11457,6 @@
       <integer>32</integer>
       <key>Itilde</key>
       <integer>36</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-52</integer>
       <key>braceleft</key>
@@ -14762,8 +14750,6 @@
     <dict>
       <key>Itilde</key>
       <integer>34</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-50</integer>
       <key>braceleft</key>
@@ -15856,8 +15842,6 @@
       <integer>32</integer>
       <key>Itilde</key>
       <integer>36</integer>
-      <key>asterisk</key>
-      <integer>-8</integer>
       <key>backslash</key>
       <integer>-44</integer>
       <key>bracketright</key>
@@ -16482,8 +16466,6 @@
       <integer>24</integer>
       <key>Itilde</key>
       <integer>36</integer>
-      <key>asterisk</key>
-      <integer>-10</integer>
       <key>backslash</key>
       <integer>-32</integer>
       <key>braceleft</key>
@@ -19172,8 +19154,6 @@
       <integer>-20</integer>
       <key>V</key>
       <integer>-18</integer>
-      <key>asterisk</key>
-      <integer>-2</integer>
       <key>backslash</key>
       <integer>-56</integer>
       <key>braceleft</key>

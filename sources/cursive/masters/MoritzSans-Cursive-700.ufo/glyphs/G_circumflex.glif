@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gcircumflex" format="2">
-  <advance width="778"/>
+  <advance width="783"/>
   <unicode hex="011C"/>
-  <anchor x="334" y="0" name="bottom"/>
-  <anchor x="458" y="856" name="top"/>
+  <anchor x="339" y="0" name="bottom"/>
+  <anchor x="463" y="856" name="top"/>
   <outline>
     <component base="G"/>
-    <component base="uni0302.case" xOffset="458"/>
+    <component base="uni0302.case" xOffset="463"/>
   </outline>
 </glyph>

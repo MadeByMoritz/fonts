@@ -2,6 +2,6 @@
 <glyph name="three.osf.tf" format="2">
   <advance width="633"/>
   <outline>
-    <component base="three.osf" xOffset="45"/>
+    <component base="three.osf" xOffset="27"/>
   </outline>
 </glyph>

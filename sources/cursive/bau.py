@@ -11,6 +11,7 @@ from . import formen, uebernahme
 
 def baue(gewicht):
     text = textbau.baue(gewicht)
+    text_bericht = dict(familie.baue.bericht)
     P = formen.Param(gewicht)
     P.schraeg = formen.SCHRAEG
     P.schraeg_y0 = P.xh / 2.0
@@ -21,8 +22,17 @@ def baue(gewicht):
     for name, f in rez.items():
         if uebernahme.neu_gezeichnet(name) and "." not in name:
             gl[name] = _rufe(f, P, rez)
+    # Zurichtung: wie in Moritz Sans (gleiche Dickten, auch der Ziffern); nur die eigenen
+    # kursiven Formen werden neu gegen ihre Umgebung abgeglichen
     regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
-    kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl))
+    for name, (dl, dr) in text_bericht.items():
+        if name in gl and name not in formen.EIGENE_FORMEN:
+            kerning.anwenden(gl[name], dl, dr)
+    kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl), nur=[n for n in formen.EIGENE_FORMEN if n != "n"])
+    # Ziffern: exakt die Dickten von Moritz Sans
+    for zn in ZIFFERN:
+        d = text[zn].breite - gl[zn].breite
+        kerning.anwenden(gl[zn], d / 2.0, d / 2.0)
     # 2. Akzente und alle übrigen Zeichen aus Moritz Sans übernehmen
     for name, g in text.items():
         if not uebernahme.neu_gezeichnet(name):

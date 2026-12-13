@@ -162,11 +162,20 @@ def _wert(m, P, regeln, a, b, art, s_klein, s_gross):
     return m.paar(a, b, (sa + sb) / 2.0, regeln.f, regeln.mindest * 2 * P.sg, t)
 
 
-def zurichten(gl, P, regeln, art):
+def anwenden(g, dl, dr):
+    """Verschiebt eine Glyphe um dl und ändert die Nachbreite um dr."""
+    g.verschiebe(dl)
+    if hasattr(g, "koerper"):
+        g.koerper = (g.koerper[0] + dl, g.koerper[1] + dl)
+    g.breite += dl + dr
+
+
+def zurichten(gl, P, regeln, art, nur=None):
     """Gleicht die Vor- und Nachbreiten der Buchstaben und Ziffern an die Bezugszeichen
     an (n und o für Kleinbuchstaben, H und O für Versalien und Ziffern): Jede Seite wird
     so verschoben, dass sie neben den Bezugszeichen im Mittel keinen Ausgleich braucht.
-    Die Korrektur ist begrenzt; den Rest übernimmt das Kerning."""
+    Die Korrektur ist begrenzt; den Rest übernimmt das Kerning.
+    nur: nur diese Glyphen anpassen (die übrigen dienen als Umgebung)."""
     namen = [n for n in gl if art.get(n) in ("V", "k", "z") and gl[n].konturen]
     m = Messung(gl, namen)
     t = regeln.tiefe * 2 * P.sg
@@ -177,16 +186,14 @@ def zurichten(gl, P, regeln, art):
     for n in namen:
         if n in ("n", "o", "H", "O") or n not in m.prof:
             continue
+        if nur is not None and n not in nur:
+            continue
         refs = ("n", "o") if art[n] == "k" else ("H", "O")
         dl = sum(_wert(m, P, regeln, r, n, art, s_klein, s_gross) for r in refs) / 2.0
         dr = sum(_wert(m, P, regeln, n, r, art, s_klein, s_gross) for r in refs) / 2.0
         dl = max(grenze_minus, min(grenze_plus, 0.8 * dl))
         dr = max(grenze_minus, min(grenze_plus, 0.8 * dr))
-        g = gl[n]
-        g.verschiebe(dl)
-        if hasattr(g, "koerper"):
-            g.koerper = (g.koerper[0] + dl, g.koerper[1] + dl)
-        g.breite += dl + dr
+        anwenden(gl[n], dl, dr)
         bericht[n] = (dl, dr)
     return bericht
 
