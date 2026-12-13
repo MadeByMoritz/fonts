@@ -1,0 +1,318 @@
+<title>Moritz Schriftprobe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Schriftprobe: je Zeichen ein Block mit drei Zeilen (eine je Schrift), jede Zeile zeigt alle Schnitte.
+     Erzeugt von scripts/specimen.py aus dieser Vorlage; die Fonts sind eingebettet. */
+  /*FONTS*/
+  :root {
+    --grund: #FFFFFF;
+    --flaeche: #F4F3F8;
+    --schrift: #0B0B0F;
+    --leise: #6B6B78;
+    --linie: #DDDDE4;
+    --akzent: #7B4DFF;
+    --akzent-schrift: #FFFFFF;
+    --hilfslinie: rgba(123, 77, 255, 0.35);
+    --leerraum: rgba(123, 77, 255, 0.18);
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --gr: 84px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --grund: #0B0B0F; --flaeche: #16161E; --schrift: #FFFFFF; --leise: #9A9AA8; --linie: #2A2A35;
+      --akzent: #F37B96; --akzent-schrift: #0B0B0F; --hilfslinie: rgba(243, 123, 150, 0.45);
+      --leerraum: rgba(243, 123, 150, 0.22); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --grund: #0B0B0F; --flaeche: #16161E; --schrift: #FFFFFF; --leise: #9A9AA8; --linie: #2A2A35;
+    --akzent: #F37B96; --akzent-schrift: #0B0B0F; --hilfslinie: rgba(243, 123, 150, 0.45);
+    --leerraum: rgba(243, 123, 150, 0.22); color-scheme: dark;
+  }
+
+  html { scroll-padding-top: 150px; }
+  body {
+    margin: 0; background: var(--grund); color: var(--schrift); font-family: var(--ui);
+    font-size: 15px; line-height: 1.45;
+  }
+  .rand {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--grund);
+  }
+
+  /* Kopf */
+  .kopf {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--grund);
+    border-bottom: 1px solid var(--linie); padding-block: 12px;
+  }
+  .kopf h1 { margin: 0 0 8px; font-size: 19px; line-height: 1.2; }
+  .regler { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .regler label { display: flex; align-items: center; gap: 6px; color: var(--leise); min-width: 0; }
+  .regler input[type="search"], .regler select {
+    font: inherit; color: var(--schrift); background: var(--flaeche); border: 1px solid var(--linie);
+    border-radius: 8px; padding: 6px 9px; max-width: 100%;
+  }
+  .regler input[type="search"] { width: 15ch; }
+  .regler input[type="range"] { width: 120px; accent-color: var(--akzent); }
+  .regler input[type="checkbox"] { accent-color: var(--akzent); }
+
+  /* Blöcke */
+  main { padding-block: 8px 180px; }
+  h2 { font-size: 15px; color: var(--akzent); margin: 30px 0 6px; font-weight: 700; }
+  .zeichen {
+    display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 14px;
+    padding-block: 12px; border-top: 1px solid var(--linie);
+  }
+  .angabe { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .angabe b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .angabe span { color: var(--leise); font-size: 13px; overflow-wrap: anywhere; }
+  .reihen { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .reihe { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px 4px; }
+  .reihe > em {
+    font-style: normal; color: var(--leise); font-size: 12px; width: 9.5em; flex: none;
+    align-self: center; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .zelle {
+    font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 8px;
+    padding: 2px 8px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0;
+    min-width: calc(var(--gr) * 0.7);
+  }
+  .zelle:hover { border-color: var(--linie); background: var(--flaeche); }
+  .zelle:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
+  .zelle[aria-pressed="true"] { border-color: var(--akzent); background: var(--flaeche); }
+  .zelle i {
+    font-style: normal; font-size: var(--gr); line-height: 1.2; white-space: pre; display: block;
+    font-synthesis: none;
+  }
+  .zelle small { color: var(--leise); font-size: 11px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .leer i { background: var(--leerraum); }
+  /* Hilfslinien: Grundlinie, x-Höhe, Versalhöhe (Zeile 950 über und 250 unter der Grundlinie) */
+  .linien .zelle i {
+    background-image:
+      linear-gradient(var(--hilfslinie), var(--hilfslinie)),
+      linear-gradient(var(--hilfslinie), var(--hilfslinie)),
+      linear-gradient(var(--hilfslinie), var(--hilfslinie));
+    background-repeat: no-repeat; background-size: 100% 1px;
+    background-position: 0 79.17%, 0 35.83%, 0 20.83%;
+  }
+  .f-d i { font-family: "SP Pulse"; }
+  .f-t i { font-family: "SP Beat"; }
+  .f-c i { font-family: "SP Cursive"; }
+  .ohne-d .f-d, .ohne-t .f-t, .ohne-c .f-c { display: none; }
+  .nichts { color: var(--leise); padding-block: 30px; }
+
+  /* Auswahl */
+  .auswahl {
+    position: fixed; inset: auto 0 0; z-index: 6; background: var(--flaeche); border-top: 1px solid var(--linie);
+    padding-block: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .auswahl .innen { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .auswahl output { flex: 1 1 260px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .auswahl output span { display: block; color: var(--leise); font-weight: 400; font-size: 13px; }
+  .knopf {
+    font: inherit; font-weight: 600; color: var(--schrift); background: var(--grund); border: 1px solid var(--linie);
+    border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  }
+  .knopf.haupt { background: var(--akzent); border-color: var(--akzent); color: var(--akzent-schrift); }
+  .knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+  .knopf:disabled { opacity: 0.45; cursor: default; }
+  #liste {
+    flex: 1 1 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px;
+    max-height: 5.4em; overflow-y: auto;
+  }
+  #liste li { background: var(--grund); border: 1px solid var(--linie); border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+  #kopie { position: absolute; left: -200vw; }
+
+  @media (max-width: 640px) {
+    .zeichen { grid-template-columns: minmax(0, 1fr); }
+    .angabe { flex-direction: row; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+    .reihe > em { width: 100%; }
+    .kopf h1 { font-size: 17px; }
+    .kopf { position: static; }
+    html { scroll-padding-top: 12px; }
+  }
+</style>
+<!--KOERPER-->
+<div class="kopf rand">
+  <h1 id="titel"></h1>
+  <div class="regler">
+    <label>Größe <input type="range" id="groesse" min="36" max="220" value="84" step="4"></label>
+    <label>Suche <input type="search" id="suche" placeholder="ä, U+00E4, eacute" autocomplete="off"></label>
+    <label>Gruppe <select id="gruppe"></select></label>
+    <label><input type="checkbox" id="zeig-d" checked> <span id="name-d"></span></label>
+    <label><input type="checkbox" id="zeig-t" checked> <span id="name-t"></span></label>
+    <label><input type="checkbox" id="zeig-c" checked> <span id="name-c"></span></label>
+    <label><input type="checkbox" id="linien"> Hilfslinien</label>
+  </div>
+</div>
+
+<main class="rand" id="inhalt"></main>
+
+<div class="auswahl rand">
+  <div class="innen">
+    <output id="info">Ein Zeichen anklicken<span>Dann stehen hier Zeichen, Codepunkt, Glyphenname, Schrift und Schnitt.</span></output>
+    <button class="knopf haupt" id="merken" type="button" disabled>Merken</button>
+    <button class="knopf" id="kopieren" type="button" disabled>Kopieren</button>
+    <button class="knopf" id="alle" type="button" disabled>Liste kopieren</button>
+    <button class="knopf" id="leeren" type="button" disabled>Liste leeren</button>
+    <ul id="liste" aria-label="Gemerkte Zeichen"></ul>
+  </div>
+  <textarea id="kopie" readonly aria-hidden="true" tabindex="-1"></textarea>
+</div>
+
+<script>
+  var DATEN = /*DATEN*/;
+
+  var inhalt = document.getElementById("inhalt");
+  var info = document.getElementById("info");
+  var listeEl = document.getElementById("liste");
+  var knopfMerken = document.getElementById("merken");
+  var knopfKopieren = document.getElementById("kopieren");
+  var knopfAlle = document.getElementById("alle");
+  var knopfLeeren = document.getElementById("leeren");
+  var auswahl = null;          // aktuell gewählte Zelle als Text
+  var gewaehlt = null;         // zugehöriger Knopf
+  var merkliste = [];
+  var SPEICHER = "moritz-schriftprobe-liste";
+
+  document.getElementById("titel").textContent = DATEN.familien.map(function (f) { return f.name; }).join(" · ");
+  DATEN.familien.forEach(function (f) { document.getElementById("name-" + f.kurz).textContent = f.name; });
+
+  function hex(cp) { return "U+" + ("0000" + cp.toString(16).toUpperCase()).slice(-4); }
+
+  function el(tag, klasse, text) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Ein Block je Zeichen: links die Angaben, rechts drei Zeilen (eine je Schrift) mit allen Schnitten
+  function block(z, gruppe) {
+    var b = el("section", "zeichen" + (z.leer ? " leer" : ""));
+    var kopf = z.code != null ? hex(z.code) : z.merkmal;
+    b.dataset.suche = [kopf, z.name, gruppe].join(" ").toLowerCase();
+    b.dataset.z = z.text;
+    var a = el("div", "angabe");
+    a.appendChild(el("b", null, kopf));
+    a.appendChild(el("span", null, z.name));
+    if (z.hinweis) a.appendChild(el("span", null, z.hinweis));
+    b.appendChild(a);
+    var reihen = el("div", "reihen");
+    DATEN.familien.forEach(function (f) {
+      var r = el("div", "reihe f-" + f.kurz);
+      r.appendChild(el("em", null, f.name));
+      f.schnitte.forEach(function (s) {
+        var k = el("button", "zelle");
+        k.type = "button";
+        k.setAttribute("aria-pressed", "false");
+        var g = el("i", null, (z.marke ? " " : "") + z.text);
+        g.style.fontWeight = s[1];
+        if (z.css) g.style.fontFeatureSettings = z.css;
+        k.appendChild(g);
+        k.appendChild(el("small", null, s[1]));
+        k.title = f.name + " " + s[0] + " " + s[1];
+        k.dataset.t = (z.code != null ? hex(z.code) + " " : "") + "„" + (z.leer ? "(leer)" : z.text) + "“" +
+          " · Glyphe " + z.name + (z.merkmal ? " · Feature " + z.merkmal : "") + " · " + f.name + " " + s[0] + " " + s[1];
+        r.appendChild(k);
+      });
+      reihen.appendChild(r);
+    });
+    b.appendChild(reihen);
+    return b;
+  }
+
+  var wahl = document.getElementById("gruppe");
+  DATEN.gruppen.forEach(function (g, i) {
+    var h = el("h2", null, g.name + " (" + g.zeichen.length + ")");
+    h.id = "g" + i;
+    inhalt.appendChild(h);
+    var o = el("option", null, g.name);
+    o.value = "g" + i;
+    wahl.appendChild(o);
+    g.zeichen.forEach(function (z) { inhalt.appendChild(block(z, g.name)); });
+  });
+  var nichts = el("p", "nichts", "Kein Zeichen passt zur Suche.");
+  nichts.hidden = true;
+  inhalt.appendChild(nichts);
+
+  // Auswahl
+  inhalt.addEventListener("click", function (ev) {
+    var k = ev.target.closest(".zelle");
+    if (!k) return;
+    if (gewaehlt) gewaehlt.setAttribute("aria-pressed", "false");
+    gewaehlt = k;
+    k.setAttribute("aria-pressed", "true");
+    auswahl = k.dataset.t;
+    var teile = auswahl.split(" · ");
+    info.textContent = teile[0] + " · " + teile[teile.length - 1];
+    info.appendChild(el("span", null, teile.slice(1, -1).join(" · ")));
+    knopfMerken.disabled = knopfKopieren.disabled = false;
+  });
+
+  function kopiere(text, knopf) {
+    var fertig = function () {
+      var alt = knopf.textContent;
+      knopf.textContent = "Kopiert";
+      setTimeout(function () { knopf.textContent = alt; }, 1200);
+    };
+    var ersatz = function () {
+      var t = document.getElementById("kopie");
+      t.value = text; t.focus(); t.select();
+      try { document.execCommand("copy"); fertig(); } catch (e) { knopf.textContent = "Bitte von Hand kopieren"; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(fertig, ersatz);
+    } else { ersatz(); }
+  }
+
+  function zeigeListe() {
+    listeEl.textContent = "";
+    merkliste.forEach(function (t) { listeEl.appendChild(el("li", null, t)); });
+    knopfAlle.disabled = knopfLeeren.disabled = merkliste.length === 0;
+    knopfAlle.textContent = "Liste kopieren" + (merkliste.length ? " (" + merkliste.length + ")" : "");
+    try { localStorage.setItem(SPEICHER, JSON.stringify(merkliste)); } catch (e) { /* ohne Speicher geht es auch */ }
+  }
+  try { merkliste = JSON.parse(localStorage.getItem(SPEICHER) || "[]") || []; } catch (e) { merkliste = []; }
+  zeigeListe();
+
+  knopfMerken.addEventListener("click", function () {
+    if (auswahl && merkliste.indexOf(auswahl) < 0) { merkliste.push(auswahl); zeigeListe(); }
+  });
+  knopfKopieren.addEventListener("click", function () { if (auswahl) kopiere(auswahl, knopfKopieren); });
+  knopfAlle.addEventListener("click", function () { kopiere(merkliste.join("\n"), knopfAlle); });
+  knopfLeeren.addEventListener("click", function () { merkliste = []; zeigeListe(); });
+
+  // Regler
+  var groesse = document.getElementById("groesse");
+  groesse.addEventListener("input", function () { document.documentElement.style.setProperty("--gr", groesse.value + "px"); });
+  ["d", "t", "c"].forEach(function (k) {
+    var c = document.getElementById("zeig-" + k);
+    c.addEventListener("change", function () { inhalt.classList.toggle("ohne-" + k, !c.checked); });
+  });
+  var linien = document.getElementById("linien");
+  linien.addEventListener("change", function () { inhalt.classList.toggle("linien", linien.checked); });
+  wahl.addEventListener("change", function () {
+    var z = document.getElementById(wahl.value);
+    if (z) z.scrollIntoView();
+  });
+
+  var suche = document.getElementById("suche");
+  suche.addEventListener("input", function () {
+    var roh = suche.value;
+    var q = roh.trim().toLowerCase();
+    var treffer = 0;
+    Array.prototype.forEach.call(inhalt.querySelectorAll(".zeichen"), function (b) {
+      // ein einzelnes Zeichen sucht genau dieses Zeichen, sonst Teiltext in Codepunkt, Name oder Gruppe
+      var passt = !q || (Array.from(roh).length === 1 ? b.dataset.z === roh : b.dataset.suche.indexOf(q) >= 0);
+      b.hidden = !passt;
+      if (passt) treffer++;
+    });
+    Array.prototype.forEach.call(inhalt.querySelectorAll("h2"), function (h) { h.hidden = !!q; });
+    nichts.hidden = treffer > 0;
+  });
+</script>

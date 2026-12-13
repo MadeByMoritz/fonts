@@ -295,6 +295,7 @@
     <key>public.kern1.r</key>
     <array>
       <string>r</string>
+      <string>racute</string>
       <string>uni0157</string>
     </array>
     <key>public.kern1.s</key>

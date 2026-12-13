@@ -9,7 +9,7 @@ Für diese Schriften wurden keine fremden Schriftdaten verwendet.
 - Es wurde keine fremde Schriftdatei geöffnet, importiert, konvertiert, vermessen, nachgezeichnet oder als Vorlage gerendert – weder TTF, OTF, WOFF, UFO oder Glyphs-Dateien noch Bilder oder Screenshots fremder Schriften.
 - Aus keiner fremden Schrift wurde etwas übernommen: keine Umrisse, keine Einzelzeichen, keine Kerning-Tabellen, keine Metriken, kein Feature-Code, kein Hinting, keine Glyphen aus Editor-Vorlagen.
 - Kein Zeichen stammt aus einer Fallback-Schrift. Jedes Zeichen des Zeichensatzes ist selbst konstruiert.
-- Das Repo enthält keine fremde Schriftdatei, keinen Text einer fremden Schriftlizenz und keine fremden Copyright-Zeilen. `scripts/check.py` prüft das bei jedem Bau.
+- Das Repo enthält keine fremde Schriftdatei, keinen Text einer fremden Schriftlizenz und keine fremden Copyright-Zeilen. `scripts/check.py` prüft das bei jedem Bau. Der Lizenztext in `LICENSE.md` ist die Moritz Open License (MOL) 1.0, von Moritz selbst geschrieben und unverändert aus seinem Repository MadeByMoritz/MOL übernommen.
 
 Die im Auftrag genannten Schriften (die heute in den Marken benutzt werden) dienten nur als Geschmacksbeschreibung in Worten. Im Styleguide-Repo liegen Dateien dieser Schriften; sie wurden nicht geöffnet. Gelesen wurden dort nur die Dateiliste, Moritz' eigenes Skript `moritzlabs/logos/build-logos.py` mit der Wortmarke und die Farbwerte der Marke 343.im aus `343im/logos/build_logos.py`.
 

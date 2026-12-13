@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Cacute" format="2">
-  <advance width="648"/>
+  <advance width="647"/>
   <unicode hex="0106"/>
   <anchor x="319" y="0" name="bottom"/>
   <anchor x="442" y="853" name="top"/>

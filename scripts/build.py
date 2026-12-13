@@ -4,7 +4,7 @@
 #   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
 #   2. variable TTF (fontmake), statische TTF je Schnitt (Interpolation, Überlappungen entfernt)
 #   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
-#   4. WOFF2 und das Magisk-Modul für Android
+#   4. WOFF2, das Magisk-Modul für Android, das Profil für Apple-Geräte, css/fonts.css
 #   5. Vorschauen (specimen.py) und Prüfung (check.py)
 #
 #   python3 scripts/build.py                 alles
@@ -200,6 +200,50 @@ def magisk_paket():
     log("Magisk-Modul gepackt: install/android/moritz-fonts-magisk.zip")
 
 
+def apple_profil():
+    """Schreibt ein Konfigurationsprofil für iOS, iPadOS und macOS, das alle statischen
+    Schnitte installiert (install/apple). Das Profil ist nicht signiert."""
+    import plistlib
+    import uuid
+    ttf = os.path.join(WURZEL, "fonts", "ttf")
+    kennung = "de.madebymoritz.fonts"
+    nutzlast = []
+    for art in REIHENFOLGE:
+        formen, _ = modul(art)
+        for d in namen.schnitte(config, art, formen.INSTANZEN):
+            pfad = os.path.join(ttf, d["datei"] + ".ttf")
+            if not os.path.exists(pfad):
+                log("Apple-Profil übersprungen (es fehlen Fonts)")
+                return
+            with open(pfad, "rb") as f:
+                daten = f.read()
+            nutzlast.append({
+                "PayloadType": "com.apple.font",
+                "PayloadVersion": 1,
+                "PayloadIdentifier": "%s.%s" % (kennung, d["datei"].lower()),
+                "PayloadUUID": str(uuid.uuid5(uuid.NAMESPACE_URL, kennung + "/" + d["datei"])).upper(),
+                "PayloadDisplayName": d["voll"],
+                "Name": d["datei"] + ".ttf",
+                "Font": daten,
+            })
+    profil = {
+        "PayloadType": "Configuration",
+        "PayloadVersion": 1,
+        "PayloadIdentifier": kennung,
+        "PayloadUUID": str(uuid.uuid5(uuid.NAMESPACE_URL, kennung)).upper(),
+        "PayloadDisplayName": "%s, %s, %s" % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME),
+        "PayloadDescription": "Installiert die Schriften %s, %s und %s (Version %s)."
+                              % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.VERSION),
+        "PayloadOrganization": config.DESIGNER,
+        "PayloadContent": nutzlast,
+    }
+    ziel = os.path.join(WURZEL, "install", "apple", "moritz-fonts.mobileconfig")
+    os.makedirs(os.path.dirname(ziel), exist_ok=True)
+    with open(ziel, "wb") as f:
+        plistlib.dump(profil, f, sort_keys=True)
+    log("Apple-Profil geschrieben: install/apple/moritz-fonts.mobileconfig (%d Schnitte)" % len(nutzlast))
+
+
 def css_schreiben():
     """Schreibt css/fonts.css mit den Namen und Dateinamen aus sources/config.py."""
     from urllib.parse import quote
@@ -257,6 +301,7 @@ def main():
         aus = baue_fonts(art, ds)
         nachbearbeitung.alles(art, aus, hinting=not a.ohne_hinting)
     magisk_paket()
+    apple_profil()
     css_schreiben()
     if not a.ohne_vorschau:
         import specimen

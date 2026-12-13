@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.100 – Lizenz, Schriftprobe, weitere Plattformen (2026-12-14)
+
+- Lizenz: Moritz Open License (MOL) 1.0. Der Text steht in `LICENSE.md`, Name und URL stehen in den Font-Dateien.
+- `specimen/schriftprobe.html`: anklickbare Schriftprobe, je Zeichen drei Zeilen (Pulse, Beat, Beat-Cursive) mit allen Schnitten.
+- README beginnt mit den drei Namen, jeder in seiner Schrift.
+- Neu: Anleitung für macOS, iOS und iPadOS mit Konfigurationsprofil (`install/apple/`), Web-Beispielseite (`beispiel/`).
+- Moritz Beat und Kursive: Die Eckrundungen der Strichenden setzen jetzt auf der Kurve selbst an; die Haken von f, t und j sind weiter. Das beseitigt kleine Kerben in den fetten Schnitten.
+
 ## 0.100 – Umbenennung (2026-12-14)
 
 - Die Text-Schrift heißt jetzt Moritz Beat (vorher Moritz Sans), die Kursive Moritz Beat-Cursive. Grund: Es gibt bereits eine Schrift namens „Moritz Sans“. Formen, Metriken und Zeichensatz sind unverändert.

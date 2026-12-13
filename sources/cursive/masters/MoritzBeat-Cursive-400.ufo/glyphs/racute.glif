@@ -2,10 +2,10 @@
 <glyph name="racute" format="2">
   <advance width="411"/>
   <unicode hex="0155"/>
-  <anchor x="93" y="0" name="bottom"/>
-  <anchor x="310" y="719" name="top"/>
+  <anchor x="92" y="0" name="bottom"/>
+  <anchor x="309" y="719" name="top"/>
   <outline>
     <component base="r"/>
-    <component base="acutecomb" xOffset="310"/>
+    <component base="acutecomb" xOffset="309"/>
   </outline>
 </glyph>

@@ -28,17 +28,17 @@ Maß für die Verschiedenheit zweier Zeichen: der größte Wert aus Formabweichu
 | Moritz Pulse Regular | 0,69 | 0,76 | 0,90 | 0,27 | 0,77 | 0,49 | 0,36 | 0,67 | 0,34 | 0,44 | 0,33 | 0,37 | 0,47 | 0,68 |
 | Moritz Pulse Bold | 0,52 | 0,62 | 0,83 | 0,27 | 0,65 | 0,33 | 0,19 | 0,56 | 0,28 | 0,32 | 0,26 | 0,23 | 0,45 | 0,61 |
 | Moritz Pulse Black | 0,34 | 0,48 | 0,65 | 0,27 | 0,52 | 0,29 | 0,15 | 0,45 | 0,24 | 0,25 | 0,20 | 0,22 | 0,43 | 0,51 |
-| Moritz Beat ExtraLight | 0,71 | 0,87 | 0,95 | 0,27 | 0,77 | 0,24 | 0,61 | 0,50 | 0,56 | 0,52 | 0,63 | 0,94 | 0,63 | 0,82 |
+| Moritz Beat ExtraLight | 0,71 | 0,87 | 0,95 | 0,27 | 0,77 | 0,24 | 0,61 | 0,50 | 0,56 | 0,52 | 0,62 | 0,94 | 0,63 | 0,82 |
 | Moritz Beat Light | 0,60 | 0,80 | 0,93 | 0,27 | 0,68 | 0,23 | 0,50 | 0,37 | 0,51 | 0,42 | 0,55 | 0,90 | 0,58 | 0,76 |
 | Moritz Beat Regular | 0,50 | 0,73 | 0,89 | 0,27 | 0,61 | 0,23 | 0,45 | 0,30 | 0,46 | 0,32 | 0,45 | 0,87 | 0,55 | 0,72 |
 | Moritz Beat Medium | 0,45 | 0,67 | 0,87 | 0,27 | 0,55 | 0,23 | 0,39 | 0,25 | 0,41 | 0,28 | 0,38 | 0,83 | 0,51 | 0,70 |
-| Moritz Beat SemiBold | 0,40 | 0,61 | 0,85 | 0,27 | 0,51 | 0,23 | 0,34 | 0,22 | 0,36 | 0,24 | 0,33 | 0,78 | 0,50 | 0,66 |
+| Moritz Beat SemiBold | 0,40 | 0,61 | 0,85 | 0,27 | 0,51 | 0,23 | 0,34 | 0,22 | 0,36 | 0,24 | 0,34 | 0,78 | 0,50 | 0,66 |
 | Moritz Beat Bold | 0,35 | 0,56 | 0,77 | 0,27 | 0,48 | 0,23 | 0,31 | 0,19 | 0,32 | 0,22 | 0,30 | 0,73 | 0,50 | 0,63 |
-| Moritz Beat-Cursive ExtraLight | 0,34 | 0,92 | 0,93 | 0,82 | 0,80 | 0,32 | 0,57 | 0,53 | 0,59 | 0,50 | 0,68 | 0,93 | 0,72 | 0,81 |
+| Moritz Beat-Cursive ExtraLight | 0,34 | 0,92 | 0,93 | 0,82 | 0,80 | 0,32 | 0,57 | 0,53 | 0,59 | 0,50 | 0,69 | 0,93 | 0,72 | 0,81 |
 | Moritz Beat-Cursive Light | 0,26 | 0,85 | 0,86 | 0,75 | 0,71 | 0,25 | 0,47 | 0,36 | 0,46 | 0,35 | 0,57 | 0,88 | 0,62 | 0,75 |
 | Moritz Beat-Cursive Regular | 0,23 | 0,72 | 0,76 | 0,70 | 0,65 | 0,22 | 0,39 | 0,29 | 0,38 | 0,27 | 0,46 | 0,83 | 0,56 | 0,70 |
 | Moritz Beat-Cursive Medium | 0,20 | 0,61 | 0,64 | 0,66 | 0,60 | 0,22 | 0,33 | 0,25 | 0,33 | 0,24 | 0,38 | 0,78 | 0,54 | 0,68 |
-| Moritz Beat-Cursive SemiBold | 0,19 | 0,51 | 0,54 | 0,62 | 0,55 | 0,22 | 0,30 | 0,21 | 0,29 | 0,19 | 0,33 | 0,74 | 0,51 | 0,65 |
+| Moritz Beat-Cursive SemiBold | 0,19 | 0,51 | 0,54 | 0,62 | 0,55 | 0,22 | 0,30 | 0,21 | 0,29 | 0,19 | 0,33 | 0,74 | 0,50 | 0,65 |
 | Moritz Beat-Cursive Bold | 0,17 | 0,42 | 0,46 | 0,59 | 0,52 | 0,22 | 0,26 | 0,18 | 0,26 | 0,17 | 0,29 | 0,69 | 0,49 | 0,62 |
 
 ## Hinting
@@ -81,7 +81,7 @@ Maß für die Verschiedenheit zweier Zeichen: der größte Wert aus Formabweichu
 
 ## fontbakery (Profil universal)
 
-Zusammenfassung: 0 (not finished), 10 FAIL, 57 INFO, 1514 PASS, 623 SKIP, 41 WARN.
+Zusammenfassung: 0 (not finished), 10 FAIL, 57 INFO, 1513 PASS, 623 SKIP, 42 WARN.
 
 Kein FATAL.
 
@@ -119,7 +119,7 @@ Kein ERROR.
 - **mandatory_avar_table** – 3 Datei(en): `MoritzBeat-Cursive[wght].ttf`, `MoritzBeat[wght].ttf`, `MoritzPulse[wght].ttf`
   - Meldung: This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates.
   - Erklärung: Die Gewichtsachse verläuft zwischen den Mastern linear; eine avar-Tabelle ist nicht nötig.
-- **overlapping_path_segments** – 3 Datei(en): `MoritzBeat-CursiveMedium.ttf`, `MoritzBeat-Cursive[wght].ttf`, `MoritzBeat[wght].ttf`
+- **overlapping_path_segments** – 4 Datei(en): `MoritzBeat-CursiveMedium.ttf`, `MoritzBeat-Cursive[wght].ttf`, `MoritzBeat-ExtraLight.ttf`, `MoritzBeat[wght].ttf`
   - Meldung: The following glyphs have overlapping path segments: * zero.zero.osf: B<<169.0,127.0>-<178.0,116.0>-<189.0,107.0>> has the same coordinates as a previous segment. * zero.zero.osf: B<<469.0,394.0>-<460.0,404.0>-<450.0,412.0>> has the same coordinates as a previ
   - Erklärung: Betrifft einzelne Zeichen, in denen zwei Striche mit deckungsgleichen Eckrundungen aufeinanderliegen (zum Beispiel Stamm und Arm am selben Eckpunkt) oder in denen nach dem Entfernen der Überlappungen ein doppelter Kurvenabschnitt stehen bleibt. Die Darstellung ist davon nicht betroffen.
 - **soft_hyphen** – 19 Datei(en): `MoritzBeat-Bold.ttf`, `MoritzBeat-Cursive.ttf`, `MoritzBeat-CursiveBold.ttf`, `MoritzBeat-CursiveExtraLight.ttf` …
@@ -131,13 +131,18 @@ Kein ERROR.
 Diese Punkte konnten in der Bau-Umgebung (Linux-Server ohne Bildschirm) nicht geprüft werden:
 
 - **Windows**: Installation, Stilverknüpfung in Office (Schaltflächen Fett und Kursiv), Ersetzen der Systemschrift über die Registrierung, ClearType-Darstellung des Hintings.
-- **macOS und iOS**: Installation und Darstellung.
+- **macOS, iOS und iPadOS**: Installation und Darstellung. Das Konfigurationsprofil `install/apple/moritz-fonts.mobileconfig` wurde nur als gültige Plist mit 16 Schrift-Einträgen gelesen, nicht auf einem Gerät installiert.
 - **Android**: Magisk-Modul und der Weg für Samsung ohne Root (kein Gerät vorhanden).
 - **Linux-Oberflächen**: Wirkung der fontconfig-Datei in GNOME und KDE. Geprüft ist nur, dass fontconfig die Dateien liest und die Namen richtig erkennt.
-- **Browser**: `css/fonts.css` wurde nicht in echten Browsern geladen. Die variablen WOFF2-Dateien wurden nur mit fontTools und HarfBuzz gelesen.
+- **Browser außer Chromium**: Firefox und Safari wurden nicht geprüft.
 - **Druck**: keine Probe auf Papier.
 - **Weiterarbeit in Fontra, FontForge oder Glyphs**: Die UFO-Master und Designspace-Dateien wurden mit ufoLib2 und fontmake gelesen, aber in keinem Editor geöffnet.
 - **GitHub Actions**: Der Workflow ist nur als Vorlage vorhanden (`ci/github-workflow-build.yml`) und nie gelaufen. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben, und Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
 - **Sprachen**: Die Akzentbuchstaben wurden auf den Zeichensatz-Blättern angesehen, aber nicht von Muttersprachlern beurteilt (Polnisch, Tschechisch, Türkisch, Ungarisch und weitere).
 
-Geprüft wurde dagegen: Bau aus einem frischen Klon, alle Punkte von `scripts/check.py`, fontbakery, die Darstellung der gehinteten Schnitte bei 12 bis 18 Pixeln mit FreeType und die Durchsicht aller Vorschau-Blätter.
+Geprüft wurde dagegen:
+
+- Bau aus einem frischen Klon, alle Punkte von `scripts/check.py`, fontbakery.
+- Darstellung der gehinteten Schnitte bei 12 bis 18 Pixeln mit FreeType.
+- Durchsicht aller Glyphen aller 16 Schnitte auf den Übersichts-Blättern.
+- Web in Chromium (headless): `beispiel/index.html` lädt über `css/fonts.css` alle drei variablen WOFF2, `font-style: italic` greift auf die Kursive, Tabellenziffern sind gleich breit, die Features `onum`, `zero`, `case` und `ss01` wirken; `specimen/schriftprobe.html` lädt ohne Fehler in heller, dunkler und schmaler Ansicht.

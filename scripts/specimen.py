@@ -4,6 +4,8 @@
 #   svg/<familie>/<Schnitt>/uniXXXX.svg     ein SVG je Zeichen (Grundlinie bei y=0, Breite = Dickte)
 #   specimen/...                            Übersichtsblätter als SVG und PNG, dunkel und hell
 #   specimen/uebersicht-*.png               alle Glyphen aller Schnitte nebeneinander (je Familie und gesamt)
+#   specimen/schriftprobe.html              anklickbare Schriftprobe: je Zeichen drei Zeilen, alle Schnitte
+#   specimen/kopf-*.svg                     die drei Namen, jeder in seiner Schrift (Kopf des README)
 # Alle SVGs enthalten nur Pfade, keinen Text. Gesetzt wird mit HarfBuzz (Kerning, Features).
 #
 #   python3 scripts/specimen.py             alles
@@ -228,9 +230,10 @@ class Blatt:
     def svg(self, hoehe=None):
         h = hoehe or (self.y + 70)
         defs = "".join('<path id="%s" d="%s"/>' % (i, schrift_nach_kurz[k[0]].d(k[1])) for k, i in self.defs.items())
+        grund = '<rect width="100%%" height="100%%" fill="%s"/>' % self.t["hg"] if self.t.get("hg") else ""
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">'
-                '<defs>%s</defs><rect width="100%%" height="100%%" fill="%s"/>%s</svg>'
-                % (self.breite, h, self.breite, h, defs, self.t["hg"], "".join(self.teile)))
+                '<defs>%s</defs>%s%s</svg>'
+                % (self.breite, h, self.breite, h, defs, grund, "".join(self.teile)))
 
 
 class _Kurz(dict):
@@ -554,6 +557,86 @@ def blatt_kernzeichen(fam, thema):
     return b
 
 
+def blatt_kopf(thema):
+    """Die drei Namen, jeder in seiner Schrift, ohne Hintergrund (Kopf des README)."""
+    zeilen = [(dn("display", "Bold"), config.DISPLAY_NAME, 104), (dn("text", "Bold"), config.TEXT_NAME, 104),
+              (dn("cursive", "Bold"), config.CURSIVE_NAME, 104)]
+    breite = max(schrift(d).breite(t) * gr / 1000.0 for d, t, gr in zeilen) + 8
+    b = Blatt(int(breite) + 1, dict(thema, hg=None))
+    for datei, text, gr in zeilen:
+        b.y += gr * 0.98
+        b.text(schrift(datei), text, 0, b.y, gr)
+        b.y += gr * 0.22
+    b.y -= 60
+    return b
+
+
+def schriftprobe(artifact=False):
+    """Anklickbare Schriftprobe als HTML: je Zeichen ein Block mit drei Zeilen (eine je Schrift),
+    jede Zeile zeigt alle Schnitte. Die variablen Webfonts sind eingebettet, die Seite braucht
+    keine weiteren Dateien. artifact=True liefert nur den Seiteninhalt ohne HTML-Gerüst."""
+    import base64
+    import importlib
+    import json
+    from baukasten.familie import ZIFFERN, VERSAL
+    web = os.path.join(WURZEL, "fonts", "webfonts")
+    fam = familien()
+    achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700"}
+    kurz = {"display": "d", "text": "t", "cursive": "c"}
+    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Cursive"}
+    faces = []
+    for art in ("display", "text", "cursive"):
+        with open(os.path.join(web, namen.variabel_datei(config, art) + ".woff2"), "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        faces.append('@font-face { font-family: "%s"; src: url("data:font/woff2;base64,%s") format("woff2"); '
+                     'font-weight: %s; font-style: normal; font-display: block; }' % (css_name[art], b64, achsen[art]))
+    s = schrift(dn("text", "Regular"))
+    name_von = lambda cp: s.cmap.get(cp, "?")
+    gruppen = []
+    alle = set(zeichensatz.ALLE)
+    zusatz = sorted(set(s.cmap) - alle)
+    for gname, codes in zeichensatz.GRUPPEN + ([("Zusätzlich kodiert", zusatz)] if zusatz else []):
+        zeichen = []
+        for cp in codes:
+            z = dict(code=cp, text=chr(cp), name=name_von(cp))
+            if cp in zeichensatz.LEERZEICHEN:
+                z["leer"] = True
+            if 0x300 <= cp < 0x370:
+                z["marke"] = True
+            zeichen.append(z)
+        gruppen.append(dict(name=gname, zeichen=zeichen))
+    # Varianten, die nur über Features erreichbar sind
+    var = []
+    code_von = {n: cp for cp, n in s.cmap.items()}
+    for i, zn in enumerate(ZIFFERN):
+        var.append(dict(text=str(i), name=zn + ".osf", merkmal="onum", css='"onum" 1'))
+    for i, zn in enumerate(ZIFFERN):
+        var.append(dict(text=str(i), name=zn + ".tf", merkmal="tnum", css='"tnum" 1'))
+    var.append(dict(text="0", name="zero.zero", merkmal="zero", css='"zero" 1'))
+    var.append(dict(text="0", name="zero.zero.osf", merkmal="onum + zero", css='"onum" 1, "zero" 1'))
+    for gn in sorted(VERSAL, key=lambda n: code_von.get(n, 0)):
+        if gn in code_von:
+            var.append(dict(text=chr(code_von[gn]), name=gn + ".case", merkmal="case", css='"case" 1'))
+    var.append(dict(text="O", name="O.ss01", merkmal="ss01", css='"ss01" 1', hinweis="nur " + config.DISPLAY_NAME))
+    for bruch in ("1/2", "3/4", "5/8"):
+        var.append(dict(text=bruch, name="Bruch " + bruch, merkmal="frac", css='"frac" 1'))
+    gruppen.append(dict(name="Varianten über OpenType-Features", zeichen=var))
+    daten = dict(
+        familien=[dict(kurz=kurz[a], name=anzeigename(a), schnitte=[[st, gw] for st, gw, _ in fam[a]])
+                  for a in ("display", "text", "cursive")],
+        gruppen=gruppen)
+    with open(os.path.join(HIER, "schriftprobe_vorlage.html"), encoding="utf-8") as f:
+        vorlage = f.read()
+    seite = vorlage.replace("/*FONTS*/", "\n  ".join(faces)).replace(
+        "/*DATEN*/", json.dumps(daten, ensure_ascii=False, separators=(",", ":")))
+    if artifact:
+        return seite
+    kopf, koerper = seite.split("<!--KOERPER-->")
+    return ('<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n%s</head>\n<body>\n%s</body>\n</html>\n'
+            % (kopf, koerper))
+
+
 # ------------------------------------------------------------------ Ablauf
 def main(arten=None):
     fam = familien()
@@ -589,7 +672,11 @@ def main(arten=None):
                 speichere(bl, os.path.join(SPEC, "uebersicht-%s-%s" % (art, thema["name"])), bl.breite)
             bl = blatt_uebersicht(alle, fam, thema)
             speichere(bl, os.path.join(SPEC, "uebersicht-alle-" + thema["name"]), bl.breite)
-        log("Marken-Blatt, Kernzeichen und Übersichten geschrieben")
+            bl = blatt_kopf(thema)
+            speichere(bl, os.path.join(SPEC, "kopf-" + thema["name"]), bl.breite, hoehe=bl.y + 70)
+        with open(os.path.join(SPEC, "schriftprobe.html"), "w", encoding="utf-8") as f:
+            f.write(schriftprobe())
+        log("Marken-Blatt, Kernzeichen, Übersichten, README-Kopf und Schriftprobe geschrieben")
 
 
 if __name__ == "__main__":

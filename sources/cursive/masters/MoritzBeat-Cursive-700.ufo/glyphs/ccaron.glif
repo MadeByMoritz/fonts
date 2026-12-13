@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ccaron" format="2">
-  <advance width="496"/>
+  <advance width="495"/>
   <unicode hex="010D"/>
   <anchor x="233" y="0" name="bottom"/>
   <anchor x="325" y="728" name="top"/>

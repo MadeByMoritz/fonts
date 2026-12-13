@@ -204,7 +204,7 @@ def _j(P, punkt=True):
     ry = P.xh * 0.30
     xm = xr - (W - st.hx * 2) * 0.60
     p = einlauf(P, xr, P.xh).v(yd + ry).bogen(xm, yd, "v", P.k)
-    p.ell(xm, yd + ry, xm - st.hx * 0.4, ry, 270, 226, P.kf)
+    p.ell(xm, yd + ry, xm - st.hx * 0.4, ry, 270, 226, P.kf, s=0.88)
     g.strich(p)
     if punkt:
         g.flaeche(T.ipunkt(P, xr))

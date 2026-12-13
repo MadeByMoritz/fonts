@@ -137,7 +137,8 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 - **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
 - **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Beat-Cursive“ (mit Gewicht „Moritz Beat-Cursive Bold“). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic“ bzw. „Bold Italic“ (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive“, „Bold Cursive“, „Light Cursive“ und so weiter.
-- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2) und `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten).
+- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
+- **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters.
 - **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
 - **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
 - **Farben der Kachel 343.im** stammen aus dem Styleguide-Repo (Türkis `#00B8D9`, Koralle `#FF4D3D`), weil der Auftrag keine Werte nennt.

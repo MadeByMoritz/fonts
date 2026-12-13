@@ -2,7 +2,7 @@
 <glyph name="Jcircumflex" format="2">
   <advance width="485"/>
   <unicode hex="0134"/>
-  <anchor x="208" y="0" name="bottom"/>
+  <anchor x="209" y="0" name="bottom"/>
   <anchor x="365" y="856" name="top"/>
   <outline>
     <component base="J"/>

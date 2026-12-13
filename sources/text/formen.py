@@ -314,7 +314,7 @@ def _g(P):
     ry = P.xh * 0.27
     p = Pfad(xr, P.xh).v(yd + ry).bogen(xm, yd, "v", P.k)
     rx = xm - st.hx * 1.5
-    p.ell(xm, yd + ry, rx, ry, 270, 220, P.kf)
+    p.ell(xm, yd + ry, rx, ry, 270, 220, P.kf, s=0.9)
     g.strich(p)
     return g.fertig(P.sr, W, P.sg)
 
@@ -348,7 +348,7 @@ def _j(P, punkt=True):
     ry = P.xh * 0.30
     xm = xr - (W - st.hx * 2) * 0.60
     p = Pfad(xr, P.xh).v(yd + ry).bogen(xm, yd, "v", P.k)
-    p.ell(xm, yd + ry, xm - st.hx * 0.4, ry, 270, 226, P.kf)
+    p.ell(xm, yd + ry, xm - st.hx * 0.4, ry, 270, 226, P.kf, s=0.88)
     g.strich(p)
     if punkt:
         g.flaeche(ipunkt(P, xr))
@@ -381,7 +381,7 @@ def _t(P):
     rx = (W - xs) * 0.50
     ry = rx * 1.2
     p = Pfad(xs, P.xh + (P.asc - P.xh) * 0.62).v(yb + ry).bogen(xs + rx, yb, "v", P.k)
-    p.ell(xs + rx, yb + ry, W - st.hx * 0.7 - xs - rx, ry, 270, 318, P.kf)
+    p.ell(xs + rx, yb + ry, max(W - st.hx * 0.3 - xs - rx, st.hx * 1.3), ry, 270, 320, P.kf, s=0.86)
     g.strich(p)
     sb = Stift(st.hx, st.hy * 0.94)
     g.strich(Pfad(0, P.xh - sb.hy).h(W - P.w(10)), sb)
@@ -395,10 +395,10 @@ def _f(P, balken=True):
     g = G(P); st = P.stift; W = P.w(330)
     xs = W * 0.30 + st.hx * 0.3
     yt = P.asc + P.os * 0.5 - st.hy
-    rx = (W - xs) * 0.52
+    rx = (W - xs) * 0.50
     ry = rx * 1.2
-    rxr = W - st.hx * 0.6 - xs - rx
-    p = Pfad(*ellpunkt(xs + rx, yt - ry, rxr, ry, 40)).ell(xs + rx, yt - ry, rxr, ry, 40, 90, P.kf)
+    rxr = max(W - st.hx * 0.25 - xs - rx, st.hx * 1.3)
+    p = Pfad(*ellpunkt(xs + rx, yt - ry, rxr, ry, 36), s=0.86).ell(xs + rx, yt - ry, rxr, ry, 36, 90, P.kf)
     p.bogen(xs, yt - ry, "h", P.k).v(0)
     g.strich(p)
     sb = Stift(st.hx, st.hy * 0.94)
@@ -976,7 +976,7 @@ def _eszett(P):
     xm = xt + W * 0.03
     y2 = (ymid + yb) / 2.0
     q = Pfad(xt + W * 0.02, ymid).bogen(xr2, y2, "h", P.k).bogen(xm, yb, "v", P.k)
-    q.ell(xm, y2, xm - st.hx * 2.6, y2 - yb, 270, 226, P.kf)
+    q.ell(xm, y2, xm - st.hx * 2.6, y2 - yb, 270, 226, P.kf, s=0.9)
     g.strich(q, sm)
     return g.fertig(P.sg, W, P.sr)
 

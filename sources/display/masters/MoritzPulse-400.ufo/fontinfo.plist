@@ -25,7 +25,9 @@
     <key>openTypeNameDesigner</key>
     <string>Made by Moritz</string>
     <key>openTypeNameLicense</key>
-    <string>Moritz Open License (MOL)</string>
+    <string>Moritz Open License (MOL) 1.0</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://legal.madebymoritz.de/lizenzen</string>
     <key>openTypeNameManufacturer</key>
     <string>Made by Moritz</string>
     <key>openTypeNameVersion</key>

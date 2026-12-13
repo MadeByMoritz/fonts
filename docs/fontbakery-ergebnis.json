@@ -160,6 +160,11 @@
    ],
    [
     "overlapping_path_segments",
+    "MoritzBeat-ExtraLight.ttf",
+    "The following glyphs have overlapping path segments: * eth (U+00F0): B<<573.0,256.0>-<573.0,256.0>-<573.0,256.0>> has the same coordinates as a previous segment."
+   ],
+   [
+    "overlapping_path_segments",
     "MoritzBeat[wght].ttf",
     "The following glyphs have overlapping path segments: * five (U+0035): B<<58.0,689.0>-<58.0,694.0>-<61.5,697.0>> has the same coordinates as a previous segment. * five (U+0035): B<<61.5,697.0>-<65.0,700.0>-<69.0,700.0>> has the same coordinates as a previous se"
    ],
@@ -264,8 +269,8 @@
   "(not finished)": 0,
   "FAIL": 10,
   "INFO": 57,
-  "PASS": 1514,
+  "PASS": 1513,
   "SKIP": 623,
-  "WARN": 41
+  "WARN": 42
  }
 }

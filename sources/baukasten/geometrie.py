@@ -245,6 +245,20 @@ def kubik_richtung(p0, c1, c2, p1, t):
             a * (c1[1] - p0[1]) + b * (c2[1] - c1[1]) + c * (p1[1] - c2[1]))
 
 
+def kubik_teilen(p0, c1, c2, p1, t):
+    """Teilt eine kubische Kurve am Parameter t (de Casteljau). Liefert zwei Kurven
+    als (p0, c1, c2, p1)."""
+    a = vmitte(p0, c1, t); b = vmitte(c1, c2, t); c = vmitte(c2, p1, t)
+    d = vmitte(a, b, t); e = vmitte(b, c, t)
+    m = vmitte(d, e, t)
+    return (p0, a, d, m), (m, e, c, p1)
+
+
+def kubik_laenge(p0, c1, c2, p1):
+    """Näherung der Bogenlänge: Mittel aus Sehne und Kontrollpolygon."""
+    return (vlen(vsub(p1, p0)) + vlen(vsub(c1, p0)) + vlen(vsub(c2, c1)) + vlen(vsub(p1, c2))) / 2.0
+
+
 def _passe(qa, qb, t0, t1, m, a0, b0, verh):
     """Kubische Kurve von qa nach qb mit den Tangenten t0/t1, die bei t=0.5
     durch m läuft. Liefert die beiden Griffpunkte."""
@@ -364,41 +378,58 @@ def strichumriss(pfad, stift, anfang=None, ende=None, rho=0.0, weich=False):
         return [aussen, innen]
 
     # offener Strich: rechte Seite vorwärts, Endkappe, linke Seite rückwärts, Anfangskappe
-    def kappen_ecken(Q, i_knoten, t_innen):
-        """Eckrundung eines Kappen-Eckpunkts: (Punkt auf der Seite, Punkt auf der Kappe)."""
-        q = Q[i_knoten]
-        p = P[i_knoten]
+    def radius(Q, i_knoten):
+        """Rundungsradius einer Kappen-Ecke, begrenzt auf die verfügbaren Strecken."""
+        q, p = Q[i_knoten], P[i_knoten]
         kap = anfang if i_knoten == 0 else ende
         r = rho if kap.rho is None else kap.rho
-        halb = vlen(vsub(p, q))
-        sg = seg[0] if i_knoten == 0 else seg[n - 1]
         nachbar = Q[1] if i_knoten == 0 else Q[n - 1]
-        lang = vlen(vsub(nachbar, q))
-        r = max(0.0, min(r, 0.9 * halb, 0.45 * lang))
-        f_seite = vadd(q, vmul(t_innen, r))
-        f_kappe = vadd(q, vmul(veinh(vsub(p, q)), r))
-        return f_seite, f_kappe
+        return max(0.0, min(r, 0.9 * vlen(vsub(p, q)), 0.45 * vlen(vsub(nachbar, q))))
 
-    t_anf = tang[0][0]
-    t_end = vmul(tang[n - 1][1], -1.0)
+    def gestutzt(Q, vz):
+        """Versetzte Seite mit gestutzten Enden. Die Eckrundung setzt auf der Kurve selbst an
+        (die Kurve wird am Parameter geteilt), nicht auf ihrer Tangente – so entsteht an engen
+        Bögen keine Kerbe. Liefert (Startpunkt, Segmente, Kappenpunkt Anfang, Kappenpunkt Ende)."""
+        segs = [strecke(Q, vz, i) for i in range(n)]
+        r0, r1 = radius(Q, 0), radius(Q, n)
+        start = Q[0]
+        # Anfang stutzen
+        if segs[0][0] == "L":
+            start = vadd(Q[0], vmul(tang[0][0], r0))
+        elif r0 > 0:
+            k = (Q[0], segs[0][1], segs[0][2], segs[0][3])
+            t = min(r0 / max(kubik_laenge(*k), 1e-6), 0.45)
+            _, rechts = kubik_teilen(*k, t)
+            start = rechts[0]
+            segs[0] = ("C", rechts[1], rechts[2], rechts[3])
+        # Ende stutzen
+        anf = start if n == 1 else Q[n - 1]
+        if segs[-1][0] == "L":
+            segs[-1] = ("L", vsub(Q[n], vmul(tang[n - 1][1], r1)))
+        elif r1 > 0:
+            k = (anf, segs[-1][1], segs[-1][2], segs[-1][3])
+            t = min(r1 / max(kubik_laenge(*k), 1e-6), 0.45)
+            links, _ = kubik_teilen(*k, 1.0 - t)
+            segs[-1] = ("C", links[1], links[2], links[3])
+        k0 = vadd(Q[0], vmul(veinh(vsub(P[0], Q[0])), r0))
+        k1 = vadd(Q[n], vmul(veinh(vsub(P[n], Q[n])), r1))
+        return start, segs, k0, k1
+
     kontur = []
     if weich:
-        rs_s, rs_k = kappen_ecken(QR, 0, t_anf)
-        re_s, re_k = kappen_ecken(QR, n, t_end)
-        ls_s, ls_k = kappen_ecken(QL, 0, t_anf)
-        le_s, le_k = kappen_ecken(QL, n, t_end)
-        start = rs_s
-        for i in range(n):
-            kontur.append(strecke(QR, -1, i, rs_s if i == 0 else None, re_s if i == n - 1 else None))
-        kontur.append(("C", vmitte(re_s, QR[n], KREIS), vmitte(re_k, QR[n], KREIS), re_k))
-        kontur.append(("L", le_k))
-        kontur.append(("C", vmitte(le_k, QL[n], KREIS), vmitte(le_s, QL[n], KREIS), le_s))
-        links = [strecke(QL, +1, i, ls_s if i == 0 else None, le_s if i == n - 1 else None) for i in range(n)]
-        st, sg = rueckwaerts(ls_s, links)
+        rs, rsegs, rk0, rk1 = gestutzt(QR, -1)
+        ls, lsegs, lk0, lk1 = gestutzt(QL, +1)
+        re, le = rsegs[-1][-1], lsegs[-1][-1]
+        start = rs
+        kontur.extend(rsegs)
+        kontur.append(("C", vmitte(re, QR[n], KREIS), vmitte(rk1, QR[n], KREIS), rk1))
+        kontur.append(("L", lk1))
+        kontur.append(("C", vmitte(lk1, QL[n], KREIS), vmitte(le, QL[n], KREIS), le))
+        st, sg = rueckwaerts(ls, lsegs)
         kontur.extend(sg)
-        kontur.append(("C", vmitte(ls_s, QL[0], KREIS), vmitte(ls_k, QL[0], KREIS), ls_k))
-        kontur.append(("L", rs_k))
-        kontur.append(("C", vmitte(rs_k, QR[0], KREIS), vmitte(rs_s, QR[0], KREIS), rs_s))
+        kontur.append(("C", vmitte(ls, QL[0], KREIS), vmitte(lk0, QL[0], KREIS), lk0))
+        kontur.append(("L", rk0))
+        kontur.append(("C", vmitte(rk0, QR[0], KREIS), vmitte(rs, QR[0], KREIS), rs))
     else:
         start = QR[0]
         for i in range(n):
