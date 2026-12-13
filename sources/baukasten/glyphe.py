@@ -17,6 +17,7 @@ class Glyphe:
         self.komp = []          # (Name, dx, dy)
         self.anker = {}         # Name -> (x, y)
         self.breite = 0.0
+        self.merk = {}          # gemerkte x-Lagen (z. B. Stammmitte) für abgeleitete Zeichen
         self.tan = getattr(P, "schraeg", 0.0)
         self.y0 = getattr(P, "schraeg_y0", 0.0)
 
@@ -65,9 +66,20 @@ class Glyphe:
         return self
 
     def einfuegen(self, andere, dx=0.0, dy=0.0):
-        """Übernimmt die Konturen einer anderen (bereits fertigen) Glyphe, verschoben."""
+        """Übernimmt die Konturen einer anderen (bereits fertigen) Glyphe, verschoben.
+        Bei geneigten Schriften wandert die Verschiebung nach oben mit der Neigung mit."""
+        dx = dx + dy * self.tan
         f = lambda p: (p[0] + dx, p[1] + dy)
         self.konturen.extend(kontur_abbilden(k, f) for k in andere.konturen)
+        return self
+
+    def wie(self, andere):
+        """Übernimmt Dickte, Körper und Merkpunkte einer eingefügten Glyphe."""
+        self.breite = andere.breite
+        self.koerper = andere.koerper
+        self.merk = dict(andere.merk)
+        for n, p in andere.anker.items():
+            self.anker.setdefault(n, p)
         return self
 
     def komponente(self, name, dx=0.0, dy=0.0):
@@ -84,6 +96,7 @@ class Glyphe:
         self.konturen = [kontur_abbilden(k, f) for k in self.konturen]
         self.komp = [(n, x + dx, y + dy) for n, x, y in self.komp]
         self.anker = {n: f(p) for n, p in self.anker.items()}
+        self.merk = {n: x + dx for n, x in self.merk.items()}
         return self
 
     def fertig(self, lsb, w, rsb):

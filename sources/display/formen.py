@@ -54,6 +54,7 @@ class Param:
         self.stift_v = self.stift
         self.vx, self.vy = self.hx, self.hy
         self.familie = "display"
+        self.tab = 17.0 * self.u * self.wd + 2 * self.sr          # Dickte der Tabellenziffern
 
     def punkt(self, cx, y0, d=None):
         """Punktform der Familie: Quadrat mit leicht gerundeten Ecken."""
@@ -168,6 +169,7 @@ def _I(P):
 def _J(P):
     g = G(P); W = P.w(15.5); L, Rr, B, T = kasten(P, W, P.cap)
     g.zug([(Rr, P.cap), (Rr, B, P.rc), (L, B, P.rc), (L, 0.33 * P.cap)])
+    g.ank("top", Rr, P.cap)
     return g.fertig(P.so, W, P.sg)
 
 
@@ -193,6 +195,7 @@ def _K(P):
 def _L(P):
     g = G(P); W = P.w(16); L, Rr, B, T = kasten(P, W, P.cap)
     g.zug([(L, P.cap), (L, B), (W, B)])
+    g.ank("top", L, P.cap)
     return g.fertig(P.sg, W, P.so)
 
 
@@ -409,11 +412,28 @@ def _e(P):
 
 
 @z("f")
-def _f(P):
+def _f(P, balken=True, unten=False):
     g = G(P); W = P.w(10.5); xs = P.w(3.0) + P.hx; T = P.asc - P.hy
-    g.zug([(W, T), (xs, T, P.r(W - xs - 5)), (xs, 0)])
-    g.strich(Pfad(0, P.xh - P.hy).h(W - P.w(1.0)), P.stift_m)
+    if unten:
+        yd = P.desc + P.hy
+        g.zug([(W, T), (xs, T, P.r(W - xs - 5)), (xs, yd, P.r(xs - 5, -yd - P.hy)), (0, yd)])
+    else:
+        g.zug([(W, T), (xs, T, P.r(W - xs - 5)), (xs, 0)])
+    if balken:
+        g.strich(Pfad(0, P.xh - P.hy).h(W - P.w(1.0)), P.stift_m)
+    g.merk["stamm"] = xs
+    g.ank("top", xs + P.w(2.5), P.asc)
     return g.fertig(P.so, W, P.so * 0.6)
+
+
+@z("longs")
+def _longs(P):
+    return _f(P, balken=False)
+
+
+@z("florin")
+def _florin(P):
+    return _f(P, unten=True)
 
 
 @z("g")
@@ -429,6 +449,7 @@ def _h(P):
     g = G(P); W = P.w(15.5); L, Rr, B, T = kasten(P, W, P.xh)
     g.strich(Pfad(L, 0).v(P.asc))
     g.zug([(L, T), (Rr, T, P.rc), (Rr, 0)])
+    g.ank("top", L, P.asc)
     return g.fertig(P.sg, W, P.sg)
 
 
@@ -469,18 +490,26 @@ def _dotlessj(P):
 
 
 @z("k")
-def _k(P):
+def _k(P, hoch=None):
     g = G(P); W = P.w(15); L, Rr, B, T = kasten(P, W, P.xh)
-    g.strich(Pfad(L, 0).v(P.asc))
+    g.strich(Pfad(L, 0).v(P.asc if hoch is None else hoch))
+    g.ank("top", L, P.asc)
     ym = 0.5 * P.xh
     _knickarm(g, P, L, Rr, ym, P.xh, min(P.w(6.0), ym - P.u * 1.7))
     return g.fertig(P.sg, W, P.sg * 0.8)
+
+
+@z("kgreenlandic")
+def _kgreenlandic(P):
+    return _k(P, hoch=P.xh)
 
 
 @z("l")
 def _l(P):
     g = G(P); W = P.w(8.0); L, Rr, B, T = kasten(P, W, P.xh)
     g.zug([(L, P.asc), (L, B, P.r(W - 2 * P.hx - 3)), (W, B)])
+    g.merk["stamm"] = L
+    g.ank("top", L, P.asc); g.ank("bottom", L + P.w(1.5), 0)
     return g.fertig(P.sg, W, P.so)
 
 
@@ -524,6 +553,7 @@ def _q(P):
 def _r(P):
     g = G(P); W = P.w(10.5); L, Rr, B, T = kasten(P, W, P.xh)
     g.zug([(L, 0), (L, T), (W, T)])
+    g.ank("bottom", L, 0)
     return g.fertig(P.sg, W, P.so * 0.6)
 
 
@@ -541,6 +571,8 @@ def _t(P):
     g = G(P); W = P.w(10.5); xs = P.w(2.6) + P.hx; B = P.hy
     g.zug([(xs, P.xh + (P.asc - P.xh) * 0.72), (xs, B, P.r(W - xs - P.hx - 3)), (W, B)])
     g.strich(Pfad(0, P.xh - P.hy).h(W - P.w(0.6)), P.stift_m)
+    g.merk["stamm"] = xs
+    g.ank("bottom", xs + P.w(2.0), 0)
     return g.fertig(P.so, W, P.so)
 
 
@@ -739,3 +771,164 @@ def _question(P):
     g.zug([(P.w(0.4), T), (Rr, T, r), (Rr, ym, r), (xm, ym, min(r, (ym - ys) * 0.6, (Rr - xm) * 0.5)), (xm, ys)])
     g.flaeche(P.punkt(xm, 0))
     return g.fertig(P.so, W, P.sr)
+
+
+@z("ampersand")
+def _ampersand(P):
+    g = G(P); W = P.w(21); L, Rr, B, T = kasten(P, W, P.cap)
+    # konstruierte Et-Form: oben ein schmaler offener Bogen, unten ein Bauch, dessen
+    # rechter Stamm den verlängerten Mittelbalken kreuzt
+    ym = 0.52 * P.cap
+    rb = W - P.w(4.6) - P.hx
+    lu = L + P.w(1.7)
+    r1 = P.r((T - ym) / 2 - 1); r2 = P.r((ym - B) / 2 - 1)
+    g.zug([(rb - P.w(0.6), T), (lu, T, r1), (lu, ym, r1), (W * 0.45, ym)], P.stift_m)
+    g.zug([(W, ym), (L, ym, r2), (L, B, r2), (rb, B, r2), (rb, 0.70 * P.cap)])
+    return g.fertig(P.sr, W, P.so)
+
+
+@z("eth")
+def _eth(P):
+    g = G(P); W = P.w(16.5); L, Rr, B, T = kasten(P, W, P.xh)
+    g.zug([(L, B, P.rc), (Rr, B, P.rc), (Rr, T, P.rc), (L, T, P.rc)], zu=True)
+    Ta = P.asc - P.hy
+    g.zug([(Rr, 0.5 * P.xh), (Rr, Ta, P.rc), (P.w(3.0), Ta)])
+    ym = (P.xh + P.asc) / 2.0 + P.hy * 0.2
+    g.strich(Pfad(Rr - P.w(3.2), ym - P.u * 1.3).linie(Rr + P.w(2.4), ym + P.u * 0.5), P.stift.mal(0.70), a=SENKRECHT, e=SENKRECHT)
+    return g.fertig(P.sr, W, P.sr)
+
+
+@z("Thorn")
+def _Thorn(P):
+    g = G(P); W = P.w(19); L, Rr, B, T = kasten(P, W, P.cap)
+    y1, y2 = 0.22 * P.cap, 0.78 * P.cap
+    r = P.r((y2 - y1) / 2 - 2)
+    g.strich(Pfad(L, 0).v(P.cap))
+    g.zug([(L, y2), (Rr, y2, r), (Rr, y1, r), (L, y1)])
+    return g.fertig(P.sg, W, P.sr * 0.8)
+
+
+@z("thorn")
+def _thorn(P):
+    g = G(P); W = P.w(16); L, Rr, B, T = kasten(P, W, P.xh)
+    g.strich(Pfad(L, P.desc).v(P.asc))
+    g.zug([(L, T), (Rr, T, P.rc), (Rr, B, P.rc), (L, B)])
+    return g.fertig(P.sg, W, P.sr)
+
+
+@z("eng")
+def _eng(P):
+    g = G(P); W = P.w(15.5); L, Rr, B, T = kasten(P, W, P.xh)
+    yd = P.desc + P.hy
+    g.zug([(L, 0), (L, T), (Rr, T, P.rc), (Rr, yd, P.r(-yd - P.hy)), (W * 0.42, yd)])
+    return g.fertig(P.sg, W, P.sg)
+
+
+@z("Eng")
+def _Eng(P):
+    g = G(P); W = P.w(20); L, Rr, B, T = kasten(P, W, P.cap)
+    yd = P.desc * 0.86 + P.hy
+    g.zug([(L, 0), (L, T, P.rc), (Rr, T, P.rc), (Rr, yd, P.r(-yd - P.hy)), (W * 0.50, yd)])
+    return g.fertig(P.sg, W, P.sg)
+
+
+@z("uni1E9E")
+def _Eszett(P):
+    g = G(P); W = P.w(20.5); L, Rr, B, T = kasten(P, W, P.cap)
+    ym = 0.50 * P.cap
+    e = P.w(2.0)
+    xm = W * 0.48
+    sp = 1.25 * P.hy
+    g.zug([(L, 0), (L, T, P.rc), (Rr - e - sp, T), (xm, ym)], e=WAAGERECHT)
+    yo = ym - P.hy * P.mitte
+    r2 = P.r((yo - B) / 2 - 1)
+    g.zug([(xm - P.hx * 0.6, yo), (Rr, yo, r2), (Rr, B, r2), (W * 0.36, B)], P.stift_m)
+    return g.fertig(P.sg, W, P.sr)
+
+
+@z("AE")
+def _AE(P):
+    g = G(P); W = P.w(29); L, Rr, B, T = kasten(P, W, P.cap)
+    xs = P.w(14.5)
+    g.zug([(L, 0), (L, T, P.rc), (xs, T)])
+    g.zug([(W, T), (xs, T), (xs, B), (W, B)])
+    g.strich(Pfad(L, 0.47 * P.cap).h(W - P.w(1.6)), P.stift_m)
+    g.ank("top", xs + P.w(4), P.cap)
+    return g.fertig(P.sg, W, P.so)
+
+
+@z("OE")
+def _OE(P):
+    g = G(P); W = P.w(30); L, Rr, B, T = kasten(P, W, P.cap)
+    xs = P.w(15.5)
+    g.zug([(xs, B), (xs, T), (L, T, P.rc), (L, B, P.rc)], zu=True)
+    g.zug([(W, T), (xs, T), (xs, B), (W, B)])
+    g.strich(Pfad(xs, 0.5 * P.cap).h(W - P.w(1.6)), P.stift_m)
+    return g.fertig(P.sr, W, P.so)
+
+
+@z("ae")
+def _ae(P):
+    g = G(P); st = P.stift_3; W = P.w(26.5); L, Rr, B, T = kasten(P, W, P.xh, st)
+    xs = P.w(13.2)
+    ym = 0.56 * P.xh
+    g.zug([(P.w(1.4), T), (xs, T), (xs, B)], st)
+    rb = P.r((ym - B) / 2 - 1)
+    g.zug([(xs, ym), (L, ym, rb), (L, B, rb), (xs, B)], st)
+    ye = 0.5 * P.xh
+    g.zug([(xs, ye), (Rr, ye), (Rr, T, P.r(T - ye - 2)), (xs, T)], st)
+    g.zug([(xs, T), (xs, B), (W - P.w(0.3), B)], st)
+    g.ank("top", W * 0.5, P.xh)
+    return g.fertig(P.sr, W, P.so * 1.2)
+
+
+@z("oe")
+def _oe(P):
+    g = G(P); st = P.stift_3; W = P.w(28.5); L, Rr, B, T = kasten(P, W, P.xh, st)
+    xs = P.w(14.6)
+    r = P.r((T - B) / 2 - 1)
+    g.zug([(xs, B), (xs, T), (L, T, r), (L, B, r)], st, zu=True)
+    ye = 0.5 * P.xh
+    g.zug([(xs, ye), (Rr, ye), (Rr, T, P.r(T - ye - 2)), (xs, T)], st)
+    g.zug([(xs, T), (xs, B), (W - P.w(0.3), B)], st)
+    return g.fertig(P.sr, W, P.so * 1.2)
+
+
+@z("percent")
+def _percent(P):
+    return _prozent(P, 1)
+
+
+@z("perthousand")
+def _perthousand(P):
+    return _prozent(P, 2)
+
+
+def _prozent(P, unten):
+    from baukasten.zeichen import klein_param
+    g = G(P)
+    Pk = klein_param(P, 0.56)
+    n = R["zero"](Pk)
+    wn = n.koerper[1] - n.koerper[0]
+    dy = P.cap - Pk.cap
+    g.einfuegen(n, -n.koerper[0], dy)
+    st = P.stift_d.mal(interp(P.gewicht, {200: 0.95, 400: 0.82, 700: 0.70, 900: 0.62}))
+    bs = P.cap * 0.50
+    x0 = wn * 0.55
+    h = halbbreite(st, (x0, 0), (x0 + bs, P.cap))
+    g.strich(Pfad(x0 + h, 0).linie(x0 + bs + h, P.cap), st, a=WAAGERECHT, e=WAAGERECHT)
+    x = x0 + bs + 2 * h - wn * 0.45
+    for i in range(unten):
+        g.einfuegen(n, x - n.koerper[0], 0)
+        x += wn + Pk.sr * 1.2
+    W = x - Pk.sr * 1.2
+    return g.fertig(P.sr, W, P.sr)
+
+
+@z("O.ss01")
+def _O_zeitmarke(P):
+    """Stilvariante ss01: O mit Zeitmarke (12-Uhr-Strich) wie in der Wortmarke."""
+    g = _O(P)
+    x0, x1 = g.koerper
+    g.strich(Pfad((x0 + x1) / 2.0, 0.78 * P.cap).v(0.58 * P.cap), P.stift.mal(0.61))
+    return g
