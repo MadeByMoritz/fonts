@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="paragraph" format="2">
+  <advance width="535"/>
+  <unicode hex="00B6"/>
+  <outline>
+    <contour>
+      <point x="343" y="-126" type="line"/>
+      <point x="343" y="700" type="line"/>
+      <point x="273" y="700" type="line"/>
+      <point x="273" y="-126" type="line"/>
+    </contour>
+    <contour>
+      <point x="463" y="-126" type="line"/>
+      <point x="463" y="700" type="line"/>
+      <point x="393" y="700" type="line"/>
+      <point x="393" y="-126" type="line"/>
+    </contour>
+    <contour>
+      <point x="273" y="633" type="line"/>
+      <point x="463" y="633" type="line"/>
+      <point x="463" y="700" type="line"/>
+      <point x="273" y="700" type="line"/>
+    </contour>
+    <contour>
+      <point x="310" y="308" type="line"/>
+      <point x="310" y="700" type="line"/>
+      <point x="308" y="700" type="line" smooth="yes"/>
+      <point x="173" y="700"/>
+      <point x="63" y="612"/>
+      <point x="63" y="504" type="curve" smooth="yes"/>
+      <point x="63" y="396"/>
+      <point x="173" y="308"/>
+      <point x="308" y="308" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

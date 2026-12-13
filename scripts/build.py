@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+# Author: Moritz
+# Baut alle drei Schriften vollständig aus den Quellen:
+#   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
+#   2. variable TTF (fontmake), statische TTF je Schnitt (Interpolation, Überlappungen entfernt)
+#   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
+#   4. WOFF2
+#   5. Vorschauen (specimen.py) und Prüfung (check.py)
+#
+#   python3 scripts/build.py                 alles
+#   python3 scripts/build.py --nur text      nur eine Familie (display, text, cursive)
+#   python3 scripts/build.py --ohne-vorschau --ohne-pruefung
+import argparse
+import importlib
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+WURZEL = os.path.normpath(os.path.join(HIER, ".."))
+sys.path.insert(0, os.path.join(WURZEL, "sources"))
+
+import config                                          # noqa: E402
+from baukasten import familie, features, namen, ufo    # noqa: E402
+
+FAMILIEN = {
+    "display": dict(datei="MoritzPulse", achse=(200, 900), zeitmarke=True),
+    "text": dict(datei="MoritzSans", achse=(200, 700), zeitmarke=False),
+    "cursive": dict(datei="MoritzSans-Cursive", achse=(200, 700), zeitmarke=False),
+}
+REIHENFOLGE = ["display", "text", "cursive"]
+BAU = os.path.join(WURZEL, "build")
+
+
+def log(*a):
+    print("[build]", *a, flush=True)
+
+
+def modul(art):
+    return importlib.import_module(art + ".formen"), importlib.import_module(art + ".bau")
+
+
+def anzeigename(art):
+    return {"display": config.DISPLAY_NAME, "text": config.TEXT_NAME, "cursive": config.CURSIVE_NAME}[art]
+
+
+def winkel(art):
+    if art != "cursive":
+        return 0.0
+    formen, _ = modul(art)
+    return -formen.NEIGUNG_GRAD
+
+
+# ------------------------------------------------------------------ 1. Quellen
+def quellen(art):
+    """Schreibt UFO-Master, features.fea und .designspace. Liefert den Pfad der Designspace-Datei."""
+    formen, bau = modul(art)
+    info = FAMILIEN[art]
+    ziel = os.path.join(WURZEL, "sources", art)
+    t = time.time()
+    glyphen = [bau.baue(w) for w in formen.MASTER]
+    params = [formen.Param(w) for w in formen.MASTER]
+    # Kompatibilität der Master
+    for name in glyphen[0]:
+        s0 = glyphen[0][name].struktur()
+        for w, gl in zip(formen.MASTER[1:], glyphen[1:]):
+            if name not in gl or gl[name].struktur() != s0:
+                raise SystemExit("Master nicht kompatibel: %s %s bei Gewicht %s" % (art, name, w))
+    gruppen, kern, werte, vertreter = familie.kerning_berechnen(formen, glyphen, params)
+    fea = features.erzeuge(glyphen[0], zeitmarke=info["zeitmarke"])
+    with open(os.path.join(ziel, "features.fea"), "w") as f:
+        f.write(fea)
+    folge = familie.reihenfolge(glyphen[0])
+    kat = familie.kategorien(glyphen[0])
+    schn = namen.schnitte(config, art, formen.INSTANZEN)
+    master_dir = os.path.join(ziel, "masters")
+    os.makedirs(master_dir, exist_ok=True)
+    qu = []
+    std_fam = schn[0]["typo_familie"]
+    for i, (w, gl, P) in enumerate(zip(formen.MASTER, glyphen, params)):
+        stil = "Master %d" % w
+        inf = ufo.grundinfo(config, std_fam, stil, w, P, winkel(art))
+        datei = "%s-%d.ufo" % (info["datei"], w)
+        ufo.schreibe_ufo(os.path.join(master_dir, datei), gl, folge, inf, kern[i], gruppen, fea, kat)
+        qu.append((w, "masters/" + datei, stil))
+    ds = os.path.join(ziel, info["datei"] + ".designspace")
+    inst = []
+    for d in schn:
+        inst.append(dict(achsname=d["achsname"], gewicht=d["gewicht"], familie=d["typo_familie"],
+                         stil=d["typo_stil"], sm_familie=d["sm_familie"], sm_stil=d["sm_stil"],
+                         datei=d["datei"], ps=d["ps"]))
+    ufo.schreibe_designspace(ds, std_fam, info["achse"], qu, inst, 400)
+    log("%s: %d Glyphen, %d Master, %d Kerning-Paare, %.1f s" % (art, len(folge), len(qu), len(kern[0]), time.time() - t))
+    return ds, glyphen, (formen.MASTER, werte, vertreter)
+
+
+# ------------------------------------------------------------------ 2. Fonts bauen
+def fontmake(args):
+    cmd = [sys.executable, "-m", "fontmake"] + args
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if r.returncode != 0:
+        print(r.stdout)
+        raise SystemExit("fontmake ist fehlgeschlagen: " + " ".join(args))
+    return r.stdout
+
+
+def baue_fonts(art, ds):
+    info = FAMILIEN[art]
+    aus = os.path.join(BAU, art)
+    if os.path.exists(aus):
+        shutil.rmtree(aus)
+    os.makedirs(aus)
+    # Arbeitskopie der Designspace-Datei im Bauordner, damit die interpolierten
+    # Instanz-UFOs nicht im Quellordner landen
+    from fontTools.designspaceLib import DesignSpaceDocument
+    doc = DesignSpaceDocument.fromfile(ds)
+    for s in doc.sources:
+        s.path = os.path.abspath(os.path.join(os.path.dirname(ds), s.filename))
+        s.filename = None
+    for i in doc.instances:
+        i.path = os.path.join(aus, "instanzen", os.path.basename(i.filename))
+        i.filename = None
+    ds_bau = os.path.join(aus, os.path.basename(ds))
+    doc.write(ds_bau)
+    t = time.time()
+    fontmake(["-m", ds_bau, "-o", "variable", "--output-path", os.path.join(aus, info["datei"] + "-VF.ttf"),
+              "--no-production-names", "--flatten-components"])
+    log("%s: variable TTF gebaut (%.0f s)" % (art, time.time() - t))
+    t = time.time()
+    fontmake(["-m", ds_bau, "-o", "ttf", "-i", "--output-dir", os.path.join(aus, "ttf"),
+              "--no-production-names", "--overlaps-backend", "pathops", "--flatten-components"])
+    log("%s: statische TTF gebaut (%.0f s)" % (art, time.time() - t))
+    return aus
+
+
+# ------------------------------------------------------------------ 3. Nachbearbeitung
+def main():
+    ap = argparse.ArgumentParser(description="Baut Moritz Pulse, Moritz Sans und Moritz Sans-Cursive.")
+    ap.add_argument("--nur", choices=REIHENFOLGE, action="append")
+    ap.add_argument("--ohne-vorschau", action="store_true")
+    ap.add_argument("--ohne-pruefung", action="store_true")
+    ap.add_argument("--ohne-hinting", action="store_true")
+    a = ap.parse_args()
+    import nachbearbeitung
+    arten = a.nur or REIHENFOLGE
+    t0 = time.time()
+    for art in arten:
+        ds, glyphen, kerndaten = quellen(art)
+        aus = baue_fonts(art, ds)
+        nachbearbeitung.alles(art, aus, hinting=not a.ohne_hinting)
+    if not a.ohne_vorschau:
+        import specimen
+        specimen.main(arten)
+    if not a.ohne_pruefung:
+        import check
+        ok = check.main([])
+        if not ok:
+            raise SystemExit(1)
+    log("fertig nach %.0f s" % (time.time() - t0))
+
+
+if __name__ == "__main__":
+    main()

@@ -99,11 +99,21 @@ class Glyphe:
         self.merk = {n: x + dx for n, x in self.merk.items()}
         return self
 
-    def fertig(self, lsb, w, rsb):
-        """Setzt Vor- und Nachbreite. Das Zeichen wurde ab x=0 mit Breite w gezeichnet."""
-        self.verschiebe(lsb)
-        self.breite = lsb + w + rsb
-        self.koerper = (lsb, lsb + w)
+    def fertig(self, lsb, w, rsb, kanten=True):
+        """Setzt Vor- und Nachbreite. Das Zeichen wurde ab x=0 mit der Nennbreite w
+        gezeichnet. Mit kanten=True gelten lsb/rsb ab den tatsächlichen äußersten
+        Kanten des Umrisses (bei geneigten Zeichen: des aufgerichteten Umrisses)."""
+        x0, x1 = 0.0, w
+        if kanten and self.konturen:
+            xs = []
+            for k in self.konturen:
+                for p in kontur_flach(k, 6):
+                    xs.append(p[0] - (p[1] - self.y0) * self.tan)
+            x0, x1 = min(xs), max(xs)
+        dx = lsb - x0
+        self.verschiebe(dx)
+        self.breite = lsb + (x1 - x0) + rsb
+        self.koerper = (dx, dx + w)
         return self
 
     # --- Auskunft

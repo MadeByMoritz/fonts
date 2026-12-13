@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="900" default="400">
+      <labels>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/MoritzPulse-200.ufo" name="Moritz Pulse Master 200" familyname="Moritz Pulse" stylename="Master 200">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzPulse-400.ufo" name="Moritz Pulse Master 400" familyname="Moritz Pulse" stylename="Master 400">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzPulse-700.ufo" name="Moritz Pulse Master 700" familyname="Moritz Pulse" stylename="Master 700">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzPulse-900.ufo" name="Moritz Pulse Master 900" familyname="Moritz Pulse" stylename="Master 900">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Moritz Pulse ExtraLight" familyname="Moritz Pulse" stylename="ExtraLight" filename="instances/MoritzPulse-ExtraLight.ufo" postscriptfontname="MoritzPulse-ExtraLight" stylemapfamilyname="Moritz Pulse ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="Moritz Pulse Regular" familyname="Moritz Pulse" stylename="Regular" filename="instances/MoritzPulse-Regular.ufo" postscriptfontname="MoritzPulse-Regular" stylemapfamilyname="Moritz Pulse" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Pulse Bold" familyname="Moritz Pulse" stylename="Bold" filename="instances/MoritzPulse-Bold.ufo" postscriptfontname="MoritzPulse-Bold" stylemapfamilyname="Moritz Pulse" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="Moritz Pulse Black" familyname="Moritz Pulse" stylename="Black" filename="instances/MoritzPulse-Black.ufo" postscriptfontname="MoritzPulse-Black" stylemapfamilyname="Moritz Pulse Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

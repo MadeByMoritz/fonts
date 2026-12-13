@@ -33,8 +33,31 @@ def glyphen(fam, gewicht):
     return _cache[key]
 
 
+_kern = {}
+
+
+def kerning(fam, gewicht):
+    """Kerning-Werte (nur für Master-Gewichte), als Funktion (a, b) -> Wert."""
+    if fam not in _kern:
+        import importlib
+        from baukasten import familie as F
+        mod = importlib.import_module(("cursive" if fam == "cursive" else fam) + ".formen")
+        gls = [glyphen(fam, w) for w in mod.MASTER]
+        Ps = [mod.Param(w) for w in mod.MASTER]
+        gruppen, kern, werte, vertreter = F.kerning_berechnen(mod, gls, Ps)
+        _kern[fam] = (mod.MASTER, werte, vertreter)
+    master, werte, vertreter = _kern[fam]
+    if gewicht not in master:
+        return None
+    from baukasten import kerning as K
+    w = werte[master.index(gewicht)]
+    return lambda a, b: K.nachschlagen(w, vertreter, a, b)
+
+
 def zeile_svg(fam, gewicht, text, x, y, groesse, farbe="#000", kern=None):
     gl = glyphen(fam, gewicht)
+    if kern is True:
+        kern = kerning(fam, gewicht)
     s = groesse / 1000.0
     out = []
     cx = x
@@ -48,7 +71,7 @@ def zeile_svg(fam, gewicht, text, x, y, groesse, farbe="#000", kern=None):
             continue
         g = gl[n]
         if kern and vor:
-            cx += kern.get((vor, n), 0) * s
+            cx += kern(vor, n) * s
         d = svg_pfad(g.aufgeloest(gl), cx, y, s)
         if d:
             out.append('<path d="%s"/>' % d)
@@ -66,7 +89,7 @@ def blatt(zeilen, breite=2400, groesse=150, hg="#FFFFFF", vg="#0B0B0F", hilfslin
             for hy in (0, 525, 700):
                 yy = y - hy * groesse / 1000.0
                 teile.append('<line x1="0" x2="%d" y1="%.1f" y2="%.1f" stroke="#F37B96" stroke-width="0.6"/>' % (breite, yy, yy))
-        svg, endx = zeile_svg(fam, int(gewicht), text, groesse * 0.3, y, groesse, vg)
+        svg, endx = zeile_svg(fam, int(gewicht), text, groesse * 0.3, y, groesse, vg, kern=KERN)
         teile.append(svg)
         maxx = max(maxx, endx)
         y += groesse * 1.35
@@ -74,6 +97,8 @@ def blatt(zeilen, breite=2400, groesse=150, hg="#FFFFFF", vg="#0B0B0F", hilfslin
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">'
             '<rect width="100%%" height="100%%" fill="%s"/>%s</svg>' % (breite, h, breite, h, hg, "".join(teile)))
 
+
+KERN = None
 
 if __name__ == "__main__":
     aus = sys.argv[1]
@@ -89,6 +114,8 @@ if __name__ == "__main__":
             breite = int(a.split("=")[1]); continue
         if a == "--linien":
             hl = True; continue
+        if a == "--kern":
+            KERN = True; continue
         fam, gew, text = a.split(":", 2)
         zeilen.append((fam, gew, text))
     with open(aus, "w") as f:

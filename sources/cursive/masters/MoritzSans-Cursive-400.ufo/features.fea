@@ -1,0 +1,80 @@
+# Automatisch erzeugt von sources/baukasten/features.py – nicht von Hand ändern.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@Ziffern = [zero one two three four five six seven eight nine];
+@Mediaeval = [zero.osf one.osf two.osf three.osf four.osf five.osf six.osf seven.osf eight.osf nine.osf];
+@Tabelle = [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
+@MediaevalTabelle = [zero.osf.tf one.osf.tf two.osf.tf three.osf.tf four.osf.tf five.osf.tf six.osf.tf seven.osf.tf eight.osf.tf nine.osf.tf];
+@Zaehler = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@Nenner = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+@Hoch = [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079];
+@Tief = [uni2080 uni2081 uni2082 uni2083 uni2084 uni2085 uni2086 uni2087 uni2088 uni2089];
+@AkzentOben = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C];
+@AkzentObenVersal = [gravecomb.case acutecomb.case uni0302.case tildecomb.case uni0304.case uni0306.case uni0307.case uni0308.case uni030A.case uni030B.case uni030C.case];
+@Versalien = [A AE Aacute Abreve Acircumflex Adieresis Agrave Amacron Aogonek Aring Atilde B C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent D Dcaron Dcroat E Eacute Ebreve Ecaron Ecircumflex Edieresis Edotaccent Egrave Emacron Eng Eogonek Eth F G Gbreve Gcircumflex Gdotaccent H Hbar Hcircumflex I IJ Iacute Ibreve Icircumflex Idieresis Idotaccent Igrave Imacron Iogonek Itilde J Jcircumflex K L Lacute Lcaron Ldot Lslash M N Nacute Ncaron Ntilde O OE Oacute Obreve Ocircumflex Odieresis Ograve Ohungarumlaut Omacron Omega Oslash Otilde P Q R Racute Rcaron S Sacute Scaron Scedilla Scircumflex T Tbar Tcaron Thorn U Uacute Ubreve Ucircumflex Udieresis Ugrave Uhungarumlaut Umacron Uogonek Uring Utilde V W Wcircumflex X Y Yacute Ycircumflex Ydieresis Z Zacute Zcaron Zdotaccent uni0122 uni0136 uni013B uni0145 uni0156 uni0162 uni0218 uni021A uni1E9E];
+@SatzKlein = [at braceleft braceright bracketleft bracketright bullet emdash endash exclamdown guillemotleft guillemotright guilsinglleft guilsinglright hyphen parenleft parenright periodcentered questiondown uni2010 uni2011 uni2015];
+@SatzVersal = [at.case braceleft.case braceright.case bracketleft.case bracketright.case bullet.case emdash.case endash.case exclamdown.case guillemotleft.case guillemotright.case guilsinglleft.case guilsinglright.case hyphen.case parenleft.case parenright.case periodcentered.case questiondown.case uni2010.case uni2011.case uni2015.case];
+
+# Zusammensetzung: i und j verlieren vor einem Akzent den Punkt; über Versalien stehen flache Akzente
+feature ccmp {
+    lookup ccmp_punktlos {
+        sub i' @AkzentOben by dotlessi;
+        sub j' @AkzentOben by uni0237;
+    } ccmp_punktlos;
+    lookup ccmp_versal {
+        sub @Versalien @AkzentOben' by @AkzentObenVersal;
+        sub @AkzentObenVersal @AkzentOben' by @AkzentObenVersal;
+    } ccmp_versal;
+} ccmp;
+
+# Ziffern: Versal-/Mediävalziffern, proportional/tabellarisch
+feature lnum {
+    sub @Mediaeval by @Ziffern;
+    sub @MediaevalTabelle by @Tabelle;
+    sub zero.zero.osf by zero.zero;
+    sub zero.zero.osf.tf by zero.zero.tf;
+} lnum;
+feature pnum {
+    sub @Tabelle by @Ziffern;
+    sub @MediaevalTabelle by @Mediaeval;
+    sub zero.zero.tf by zero.zero;
+    sub zero.zero.osf.tf by zero.zero.osf;
+} pnum;
+feature onum {
+    sub @Ziffern by @Mediaeval;
+    sub @Tabelle by @MediaevalTabelle;
+    sub zero.zero by zero.zero.osf;
+    sub zero.zero.tf by zero.zero.osf.tf;
+} onum;
+feature tnum {
+    sub @Ziffern by @Tabelle;
+    sub @Mediaeval by @MediaevalTabelle;
+    sub zero.zero by zero.zero.tf;
+    sub zero.zero.osf by zero.zero.osf.tf;
+} tnum;
+feature zero {
+    sub zero by zero.zero;
+    sub zero.tf by zero.zero.tf;
+    sub zero.osf by zero.zero.osf;
+    sub zero.osf.tf by zero.zero.osf.tf;
+} zero;
+
+# Brüche: Schrägstrich wird Bruchstrich, Ziffern davor Zähler, danach Nenner
+feature frac {
+    lookup frac_strich { sub slash by fraction; } frac_strich;
+    lookup frac_zaehler { sub @Ziffern by @Zaehler; } frac_zaehler;
+    lookup frac_nenner { sub [fraction @Nenner] @Zaehler' by @Nenner; } frac_nenner;
+} frac;
+feature numr { sub @Ziffern by @Zaehler; } numr;
+feature dnom { sub @Ziffern by @Nenner; } dnom;
+feature sups { sub @Ziffern by @Hoch; } sups;
+feature subs { sub @Ziffern by @Tief; } subs;
+feature sinf { sub @Ziffern by @Tief; } sinf;
+feature ordn {
+    sub [@Ziffern @Mediaeval] [a o]' by [ordfeminine ordmasculine];
+    sub N o period by uni2116;
+} ordn;
+
+# Versalsatz: höher gestellte Satzzeichen
+feature case { sub @SatzKlein by @SatzVersal; } case;

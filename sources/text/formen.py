@@ -363,9 +363,9 @@ def _dotlessj(P):
 
 @z("l")
 def _l(P):
-    g = G(P); st = P.stift; W = P.w(150) + st.hx * 1.3
+    g = G(P); st = P.stift; W = P.w(112) + st.hx * 1.5
     yb = st.hy - P.os * 0.5
-    rx = W - st.hx * 1.9
+    rx = W - st.hx * 1.8
     p = Pfad(st.hx, P.asc).v(yb + rx * 1.1).bogen(st.hx + rx, yb, "v", P.k).h(W)
     g.strich(p)
     g.merk["stamm"] = st.hx

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Uring" format="2">
+  <advance width="752"/>
+  <unicode hex="016E"/>
+  <anchor x="330" y="0" name="bottom"/>
+  <anchor x="344" y="0" name="ogonek"/>
+  <anchor x="453" y="924" name="top"/>
+  <outline>
+    <component base="U"/>
+    <component base="uni030A.case" xOffset="453"/>
+  </outline>
+</glyph>

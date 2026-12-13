@@ -128,7 +128,7 @@ def schreibe_designspace(pfad, familie, achse, quellen, instanzen, standard):
         d = InstanceDescriptor()
         d.familyName, d.styleName = i["familie"], i["stil"]
         d.name = "%s %s" % (i["familie"], i["stil"])
-        d.filename = "instances/%s.ufo" % i["datei"]
+        d.filename = "instances/%s.ufo" % i["datei"]      # wird nur beim Bau im Ordner build/ benutzt
         d.postScriptFontName = i["ps"]
         d.styleMapFamilyName, d.styleMapStyleName = i["sm_familie"], i["sm_stil"]
         d.location = {"Weight": i["gewicht"]}

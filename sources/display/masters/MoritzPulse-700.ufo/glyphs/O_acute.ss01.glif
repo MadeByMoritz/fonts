@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Oacute.ss01" format="2">
+  <advance width="876"/>
+  <anchor x="438" y="0" name="bottom"/>
+  <anchor x="438" y="857" name="top"/>
+  <outline>
+    <component base="O.ss01"/>
+    <component base="acutecomb.case" xOffset="438"/>
+  </outline>
+</glyph>

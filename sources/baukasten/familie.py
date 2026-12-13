@@ -5,7 +5,7 @@
 # Brüche, Versal-Satzzeichen).
 import inspect
 
-from . import zeichen, akzente, zeichensatz
+from . import zeichen, akzente, zeichensatz, kerning
 from .glyphe import Glyphe
 
 ZIFFERN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
@@ -64,7 +64,11 @@ def baue(formen, gewicht, schraeg=0.0):
     gl = {}
     for name, f in rez.items():
         gl[name] = _rufe(f, P, rez)
+    regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
+    gl["__zurichtung__"] = kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl))
+    bericht = gl.pop("__zurichtung__")
     ergaenze(gl, P, rez, formen)
+    baue.bericht = bericht
     return gl
 
 
@@ -91,7 +95,11 @@ def ergaenze(gl, P, rez, formen):
     gl["IJ"] = _reihe(P, gl, ["I", "J"], -P.sg * 0.3)
     gl["ij"] = _reihe(P, gl, ["i", "j"])
     gl["napostrophe"] = _reihe(P, gl, ["quoteright", "n"], -P.sg * 0.9)
-    gl["uni2116"] = _reihe(P, gl, ["N", "ordmasculine"], -P.sr * 0.6)
+    g = Glyphe(P)
+    g.einfuegen(gl["N"])
+    g.einfuegen(gl["ordmasculine"], gl["N"].breite - P.sr * 0.6, 0)
+    g.breite = gl["N"].breite - P.sr * 0.6 + gl["ordmasculine"].breite
+    gl["uni2116"] = g
 
     # --- Akzentbuchstaben
     codes = [c for c in zeichensatz.ALLE if N[c] not in gl and akzente.zerlegung(c)]
@@ -146,4 +154,13 @@ def reihenfolge(gl):
 
 
 def kategorien(gl):
-    return {n: "mark" for n, g in gl.items() if getattr(g, "marke", False)}
+    """GDEF-Klassen: kombinierende Akzente sind Marken, alle übrigen Zeichen Grundzeichen."""
+    return {n: ("mark" if getattr(g, "marke", False) else "base") for n, g in gl.items() if n != ".notdef"}
+
+
+def kerning_berechnen(formen, master_gl, master_P):
+    """Klassen-Kerning einer Familie über alle Master."""
+    regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
+    art = kerning.glyphenart(master_gl[0])
+    namen = [n for n in reihenfolge(master_gl[0]) if n in art]
+    return kerning.berechne(master_gl, master_P, namen, art, regeln)
