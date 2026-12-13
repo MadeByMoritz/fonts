@@ -1,0 +1,271 @@
+{
+ "funde": {
+  "FAIL": [
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Sans-Cursive, variabel)",
+    "Italic font fonts/variable/MoritzSans-Cursive[wght].ttf has no matching Roman font."
+   ],
+   [
+    "opentype/fsselection",
+    "MoritzSans-Cursive[wght].ttf",
+    "fsSelection Italic flag True does not match font style Regular"
+   ],
+   [
+    "opentype/fvar/regular_coords_correct",
+    "MoritzSans-Cursive[wght].ttf",
+    "\"Regular\" instance not present."
+   ],
+   [
+    "opentype/italic_angle",
+    "MoritzSans-Cursive[wght].ttf",
+    "Font is not italic, so post.italicAngle should be equal to zero."
+   ],
+   [
+    "opentype/mac_style",
+    "MoritzSans-Cursive[wght].ttf",
+    "head macStyle ITALIC bit should be unset."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzSans-CursiveExtraLight.ttf",
+    "On the 'name' table, the full font name 'Moritz Sans-Cursive ExtraLight' does not begin with the font family name 'Moritz Sans ExtraLight' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzSans-CursiveLight.ttf",
+    "On the 'name' table, the full font name 'Moritz Sans-Cursive Light' does not begin with the font family name 'Moritz Sans Light' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzSans-CursiveMedium.ttf",
+    "On the 'name' table, the full font name 'Moritz Sans-Cursive Medium' does not begin with the font family name 'Moritz Sans Medium' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzSans-CursiveSemiBold.ttf",
+    "On the 'name' table, the full font name 'Moritz Sans-Cursive SemiBold' does not begin with the font family name 'Moritz Sans SemiBold' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "varfont/bold_wght_coord",
+    "MoritzSans-Cursive[wght].ttf",
+    "\"Bold\" instance not present."
+   ]
+  ],
+  "WARN": [
+   [
+    "contour_count",
+    "MoritzPulse-Black.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzPulse-Bold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzPulse-ExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzPulse-Regular.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-Bold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-Cursive.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-CursiveBold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-CursiveExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-CursiveLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-CursiveMedium.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-CursiveSemiBold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-ExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-Light.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-Medium.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-Regular.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzSans-SemiBold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "mandatory_avar_table",
+    "MoritzPulse[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "mandatory_avar_table",
+    "MoritzSans-Cursive[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "mandatory_avar_table",
+    "MoritzSans[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzSans-CursiveMedium.ttf",
+    "The following glyphs have overlapping path segments: * zero.zero.osf: B<<169.0,127.0>-<178.0,116.0>-<189.0,107.0>> has the same coordinates as a previous segment. * zero.zero.osf: B<<469.0,394.0>-<460.0,404.0>-<450.0,412.0>> has the same coordinates as a previ"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzSans-Cursive[wght].ttf",
+    "The following glyphs have overlapping path segments: * five (U+0035): B<<133.0,689.0>-<135.0,700.0>-<146.0,700.0>> has the same coordinates as a previous segment. * B (U+0042): B<<100.0,331.0>-<96.0,331.0>-<93.0,334.5>> has the same coordinates as a previous s"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzSans[wght].ttf",
+    "The following glyphs have overlapping path segments: * five (U+0035): B<<58.0,689.0>-<58.0,694.0>-<61.5,697.0>> has the same coordinates as a previous segment. * five (U+0035): B<<61.5,697.0>-<65.0,700.0>-<69.0,700.0>> has the same coordinates as a previous se"
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Black.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Bold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Regular.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Bold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Cursive.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-CursiveBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-CursiveExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-CursiveLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-CursiveMedium.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-CursiveSemiBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Cursive[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Light.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Medium.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-Regular.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans-SemiBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzSans[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ]
+  ]
+ },
+ "zusammenfassung": {
+  "(not finished)": 0,
+  "FAIL": 10,
+  "INFO": 57,
+  "PASS": 1514,
+  "SKIP": 623,
+  "WARN": 41
+ }
+}

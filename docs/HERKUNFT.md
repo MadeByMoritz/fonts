@@ -78,4 +78,16 @@ Die Schriften wurden im Dezember 2026 im Auftrag von Moritz von Claude (Anthropi
 
 ## Namensgleichheiten
 
-Im Auftrag genannt und bekannt: eine kleine Grotesk „Moritz Sans" (Moritz Zimmer, 2015–2016) und mehrere Schriften namens „Pulse". Die Schriften in diesem Repo haben damit nichts zu tun; jene Schriften wurden nicht geöffnet und nicht angesehen. Eine eigene Namensrecherche steht im Abschlussbericht.
+Im Auftrag genannt: eine kleine Grotesk „Moritz Sans" (Moritz Zimmer, 2015–2016) und mehrere Schriften namens „Pulse". Die Schriften in diesem Repo haben damit nichts zu tun; jene Schriften wurden nicht geöffnet und nicht angesehen.
+
+Eine Websuche am 13.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien oder Schriftbilder geöffnet) ergab:
+
+| Name | Befund |
+|---|---|
+| Moritz Pulse | keine Schrift dieses Namens gefunden |
+| Moritz Sans | „Moritz Sans" von Moritz Zimmer (2015–2016) – die im Auftrag genannte Schrift. Ähnlich klingend: „Mauritz Sans" (Måns Grebäck) und „Morris Sans" (Linotype) |
+| Moritz | eine Schrift namens „Moritz" bei Solotype (Dan X. Solo) |
+| Pulse | mehrere Schriften: „Pulse" und „Pulse Rounded" (Cappello Designs), „Pulse JP" (jpFonts), eine „Pulse" bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface" (HipFonts), „PulseDemo" |
+| Moritz Sans-Cursive | keine Schrift dieses Namens gefunden; es gibt „Cursive Sans" (Wojciech Kalinowski) mit umgekehrter Wortfolge |
+
+Ob einer dieser Namen als Marke eingetragen ist, wurde nicht geprüft.

@@ -136,5 +136,6 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
 - **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Sans-Cursive" (mit Gewicht „Moritz Sans-Cursive Bold"). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic" bzw. „Bold Italic" (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive", „Bold Cursive", „Light Cursive" und so weiter.
 - **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2) und `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten).
+- **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten.
 - **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
 - **Farben der Kachel 343.im** stammen aus dem Styleguide-Repo (Türkis `#00B8D9`, Koralle `#FF4D3D`), weil der Auftrag keine Werte nennt.

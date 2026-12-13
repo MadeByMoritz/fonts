@@ -29,6 +29,9 @@ TTF = os.path.join(WURZEL, "fonts", "ttf")
 VAR = os.path.join(WURZEL, "fonts", "variable")
 VF_DATEI = {"display": "MoritzPulse[wght]", "text": "MoritzSans[wght]", "cursive": "MoritzSans-Cursive[wght]"}
 FB_JSON = os.path.join(WURZEL, "build", "fontbakery.json")
+# verdichtetes Ergebnis des letzten fontbakery-Laufs; liegt im Repo, damit PRUEFUNG.md
+# auch ohne neuen fontbakery-Lauf gleich bleibt
+FB_ERGEBNIS = os.path.join(WURZEL, "docs", "fontbakery-ergebnis.json")
 # Paare, die sich nicht gleichen dürfen (Auftrag Abschnitt 4 und 5)
 PAARE = [("I", "l"), ("I", "1"), ("l", "1"), ("I", "|"), ("l", "|"), ("O", "0"), ("O", "D"), ("O", "Q"), ("D", "0"),
          ("B", "8"), ("S", "5"), ("A", "M"), ("r", "n"), ("c", "d")]
@@ -452,14 +455,22 @@ def fontbakery():
                 gesamt.append(dict(gruppe=titel, daten=json.load(fh)))
     with open(FB_JSON, "w") as fh:
         json.dump(gesamt, fh)
+    summe, funde = _fontbakery_verdichten(gesamt)
+    with open(FB_ERGEBNIS, "w") as fh:
+        json.dump(dict(zusammenfassung=summe, funde=funde), fh, ensure_ascii=False, indent=1, sort_keys=True)
+        fh.write("\n")
 
 
 def fontbakery_auswertung():
     """Liest das letzte fontbakery-Ergebnis. Liefert (Zusammenfassung, {Status: [(Prüfung, Datei, Meldung)]})."""
-    if not os.path.exists(FB_JSON):
+    if not os.path.exists(FB_ERGEBNIS):
         return None, {}
-    with open(FB_JSON) as fh:
-        gesamt = json.load(fh)
+    with open(FB_ERGEBNIS) as fh:
+        d = json.load(fh)
+    return d["zusammenfassung"], d["funde"]
+
+
+def _fontbakery_verdichten(gesamt):
     funde = {}
     summe = {}
     for teil in gesamt:
@@ -481,7 +492,11 @@ def fontbakery_auswertung():
                         if isinstance(m, dict):
                             m = m.get("message", "")
                         texte.append(" ".join(str(m).split())[:260])
-                funde.setdefault(st, []).append((key, datei, texte[0] if texte else ""))
+                m = texte[0] if texte else ""
+                m = m.replace(WURZEL + os.sep, "")
+                funde.setdefault(st, []).append((key, datei, m))
+    for st in funde:
+        funde[st].sort()
     return summe, funde
 
 

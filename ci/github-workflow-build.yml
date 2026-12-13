@@ -1,6 +1,6 @@
-# GitHub-Workflow: baut bei jedem Push alle Schriften aus den Quellen und hängt sie als Artefakt an.
-# Diese Datei gehört nach .github/workflows/build.yml. Sie liegt vorerst hier, weil das beim Erstaufbau
-# benutzte Zugriffstoken keine Workflow-Dateien schreiben durfte (fehlender Scope "workflow").
+# Vorlage für einen GitHub-Workflow: baut bei jedem Push alle Schriften aus den Quellen und hängt
+# sie als Artefakt an. GitHub Actions ist für dieses Repo nicht eingerichtet (Entscheidung von Moritz
+# beim Erstaufbau). Zum Einschalten diese Datei nach .github/workflows/build.yml verschieben.
 name: Schriften bauen
 
 on:
