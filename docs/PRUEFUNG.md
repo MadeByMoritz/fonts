@@ -14,7 +14,7 @@ Automatisch erzeugt von `scripts/check.py`. Handgeschrieben sind nur die Erklär
 | ok | OpenType-Features vorhanden (kern außer Monospace, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display) |
 | ok | Features wirken (mit HarfBuzz gesetzt): Ziffernvarianten, Brüche, Hoch-/Tiefstellung, case, ordn, ccmp, ss01, Kerning, Akzente |
 | ok | Variable Fonts ergeben an allen benannten Instanzen dieselben Dickten und Zuordnungen wie die statischen Schnitte |
-| ok | Monospace: jede Glyphe 600 breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet |
+| ok | Monospace: jede Glyphe 600 breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet – 14 Dateien: TTF, variabel, OTF, Standard-Datei |
 | ok | Webfonts: zu jeder TTF gibt es eine lesbare WOFF2 mit gleichem Inhalt |
 | ok | OTF: zu jeder statischen TTF gibt es eine gehintete OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen |
 | ok | Standard-Dateien: Moritz Pulse in Medium, Moritz Code in Light, Moritz Beat in Light |
@@ -123,17 +123,13 @@ Die Grenze von 64 MB je Datei wird in keinem Format auch nur annähernd erreicht
 
 ## fontbakery (Profil universal)
 
-Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab.
+Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab. Bei den OTF von Moritz Code ohne `opentype/monospace`: Diese Prüfung von fontbakery stürzt bei dicktengleichen OTF ab, weil sie die Tabelle `glyf` liest, die es in OTF mit CFF-Umrissen nicht gibt. Was sie prüfen würde (eine Dickte für alle Zeichen, Kennzeichen als dicktengleich), prüft `scripts/check.py` für TTF und OTF selbst.
 
-Zusammenfassung: 0 (not finished), 6 ERROR, 150 INFO, 3674 PASS, 1846 SKIP, 132 WARN.
+Zusammenfassung: 0 (not finished), 150 INFO, 3674 PASS, 1846 SKIP, 132 WARN.
 
 Kein FATAL.
 
-### ERROR
-
-- **opentype/monospace** – 6 Datei(en): `MoritzCode-Bold.otf`, `MoritzCode-ExtraLight.otf`, `MoritzCode-Light.otf`, `MoritzCode-Medium.otf` …
-  - Meldung: Failed with KeyError: 'glyf' ``` File ".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py", line 223, in _run_check subresults = list(subresults) File ".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py
-  - Erklärung: Die Prüfung von fontbakery stürzt bei den OTF von Moritz Code ab: Sie liest die Tabelle glyf, die es in OTF mit CFF-Umrissen nicht gibt. Bei den TTF derselben Schnitte läuft sie ohne Befund durch. Dass jede Glyphe 600 breit ist und die Kennzeichen gesetzt sind, prüft check.py selbst.
+Kein ERROR.
 
 Kein FAIL.
 
@@ -153,7 +149,7 @@ Kein FAIL.
   - Erklärung: Moritz Pulse und Moritz Code haben keine Kursive. Ihre STAT-Tabelle nennt deshalb keinen kursiven Partner; fontbakery erwartet den Verweis immer. Moritz Beat verweist auf Moritz Beat Italic.
 - **opentype/monospace** – 7 Datei(en): `MoritzCode-Bold.ttf`, `MoritzCode-ExtraLight.ttf`, `MoritzCode-Light.ttf`, `MoritzCode-Medium.ttf` …
   - Meldung: The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t
-  - Erklärung: Die Prüfung von fontbakery stürzt bei den OTF von Moritz Code ab: Sie liest die Tabelle glyf, die es in OTF mit CFF-Umrissen nicht gibt. Bei den TTF derselben Schnitte läuft sie ohne Befund durch. Dass jede Glyphe 600 breit ist und die Kennzeichen gesetzt sind, prüft check.py selbst.
+  - Erklärung: Empfehlung der OpenType-Spezifikation für dicktengleiche Schriften, die nur erfüllbar ist, wenn wirklich jede Glyphe dieselbe Dickte hat. In Moritz Code haben die 27 kombinierenden Akzente und U+200B die Dickte null, wie es für diese Zeichen üblich ist; die Tabelle der Dickten ist deshalb länger. Auf die Darstellung hat das keinen Einfluss: Alle übrigen Zeichen sind 600 breit, die Kennzeichen (post.isFixedPitch, Panose) sind gesetzt, und fontconfig erkennt TTF, OTF und variablen Font als dicktengleich.
 - **overlapping_path_segments** – 5 Datei(en): `MoritzBeat-ExtraLight.ttf`, `MoritzBeat-Italic[wght].ttf`, `MoritzBeat-MediumItalic.ttf`, `MoritzBeat[wght].ttf` …
   - Meldung: The following glyphs have overlapping path segments: * eth (U+00F0): B<<573.0,256.0>-<573.0,256.0>-<573.0,256.0>> has the same coordinates as a previous segment.
   - Erklärung: Betrifft einzelne Zeichen, in denen zwei Striche mit deckungsgleichen Eckrundungen aufeinanderliegen (zum Beispiel Stamm und Arm am selben Eckpunkt) oder in denen nach dem Entfernen der Überlappungen ein doppelter Kurvenabschnitt stehen bleibt. Die Darstellung ist davon nicht betroffen.
@@ -176,6 +172,7 @@ Diese Punkte konnten in der Bau-Umgebung (Linux-Server ohne Bildschirm) nicht ge
 - **Druck**: keine Probe auf Papier.
 - **Weiterarbeit in Fontra, FontForge oder Glyphs**: Die UFO-Master und Designspace-Dateien wurden mit ufoLib2 und fontmake gelesen, aber in keinem Editor geöffnet.
 - **GitHub Actions**: Der Workflow ist nur als Vorlage vorhanden (`ci/github-workflow-build.yml`) und nie gelaufen. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben, und Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
+- **Kombinierende Akzente in Moritz Code**: Sie haben die Dickte null und werden über die Akzentpositionierung (`mark`) gesetzt. Geprüft ist das mit HarfBuzz; wie Terminals ohne Textsatz-Bibliothek sie darstellen, ist ungeprüft. Fertige Akzentbuchstaben (ä, é, ž …) sind davon nicht betroffen.
 - **Sprachen**: Die Akzentbuchstaben wurden auf den Zeichensatz-Blättern angesehen, aber nicht von Muttersprachlern beurteilt (Polnisch, Tschechisch, Türkisch, Ungarisch und weitere).
 
 Geprüft wurde dagegen:

@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.210 – Version 1.2.1: Prüfung der OTF von Moritz Code (2026-12-14)
+
+- An den Schriften selbst ändert sich nur die Versionsnummer. Die OTF von Moritz Code waren in 1.2 in Ordnung; im Prüfbericht standen aber sechs Fehler, weil die fontbakery-Prüfung `opentype/monospace` bei dicktengleichen OTF abstürzt (sie liest die Tabelle `glyf`, die es in OTF nicht gibt).
+- `scripts/check.py` prüft die Kennzeichen von Moritz Code jetzt selbst auch in den OTF und in der Standard-Datei: eine Dickte für alle Zeichen, `post.isFixedPitch`, `isFixedPitch` in den CFF-Daten, Panose, größte und mittlere Dickte. Für die OTF von Moritz Code läuft fontbakery ohne die abstürzende Prüfung.
+- Die Paketnamen tragen die dreistellige Versionsnummer (1.2.1); in den Fonts steht 1.210.
+
 ## 1.200 – Moritz Code, Light als Voreinstellung, Standard-Dateien (2026-12-14)
 
 - Neu: **Standard-Dateien** in `fonts/standard`, je Familie eine einzelne TTF ohne Stilnamen: `MoritzBeat.ttf` (Light), `MoritzCode.ttf` (Light), `MoritzPulse.ttf` (Medium). Im Release liegen sie als einzelne Dateien neben den Paketen.

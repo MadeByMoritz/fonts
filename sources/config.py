@@ -16,5 +16,5 @@ COPYRIGHT     = "Copyright 2026 Moritz Eckhard Nickel (Made by Moritz)"
 LICENSE_NAME  = "Moritz Open License (MOL) 1.0"
 LICENSE_URL   = "https://legal.madebymoritz.de/lizenzen"
 VENDOR_ID     = "MBM "
-VERSION       = "1.200"
+VERSION       = "1.210"            # 1.210 = Version 1.2.1 (zweite Nachkommastelle = Korrekturstand)
 DESIGNER      = "Made by Moritz"
