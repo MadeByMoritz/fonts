@@ -28,8 +28,18 @@
    ],
    [
     "opentype/name/match_familyname_fullfont",
+    "MoritzBeat-CursiveExtraLight.otf",
+    "On the 'name' table, the full font name 'Moritz Beat-Cursive ExtraLight' does not begin with the font family name 'Moritz Beat ExtraLight' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
     "MoritzBeat-CursiveExtraLight.ttf",
     "On the 'name' table, the full font name 'Moritz Beat-Cursive ExtraLight' does not begin with the font family name 'Moritz Beat ExtraLight' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzBeat-CursiveLight.otf",
+    "On the 'name' table, the full font name 'Moritz Beat-Cursive Light' does not begin with the font family name 'Moritz Beat Light' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
    ],
    [
     "opentype/name/match_familyname_fullfont",
@@ -38,8 +48,18 @@
    ],
    [
     "opentype/name/match_familyname_fullfont",
+    "MoritzBeat-CursiveMedium.otf",
+    "On the 'name' table, the full font name 'Moritz Beat-Cursive Medium' does not begin with the font family name 'Moritz Beat Medium' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
     "MoritzBeat-CursiveMedium.ttf",
     "On the 'name' table, the full font name 'Moritz Beat-Cursive Medium' does not begin with the font family name 'Moritz Beat Medium' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
+   ],
+   [
+    "opentype/name/match_familyname_fullfont",
+    "MoritzBeat-CursiveSemiBold.otf",
+    "On the 'name' table, the full font name 'Moritz Beat-Cursive SemiBold' does not begin with the font family name 'Moritz Beat SemiBold' in platformID 3, encodingID 1, languageID 1033(0409), and nameID 1."
    ],
    [
     "opentype/name/match_familyname_fullfont",
@@ -170,7 +190,17 @@
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-Bold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-Bold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzBeat-Cursive.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -180,7 +210,17 @@
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-CursiveBold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-CursiveBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzBeat-CursiveExtraLight.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -190,12 +230,27 @@
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-CursiveLight.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-CursiveLight.ttf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-CursiveMedium.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-CursiveMedium.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzBeat-CursiveSemiBold.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -210,7 +265,17 @@
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-ExtraLight.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzBeat-Light.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -220,12 +285,27 @@
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-Medium.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-Medium.ttf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
     "soft_hyphen",
+    "MoritzBeat-Regular.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzBeat-Regular.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzBeat-SemiBold.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -240,7 +320,17 @@
    ],
    [
     "soft_hyphen",
+    "MoritzPulse-Black.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzPulse-Black.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Bold.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -250,7 +340,17 @@
    ],
    [
     "soft_hyphen",
+    "MoritzPulse-ExtraLight.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzPulse-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Regular.otf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -262,15 +362,95 @@
     "soft_hyphen",
     "MoritzPulse[wght].ttf",
     "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-Bold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-Cursive.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-CursiveBold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-CursiveExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-CursiveLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-CursiveMedium.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-CursiveSemiBold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-ExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-Light.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-Medium.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-Regular.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzBeat-SemiBold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzPulse-Black.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzPulse-Bold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzPulse-ExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzPulse-Regular.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
    ]
   ]
  },
  "zusammenfassung": {
   "(not finished)": 0,
-  "FAIL": 10,
-  "INFO": 57,
-  "PASS": 1513,
-  "SKIP": 623,
-  "WARN": 42
+  "FAIL": 14,
+  "INFO": 105,
+  "PASS": 2583,
+  "SKIP": 1333,
+  "WARN": 74
  }
 }

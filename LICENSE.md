@@ -2,7 +2,7 @@
 
 Die Schriften, Quellen und Skripte in diesem Repository stehen unter der Moritz Open License (MOL), Version 1.0.
 
-Maßgeblich ist der folgende englische Text. Er stammt unverändert aus [MadeByMoritz/MOL](https://github.com/MadeByMoritz/MOL) (`MOL1.0.txt`); eine Übersicht steht unter <https://legal.madebymoritz.de/lizenzen>.
+Maßgeblich ist der folgende englische Text. Er stammt unverändert aus [MadeByMoritz/MOL](https://github.com/MadeByMoritz/MOL) (`MOL1.0.txt`) und liegt als Textdatei auch hier im Repository: [`MOL1.0.txt`](MOL1.0.txt). Eine Übersicht steht unter <https://legal.madebymoritz.de/lizenzen>.
 
 ```text
 MORITZ OPEN LICENSE (MOL)
