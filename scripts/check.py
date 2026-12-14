@@ -398,31 +398,43 @@ def pruefe(bericht):
     bericht.punkt("Variable Fonts ergeben an allen benannten Instanzen dieselben Dickten und Zuordnungen wie die statischen Schnitte",
                   not fehler, fehler)
 
-    # 6c2. Monospace: eine Dickte für alles, Kennzeichen gesetzt
+    # 6c2. Monospace: eine Dickte für alles, Kennzeichen gesetzt – in TTF, variablem Font, OTF
+    #      und Standard-Datei. (fontbakery prüft dasselbe mit opentype/monospace, stürzt bei OTF
+    #      aber ab, weil es die Tabelle glyf liest; für die OTF gilt deshalb allein diese Prüfung.)
     fehler = []
     from mono import formen as monoformen
     zelle = int(monoformen.DICKTE)
-    for (art, stil), f in fonts.items():
-        if art != "mono":
-            continue
+    kandidaten = [("mono %s" % stil, f) for (art, stil), f in fonts.items() if art == "mono"]
+    for d in schn["mono"]:
+        po = os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf")
+        if os.path.exists(po):
+            kandidaten.append(("mono %s OTF" % d["stil"], TTFont(po)))
+    ps = os.path.join(WURZEL, "fonts", "standard", "".join(c for c in namen.dateistamm(config, "mono") if c.isalnum()) + ".ttf")
+    if os.path.exists(ps):
+        kandidaten.append(("mono Standard-Datei", TTFont(ps)))
+    for wer, f in kandidaten:
         breiten = set(b for b, _ in f["hmtx"].metrics.values())
         if not breiten <= {0, zelle}:
-            fehler.append("mono %s: Dickten %s" % (stil, sorted(breiten)))
+            fehler.append("%s: Dickten %s" % (wer, sorted(breiten)))
         nullbreit = [g for g in f.getGlyphOrder() if f["hmtx"][g][0] == 0]
         erlaubt = set(n for n in nullbreit if n == "uni200B" or "comb" in n or n.startswith(("uni03", "caron")))
         if set(nullbreit) - erlaubt:
-            fehler.append("mono %s: Dickte null bei %s" % (stil, ", ".join(sorted(set(nullbreit) - erlaubt)[:8])))
+            fehler.append("%s: Dickte null bei %s" % (wer, ", ".join(sorted(set(nullbreit) - erlaubt)[:8])))
         if not f["post"].isFixedPitch:
-            fehler.append("mono %s: post.isFixedPitch nicht gesetzt" % stil)
-        if f["OS/2"].panose.bProportion != 9:
-            fehler.append("mono %s: Panose-Verhältnis %d statt 9" % (stil, f["OS/2"].panose.bProportion))
+            fehler.append("%s: post.isFixedPitch nicht gesetzt" % wer)
+        if "CFF " in f and not getattr(f["CFF "].cff.topDictIndex[0], "isFixedPitch", 0):
+            fehler.append("%s: isFixedPitch fehlt in den CFF-Daten" % wer)
+        if f["OS/2"].panose.bFamilyType != 2 or f["OS/2"].panose.bProportion != 9:
+            fehler.append("%s: Panose %d/%d statt 2/9" % (wer, f["OS/2"].panose.bFamilyType, f["OS/2"].panose.bProportion))
         if f["hhea"].advanceWidthMax != zelle:
-            fehler.append("mono %s: größte Dickte %d" % (stil, f["hhea"].advanceWidthMax))
+            fehler.append("%s: größte Dickte %d" % (wer, f["hhea"].advanceWidthMax))
+        if f["OS/2"].xAvgCharWidth != zelle:
+            fehler.append("%s: mittlere Dickte %d" % (wer, f["OS/2"].xAvgCharWidth))
     for (art, stil), f in fonts.items():
         if art != "mono" and f["post"].isFixedPitch:
             fehler.append("%s %s: fälschlich als dicktengleich gekennzeichnet" % (art, stil))
-    bericht.punkt("Monospace: jede Glyphe %d breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet" % zelle,
-                  not fehler, fehler)
+    bericht.punkt("Monospace: jede Glyphe %d breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet "
+                  "– %d Dateien: TTF, variabel, OTF, Standard-Datei" % (zelle, len(kandidaten)), not fehler, fehler)
 
     # 6d. Webfonts: jede WOFF2-Datei lässt sich lesen und entspricht ihrer TTF
     fehler = []
@@ -549,7 +561,8 @@ def pruefe(bericht):
     erlaubt = os.path.join(WURZEL, "fonts") + os.sep
     marker = ["SIL OPEN " + "FONT LICENSE", "Reserved " + "Font Name", "SIL Open " + "Font License"]
     for wurzel, ordner, dateien in os.walk(WURZEL):
-        ordner[:] = [o for o in ordner if o not in (".git", ".venv", "build", "__pycache__", "node_modules")]
+        # dist/ enthält die gepackten Pakete und Kopien der eigenen Standard-Dateien (nicht im Repo)
+        ordner[:] = [o for o in ordner if o not in (".git", ".venv", "build", "dist", "__pycache__", "node_modules")]
         for datei in dateien:
             pfad = os.path.join(wurzel, datei)
             end = os.path.splitext(datei)[1].lower()
@@ -684,7 +697,12 @@ def fontbakery():
         # fontdata_namecheck fragt den Schriftnamen bei einem Online-Dienst ab: ausgeschlossen,
         # damit der Lauf nichts nach außen schickt und ohne Netz dasselbe Ergebnis liefert
         cmd = [sys.executable, "-m", "fontbakery", "check-universal", "--json", ziel, "-l", "WARN", "--no-progress", "-q",
-               "-x", "fontdata_namecheck"] + dateien
+               "-x", "fontdata_namecheck"]
+        # opentype/monospace stürzt bei dicktengleichen OTF ab (liest die Tabelle glyf, die es in
+        # CFF-Fonts nicht gibt). Für diese Gruppe ausgelassen; check.py prüft dasselbe selbst.
+        if titel == "%s, OTF" % config.MONO_NAME:
+            cmd += ["-x", "opentype/monospace"]
+        cmd += dateien
         print("[check] fontbakery: %s (%d Dateien) …" % (titel, len(dateien)), flush=True)
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if os.path.exists(ziel):
@@ -806,7 +824,11 @@ def pruefung_md(bericht):
     z.append("")
     z.append("## fontbakery (Profil universal)")
     z.append("")
-    z.append("Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab.")
+    z.append("Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab. "
+             "Bei den OTF von %s ohne `opentype/monospace`: Diese Prüfung von fontbakery stürzt bei dicktengleichen OTF ab, "
+             "weil sie die Tabelle `glyf` liest, die es in OTF mit CFF-Umrissen nicht gibt. Was sie prüfen würde "
+             "(eine Dickte für alle Zeichen, Kennzeichen als dicktengleich), prüft `scripts/check.py` für TTF und OTF selbst."
+             % config.MONO_NAME)
     z.append("")
     erkl = {}
     if os.path.exists(ERKLAERUNGEN_DATEI):

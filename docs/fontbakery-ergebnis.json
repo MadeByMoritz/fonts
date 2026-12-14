@@ -1,37 +1,5 @@
 {
  "funde": {
-  "ERROR": [
-   [
-    "opentype/monospace",
-    "MoritzCode-Bold.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ],
-   [
-    "opentype/monospace",
-    "MoritzCode-ExtraLight.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ],
-   [
-    "opentype/monospace",
-    "MoritzCode-Light.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ],
-   [
-    "opentype/monospace",
-    "MoritzCode-Medium.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ],
-   [
-    "opentype/monospace",
-    "MoritzCode-Regular.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ],
-   [
-    "opentype/monospace",
-    "MoritzCode-SemiBold.otf",
-    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
-   ]
-  ],
   "WARN": [
    [
     "alt_caron",
@@ -697,7 +665,6 @@
  },
  "zusammenfassung": {
   "(not finished)": 0,
-  "ERROR": 6,
   "INFO": 150,
   "PASS": 3674,
   "SKIP": 1846,

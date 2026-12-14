@@ -6,7 +6,7 @@
 #
 #   python3 scripts/release.py            Pakete schreiben und auflisten
 #
-# Die Versionsnummer stammt aus sources/config.py (VERSION "1.000" -> Paket "1.0").
+# Die Versionsnummer stammt aus sources/config.py (VERSION "1.210" -> Paket "1.2.1").
 import os
 import shutil
 import sys
@@ -29,10 +29,11 @@ def log(*a):
 
 
 def kurzversion():
-    """'1.000' -> '1.0', '1.250' -> '1.25'."""
+    """Versionsnummer der Pakete: '1.000' -> '1.0', '1.200' -> '1.2', '1.210' -> '1.2.1'.
+    Erste Nachkommastelle = Unterversion, der Rest = Korrekturstand."""
     major, minor = config.VERSION.split(".")
-    minor = minor.rstrip("0") or "0"
-    return "%s.%s" % (major, minor)
+    korrektur = minor[1:].rstrip("0")
+    return "%s.%s" % (major, minor[0]) + (".%s" % korrektur if korrektur else "")
 
 
 def dateien(*pfade):

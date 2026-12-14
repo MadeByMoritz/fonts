@@ -33,17 +33,17 @@ Die fertigen Pakete stehen unter [Releases](../../releases/latest):
 | `MoritzBeat.ttf` | Standard-Datei: Moritz Beat in Light als einzelne TTF |
 | `MoritzCode.ttf` | Standard-Datei: Moritz Code in Light als einzelne TTF |
 | `MoritzPulse.ttf` | Standard-Datei: Moritz Pulse in Medium als einzelne TTF |
-| `MoritzFonts-1.2.zip` | alles zum Benutzen: TTF, OTF, variable Fonts, WOFF2, CSS, Installationshilfen, Beispielseite, Schriftprobe |
-| `MoritzPulse-1.2.zip` | nur Moritz Pulse (TTF, OTF, variabel, WOFF2) |
-| `MoritzBeat-1.2.zip` | Moritz Beat mit der Kursiven (TTF, OTF, variabel, WOFF2) |
-| `MoritzCode-1.2.zip` | nur Moritz Code (TTF, OTF, variabel, WOFF2) |
-| `MoritzFonts-Web-1.2.zip` | nur Web: WOFF2, `css/fonts.css`, `css/fonts-eingebettet.css`, Beispielseite |
-| `MoritzFonts-SVG-1.2.zip` | jedes Zeichen jedes Schnitts als SVG, dazu alle Vorschau-Blätter |
-| `MoritzFonts-Quellen-1.2.zip` | alles zum Selberbauen und Nachprüfen: Rezepte, UFO-Master, Skripte, Herkunftsnachweis, Prüfbericht |
-| `fonts-eingebettet-1.2.css` | CSS mit eingebetteten Fonts, zum Einfügen in eine einzelne HTML-Seite |
-| `moritz-fonts-magisk-1.2.zip` | Magisk-Modul für Android |
-| `moritz-fonts-1.2.mobileconfig` | Profil für iOS, iPadOS und macOS |
-| `schriftprobe-1.2.html` | anklickbare Schriftprobe, eine Datei |
+| `MoritzFonts-1.2.1.zip` | alles zum Benutzen: TTF, OTF, variable Fonts, WOFF2, CSS, Installationshilfen, Beispielseite, Schriftprobe |
+| `MoritzPulse-1.2.1.zip` | nur Moritz Pulse (TTF, OTF, variabel, WOFF2) |
+| `MoritzBeat-1.2.1.zip` | Moritz Beat mit der Kursiven (TTF, OTF, variabel, WOFF2) |
+| `MoritzCode-1.2.1.zip` | nur Moritz Code (TTF, OTF, variabel, WOFF2) |
+| `MoritzFonts-Web-1.2.1.zip` | nur Web: WOFF2, `css/fonts.css`, `css/fonts-eingebettet.css`, Beispielseite |
+| `MoritzFonts-SVG-1.2.1.zip` | jedes Zeichen jedes Schnitts als SVG, dazu alle Vorschau-Blätter |
+| `MoritzFonts-Quellen-1.2.1.zip` | alles zum Selberbauen und Nachprüfen: Rezepte, UFO-Master, Skripte, Herkunftsnachweis, Prüfbericht |
+| `fonts-eingebettet-1.2.1.css` | CSS mit eingebetteten Fonts, zum Einfügen in eine einzelne HTML-Seite |
+| `moritz-fonts-magisk-1.2.1.zip` | Magisk-Modul für Android |
+| `moritz-fonts-1.2.1.mobileconfig` | Profil für iOS, iPadOS und macOS |
+| `schriftprobe-1.2.1.html` | anklickbare Schriftprobe, eine Datei |
 
 Die drei Standard-Dateien sind für alle gedacht, die nur eine Datei je Schrift wollen. Sie heißen im Schriftmenü schlicht „Moritz Beat“, „Moritz Code“ und „Moritz Pulse“ und enthalten genau einen Schnitt. Bitte nicht zusätzlich zu den Schnitten aus den Paketen installieren: Der Familienname wäre dann doppelt vergeben.
 
