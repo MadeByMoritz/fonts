@@ -2,6 +2,6 @@
 <glyph name="seven.tf" format="2">
   <advance width="633"/>
   <outline>
-    <component base="seven" xOffset="62"/>
+    <component base="seven" xOffset="61"/>
   </outline>
 </glyph>

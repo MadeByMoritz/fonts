@@ -56,10 +56,11 @@ def rezepte(formen):
     return rez
 
 
-def baue(formen, gewicht, schraeg=0.0, zurichtung=None):
+def baue(formen, gewicht, schraeg=0.0, zurichtung=None, param=None):
     """zurichtung: Korrekturen der Vor- und Nachbreiten aus einem anderen Bau (Name -> (links, rechts)).
-    Damit übernimmt die geneigte Schrift exakt die Zurichtung der aufrechten."""
-    P = formen.Param(gewicht)
+    Damit übernimmt die geneigte Schrift exakt die Zurichtung der aufrechten.
+    param: fertige Parameter statt formen.Param(gewicht)."""
+    P = param or formen.Param(gewicht)
     P.schraeg = schraeg
     P.schraeg_y0 = P.xh / 2.0
     rez = rezepte(formen)

@@ -72,7 +72,7 @@ def schreibe_ufo(pfad, gl, reihenfolge, info, kerning=None, gruppen=None, featur
     font.save(pfad, overwrite=True)
 
 
-def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0):
+def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0, dicktengleich=False):
     major, minor = cfg.VERSION.split(".")
     info = dict(
         familyName=familie, styleName=stil,
@@ -105,6 +105,10 @@ def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0):
     info["postscriptOtherBlues"] = [int(P.desc) - ueber, int(P.desc)]
     info["postscriptStemSnapH"] = [int(round(2 * P.hy))]
     info["postscriptStemSnapV"] = [int(round(2 * P.hx))]
+    if dicktengleich:
+        # Kennzeichen für Programme, die nach dicktengleichen Schriften fragen (Terminal, Editor)
+        info["postscriptIsFixedPitch"] = True
+        info["openTypeOS2Panose"] = [2, 11, 0, 9, 0, 0, 0, 0, 0, 0]     # Verhältnis 9 = dicktengleich
     if cfg.LICENSE_URL:
         info["openTypeNameLicenseURL"] = cfg.LICENSE_URL
     if kursivwinkel:

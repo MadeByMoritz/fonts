@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni2015.case" format="2">
+  <advance width="600"/>
+  <outline>
+    <contour>
+      <point x="20" y="305" type="curve" smooth="yes"/>
+      <point x="580" y="305" type="line" smooth="yes"/>
+      <point x="584" y="305"/>
+      <point x="588" y="311"/>
+      <point x="588" y="318" type="curve" smooth="yes"/>
+      <point x="588" y="372" type="line" smooth="yes"/>
+      <point x="588" y="379"/>
+      <point x="584" y="385"/>
+      <point x="580" y="385" type="curve" smooth="yes"/>
+      <point x="20" y="385" type="line" smooth="yes"/>
+      <point x="16" y="385"/>
+      <point x="12" y="379"/>
+      <point x="12" y="372" type="curve" smooth="yes"/>
+      <point x="12" y="318" type="line" smooth="yes"/>
+      <point x="12" y="311"/>
+      <point x="16" y="305"/>
+    </contour>
+  </outline>
+</glyph>

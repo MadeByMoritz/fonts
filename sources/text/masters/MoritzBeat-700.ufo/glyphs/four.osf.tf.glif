@@ -2,6 +2,6 @@
 <glyph name="four.osf.tf" format="2">
   <advance width="646"/>
   <outline>
-    <component base="four.osf" xOffset="12"/>
+    <component base="four.osf" xOffset="10"/>
   </outline>
 </glyph>

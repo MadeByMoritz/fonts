@@ -1,15 +1,16 @@
-![Moritz Pulse, Moritz Beat, Moritz Beat Italic](specimen/kopf-hell.svg#gh-light-mode-only)
-![Moritz Pulse, Moritz Beat, Moritz Beat Italic](specimen/kopf-dunkel.svg#gh-dark-mode-only)
+![Moritz Pulse, Moritz Beat, Moritz Beat Italic, Moritz Code](specimen/kopf-hell.svg#gh-light-mode-only)
+![Moritz Pulse, Moritz Beat, Moritz Beat Italic, Moritz Code](specimen/kopf-dunkel.svg#gh-dark-mode-only)
 
 # Moritz Fonts
 
-Zwei eigene Schriftfamilien und eine Kursive für Made by Moritz, von Grund auf selbst konstruiert: Quellen als Python-Skripte, UFO-Master, fertige TTF, Webfonts, Vorschauen und Installationspakete.
+Drei eigene Schriftfamilien und eine Kursive für Made by Moritz, von Grund auf selbst konstruiert: Quellen als Python-Skripte, UFO-Master, fertige TTF, Webfonts, Vorschauen und Installationspakete.
 
 | Schrift | Wofür | Schnitte |
 |---|---|---|
-| **Moritz Pulse** (Display) | Titel, Überschriften, große Schrift | ExtraLight 200, Regular 400, Bold 700, Black 900; variabel `wght` 200–900 |
+| **Moritz Pulse** (Display) | Titel, Überschriften, große Schrift | ExtraLight 200, Regular 400, Medium 500, Bold 700, Black 900; variabel `wght` 200–900 |
 | **Moritz Beat** (Text) | Fließtext und Oberflächen: Websites, Apps, Betriebssystem, Handy | ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700; variabel `wght` 200–700 |
 | **Moritz Beat Italic** (Kursive) | Hervorhebungen im Fließtext; Moritz Beat eins zu eins, nur geneigt | dieselben sechs Gewichte wie Moritz Beat; variabel `wght` 200–700 |
+| **Moritz Code** (dicktengleich) | Code, Terminal, Kennungen, Tabellen; baut auf Moritz Beat auf, ist aber dünner und technischer | ExtraLight 200 bis Bold 700 in sechs Stufen; variabel `wght` 200–700 |
 
 ![Moritz Pulse](specimen/vorschau-display-hell.png#gh-light-mode-only)
 ![Moritz Pulse](specimen/vorschau-display-dunkel.png#gh-dark-mode-only)
@@ -20,31 +21,40 @@ Zwei eigene Schriftfamilien und eine Kursive für Made by Moritz, von Grund auf 
 ![Moritz Beat Italic](specimen/vorschau-cursive-hell.png#gh-light-mode-only)
 ![Moritz Beat Italic](specimen/vorschau-cursive-dunkel.png#gh-dark-mode-only)
 
+![Moritz Code](specimen/vorschau-mono-hell.png#gh-light-mode-only)
+![Moritz Code](specimen/vorschau-mono-dunkel.png#gh-dark-mode-only)
+
 ## Herunterladen
 
 Die fertigen Pakete stehen unter [Releases](../../releases/latest):
 
 | Datei | Inhalt |
 |---|---|
-| `MoritzFonts-1.0.zip` | alles zum Benutzen: TTF, OTF, variable Fonts, WOFF2, CSS, Installationshilfen, Beispielseite, Schriftprobe |
-| `MoritzPulse-1.0.zip` | nur Moritz Pulse (TTF, OTF, variabel, WOFF2) |
-| `MoritzBeat-1.0.zip` | Moritz Beat mit der Kursiven (TTF, OTF, variabel, WOFF2) |
-| `MoritzFonts-Web-1.0.zip` | nur Web: WOFF2, `css/fonts.css`, `css/fonts-eingebettet.css`, Beispielseite |
-| `MoritzFonts-SVG-1.0.zip` | jedes Zeichen jedes Schnitts als SVG, dazu alle Vorschau-Blätter |
-| `MoritzFonts-Quellen-1.0.zip` | alles zum Selberbauen und Nachprüfen: Rezepte, UFO-Master, Skripte, Herkunftsnachweis, Prüfbericht |
-| `fonts-eingebettet-1.0.css` | CSS mit eingebetteten Fonts, zum Einfügen in eine einzelne HTML-Seite |
-| `moritz-fonts-magisk-1.0.zip` | Magisk-Modul für Android |
-| `moritz-fonts-1.0.mobileconfig` | Profil für iOS, iPadOS und macOS |
-| `schriftprobe-1.0.html` | anklickbare Schriftprobe, eine Datei |
+| `MoritzBeat.ttf` | Standard-Datei: Moritz Beat in Light als einzelne TTF |
+| `MoritzCode.ttf` | Standard-Datei: Moritz Code in Light als einzelne TTF |
+| `MoritzPulse.ttf` | Standard-Datei: Moritz Pulse in Medium als einzelne TTF |
+| `MoritzFonts-1.2.zip` | alles zum Benutzen: TTF, OTF, variable Fonts, WOFF2, CSS, Installationshilfen, Beispielseite, Schriftprobe |
+| `MoritzPulse-1.2.zip` | nur Moritz Pulse (TTF, OTF, variabel, WOFF2) |
+| `MoritzBeat-1.2.zip` | Moritz Beat mit der Kursiven (TTF, OTF, variabel, WOFF2) |
+| `MoritzCode-1.2.zip` | nur Moritz Code (TTF, OTF, variabel, WOFF2) |
+| `MoritzFonts-Web-1.2.zip` | nur Web: WOFF2, `css/fonts.css`, `css/fonts-eingebettet.css`, Beispielseite |
+| `MoritzFonts-SVG-1.2.zip` | jedes Zeichen jedes Schnitts als SVG, dazu alle Vorschau-Blätter |
+| `MoritzFonts-Quellen-1.2.zip` | alles zum Selberbauen und Nachprüfen: Rezepte, UFO-Master, Skripte, Herkunftsnachweis, Prüfbericht |
+| `fonts-eingebettet-1.2.css` | CSS mit eingebetteten Fonts, zum Einfügen in eine einzelne HTML-Seite |
+| `moritz-fonts-magisk-1.2.zip` | Magisk-Modul für Android |
+| `moritz-fonts-1.2.mobileconfig` | Profil für iOS, iPadOS und macOS |
+| `schriftprobe-1.2.html` | anklickbare Schriftprobe, eine Datei |
 
-Dieselben Dateien liegen auch im Repo: [`fonts/`](fonts/), [`css/`](css/), [`install/`](install/).
+Die drei Standard-Dateien sind für alle gedacht, die nur eine Datei je Schrift wollen. Sie heißen im Schriftmenü schlicht „Moritz Beat“, „Moritz Code“ und „Moritz Pulse“ und enthalten genau einen Schnitt. Bitte nicht zusätzlich zu den Schnitten aus den Paketen installieren: Der Familienname wäre dann doppelt vergeben.
+
+Dieselben Dateien liegen auch im Repo: [`fonts/`](fonts/) (Standard-Dateien in `fonts/standard`), [`css/`](css/), [`install/`](install/).
 
 ## Schriftprobe
 
 Zum Durchsehen aller Zeichen gibt es zwei Wege:
 
-- [`specimen/schriftprobe.html`](specimen/schriftprobe.html) – herunterladen und im Browser öffnen. Je Zeichen ein Block mit drei Zeilen (Pulse, Beat, Beat Italic), jede Zeile zeigt alle Schnitte, die Größe ist einstellbar. Ein Klick auf ein Zeichen nennt Codepunkt, Glyphenname, Schrift und Schnitt; gemerkte Zeichen lassen sich als Liste kopieren. Die Datei braucht keine weiteren Dateien, die Fonts sind eingebettet.
-- [`specimen/uebersicht-alle-hell.png`](specimen/uebersicht-alle-hell.png) – alle Glyphen aller 16 Schnitte nebeneinander als Bild, je Familie auch einzeln (`uebersicht-display`, `uebersicht-text`, `uebersicht-cursive`, hell und dunkel).
+- [`specimen/schriftprobe.html`](specimen/schriftprobe.html) – herunterladen und im Browser öffnen. Je Zeichen ein Block mit vier Zeilen (Pulse, Beat, Beat Italic, Code), jede Zeile zeigt alle Schnitte, die Größe ist einstellbar. Ein Klick auf ein Zeichen nennt Codepunkt, Glyphenname, Schrift und Schnitt; gemerkte Zeichen lassen sich als Liste kopieren. Die Datei braucht keine weiteren Dateien, die Fonts sind eingebettet.
+- [`specimen/uebersicht-alle-hell.png`](specimen/uebersicht-alle-hell.png) – alle Glyphen aller 23 Schnitte nebeneinander als Bild, je Familie auch einzeln (`uebersicht-display`, `uebersicht-text`, `uebersicht-cursive`, `uebersicht-mono`, hell und dunkel).
 
 Die vollständige Liste der Codepunkte steht in [`docs/ZEICHEN.md`](docs/ZEICHEN.md), alle weiteren Blätter liegen in [`specimen/`](specimen/), jedes Zeichen einzeln als SVG in [`svg/`](svg/).
 
@@ -62,7 +72,7 @@ Die vollständige Liste der Codepunkte steht in [`docs/ZEICHEN.md`](docs/ZEICHEN
 | Android | Magisk-Modul, Hinweise für Samsung ohne Root |
 | Weiterarbeit | UFO-Master und Designspace für Fontra, FontForge, Glyphs |
 
-Nicht enthalten: Monospace, Griechisch und Kyrillisch (nur π, Ω, Δ, μ), Kapitälchen, Ligaturen, Emoji, eine Kursiv-Achse im variablen Font. Was auf echten Geräten noch ungeprüft ist, steht in [`docs/PRUEFUNG.md`](docs/PRUEFUNG.md).
+Nicht enthalten: ein kursives Moritz Code, Griechisch und Kyrillisch (nur π, Ω, Δ, μ), Kapitälchen, Ligaturen, Emoji, eine Kursiv-Achse im variablen Font. Was auf echten Geräten noch ungeprüft ist, steht in [`docs/PRUEFUNG.md`](docs/PRUEFUNG.md).
 
 ## Die Kursive
 
@@ -70,9 +80,26 @@ Moritz Beat Italic ist Moritz Beat eins zu eins, nur um 10 Grad geneigt: dieselb
 
 In Programmen ist sie der kursive Stil der Familie „Moritz Beat“: Die Kursiv-Schaltfläche und `font-style: italic` greifen von selbst auf sie zu. Die Dateien heißen `MoritzBeat-Italic`, `MoritzBeat-BoldItalic`, `MoritzBeat-LightItalic` und so weiter.
 
+## Moritz Code
+
+Moritz Code ist die dicktengleiche Schrift für Code, Terminal, Kennungen und Tabellen. Sie baut auf Moritz Beat auf, ist aber dünner und technischer: Regular hat die Strichstärke von Moritz Beat Light, die Rundungen sind etwas eckiger gespannt. Jedes Zeichen steht in einer Zelle von 600 Einheiten, Spalten stehen damit exakt untereinander. Breite Zeichen wie m, w, M und W sind schmaler gezogen, mit gleichbleibender Strichstärke.
+
+Verwechselbare Zeichen sind eigens gezeichnet: I trägt Kopf- und Fußbalken, l eine Fahne und einen Bogen nach rechts, 1 eine Fahne und einen Fuß; die Null ist immer durchgestrichen. Auch i, j, r, f und t haben Fahne, Fuß oder breitere Arme, damit sie die Zelle füllen. Kerning gibt es nicht. Moritz Code ist eine eigene Familie mit sechs Gewichten, ohne Kursive.
+
+## Voreingestelltes Gewicht
+
+Das voreingestellte Gewicht von Moritz Beat ist **Light 300**. Alle sechs Schnitte bleiben, wie sie sind; Light ist nur die Voreinstellung:
+
+- `css/fonts.css` setzt `--font-weight-text: 300` für Fließtext.
+- Der variable Font steht in seiner Standardlage auf Light. Programme, die kein Gewicht angeben, zeigen Light.
+- Das Android-Modul und die fontconfig-Datei für Linux liefern Light, wo das System das normale Gewicht anfordert.
+- Die Standard-Datei `fonts/standard/MoritzBeat.ttf` enthält Light. Für Moritz Code ist die Standard-Datei ebenfalls Light, für Moritz Pulse Medium (`STANDARD_SCHNITT` in `sources/config.py`).
+
+Die Datei `MoritzBeat-Regular` bleibt Regular 400. Wer Regular als Voreinstellung will, stellt in `sources/config.py` `TEXT_STANDARD = "Regular"` und baut neu.
+
 ## Einbindung im Web
 
-Die Schriften immer lokal ausliefern, nicht über ein CDN. `css/fonts.css` bindet die drei variablen WOFF2-Dateien aus `fonts/webfonts` ein und setzt `font-display: swap`.
+Die Schriften immer lokal ausliefern, nicht über ein CDN. `css/fonts.css` bindet die vier variablen WOFF2-Dateien aus `fonts/webfonts` ein und setzt `font-display: swap`.
 
 ```html
 <link rel="stylesheet" href="css/fonts.css">
@@ -82,11 +109,13 @@ Die Schriften immer lokal ausliefern, nicht über ein CDN. `css/fonts.css` binde
 :root {
   --font-display: "Moritz Pulse", "Moritz Beat", system-ui, sans-serif;
   --font-text: "Moritz Beat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Moritz Code", ui-monospace, Menlo, Consolas, monospace;
+  --font-weight-text: 300;
 }
 
 body {
   font-family: var(--font-text);
-  font-weight: 400;
+  font-weight: var(--font-weight-text); /* 300: Light ist das voreingestellte Gewicht von Moritz Beat */
 }
 
 h1,
@@ -99,9 +128,15 @@ h3 {
 em {
   font-style: italic; /* greift auf Moritz Beat Italic zu */
 }
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
 ```
 
-Soll eine Seite ohne weitere Dateien auskommen, stehen die drei variablen Fonts als Daten in `css/fonts-eingebettet.css` (rund 0,4 MB). Den Inhalt in ein `<style>`-Element der Seite kopieren oder die Datei einbinden:
+Soll eine Seite ohne weitere Dateien auskommen, stehen die vier variablen Fonts als Daten in `css/fonts-eingebettet.css` (rund 0,6 MB). Den Inhalt in ein `<style>`-Element der Seite kopieren oder die Datei einbinden:
 
 ```html
 <link rel="stylesheet" href="css/fonts-eingebettet.css">
@@ -146,7 +181,7 @@ Der eine Befehl schreibt aus den Rezepten in `sources/` alles neu: UFO-Master, `
 
 | Befehl | Zweck |
 |---|---|
-| `python3 scripts/build.py --nur text` | nur eine Familie bauen (`display`, `text`, `cursive`) |
+| `python3 scripts/build.py --nur text` | nur eine Familie bauen (`display`, `text`, `cursive`, `mono`) |
 | `python3 scripts/specimen.py` | nur die Vorschauen neu erzeugen |
 | `python3 scripts/check.py --fontbakery` | Prüfung einschließlich fontbakery |
 | `python3 scripts/release.py` | Pakete einer Veröffentlichung nach `dist/` packen |
@@ -154,24 +189,19 @@ Der eine Befehl schreibt aus den Rezepten in `sources/` alles neu: UFO-Master, `
 
 Wie die Formen entstehen, steht in [`docs/DESIGN.md`](docs/DESIGN.md). Die UFO-Master und Designspace-Dateien in `sources/*/` lassen sich in Fontra, FontForge oder Glyphs öffnen; sie werden bei jedem Bau überschrieben.
 
-## Umstieg im Styleguide
+## Herkunft: Clean-Room
 
-Die fünf fremden Schriften in `madebymoritz/styleguide-for-all` werden in Überschriften und Fließtext so ersetzt:
+Die Schriften sind im Clean-Room-Verfahren entstanden. Das heißt: Sie enthalten keine Daten aus fremden Schriften, und beim Entwerfen lag keine fremde Schrift als Vorlage vor.
 
-| Heute | Marke | Künftig |
-|---|---|---|
-| Poppins 600 / 700 | Made by Moritz | Überschriften: Moritz Pulse Bold 700. Text und Oberfläche: Moritz Beat Regular 400, Hervorhebung SemiBold 600 |
-| Outfit Medium | Moritzsoft | Moritz Beat Medium 500 |
-| Outfit Black | Moritzsoft | Moritz Pulse Black 900 |
-| Syne 400 | LayerNX Classic | Moritz Beat Regular 400 |
-| Syne 700 / 800 | LayerNX Classic, MoritzLabs | Moritz Pulse Bold 700 / Black 900 |
-| Space Mono, soweit für Überschriften und Text benutzt | LayerNX Classic, MoritzLabs | Beschriftungen und Werte: Moritz Beat Regular 400 mit Tabellenziffern (`tnum`), für die Null in Kennungen `zero`. Für Code bleibt eine Monospace-Schrift nötig; sie ist nicht Teil dieses Repos |
-| Nunito Black | 343.im | Moritz Pulse Black 900, Text in Moritz Beat |
+- Es wurde keine fremde Schriftdatei geöffnet, importiert, konvertiert, vermessen, nachgezeichnet oder als Vorlage gerendert – auch keine Bilder oder Screenshots fremder Schriften.
+- Aus keiner fremden Schrift stammt etwas: keine Umrisse, keine Einzelzeichen, kein Kerning, keine Metriken, kein Feature-Code, kein Hinting.
+- Jeder Umriss entsteht aus eigener Geometrie, die als Quelle im Repo liegt: Python-Rezepte in `sources/`, ein Skelett je Zeichen und ein Stift, der es zum Umriss auszieht. Kerning, Zurichtung und Akzentlagen werden aus diesen Umrissen berechnet.
+- Die einzige Formvorlage ist die MoritzLabs-Wortmarke, eine eigene Zeichnung von Moritz.
+- Die Bauwerkzeuge (fontTools, fontmake, ttfautohint, AFDKO und weitere) sind Open Source. Sie rechnen nur mit den eigenen Umrissen und liefern keine Buchstabenformen.
+- Das Repo enthält keine fremde Schriftdatei und keinen Text einer fremden Schriftlizenz; `scripts/check.py` prüft das bei jedem Bau.
 
-Kursiver Text läuft überall in Moritz Beat Italic. Die Logos und Wortmarken bleiben unverändert; sie sind in Pfade umgewandelt.
+Weil nichts aus fremden Schriften stammt, hängt an den Schriften keine fremde Schriftlizenz. Sie stehen vollständig unter der Lizenz von Made by Moritz. Der vollständige Nachweis mit der Liste aller Werkzeuge und Versionen steht in [`docs/HERKUNFT.md`](docs/HERKUNFT.md); der Bau ist wiederholbar, derselbe Quellstand ergibt Byte für Byte dieselben Dateien.
 
-## Lizenz und Herkunft
+## Lizenz
 
-Die Schriften stehen unter der Moritz Open License (MOL) 1.0, siehe [`LICENSE.md`](LICENSE.md) oder als reine Textdatei [`MOL1.0.txt`](MOL1.0.txt).
-
-Alle Formen sind aus eigener Geometrie entstanden, ohne fremde Schriftdaten – der Nachweis steht in [`docs/HERKUNFT.md`](docs/HERKUNFT.md).
+Die Schriften, ihre Quellen und die Skripte stehen unter der Moritz Open License (MOL) 1.0, siehe [`LICENSE.md`](LICENSE.md) oder als reine Textdatei [`MOL1.0.txt`](MOL1.0.txt).

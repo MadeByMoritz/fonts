@@ -95,7 +95,7 @@
       <key>slash</key>
       <integer>-22</integer>
       <key>two</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>uni0157</key>
       <integer>16</integer>
       <key>x</key>
@@ -223,7 +223,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>hcircumflex</key>
       <integer>34</integer>
       <key>iacute</key>
@@ -324,7 +324,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>hcircumflex</key>
       <integer>34</integer>
       <key>iacute</key>
@@ -600,6 +600,8 @@
       <integer>-14</integer>
       <key>colon</key>
       <integer>-20</integer>
+      <key>eng</key>
+      <integer>-16</integer>
       <key>eth</key>
       <integer>-20</integer>
       <key>exclamdown</key>
@@ -693,6 +695,8 @@
       <integer>-18</integer>
       <key>colon</key>
       <integer>-34</integer>
+      <key>eng</key>
+      <integer>-14</integer>
       <key>eth</key>
       <integer>-20</integer>
       <key>exclamdown</key>
@@ -700,7 +704,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-36</integer>
+      <integer>-34</integer>
       <key>hbar</key>
       <integer>4</integer>
       <key>hcircumflex</key>
@@ -759,8 +763,6 @@
       <integer>-14</integer>
       <key>public.kern2.y</key>
       <integer>-14</integer>
-      <key>public.kern2.z</key>
-      <integer>-14</integer>
       <key>question</key>
       <integer>-38</integer>
       <key>questiondown</key>
@@ -817,7 +819,7 @@
       <key>florin</key>
       <integer>-34</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>hbar</key>
       <integer>6</integer>
       <key>hcircumflex</key>
@@ -881,6 +883,8 @@
       <integer>14</integer>
       <key>Ecircumflex</key>
       <integer>14</integer>
+      <key>Eng</key>
+      <integer>16</integer>
       <key>Hbar</key>
       <integer>18</integer>
       <key>Ibreve</key>
@@ -913,6 +917,8 @@
       <integer>16</integer>
       <key>acircumflex</key>
       <integer>12</integer>
+      <key>ae</key>
+      <integer>16</integer>
       <key>atilde</key>
       <integer>16</integer>
       <key>backslash</key>
@@ -935,6 +941,8 @@
       <integer>10</integer>
       <key>ecircumflex</key>
       <integer>10</integer>
+      <key>eng</key>
+      <integer>16</integer>
       <key>eth</key>
       <integer>4</integer>
       <key>f</key>
@@ -1098,7 +1106,7 @@
       <key>two</key>
       <integer>14</integer>
       <key>two.osf</key>
-      <integer>12</integer>
+      <integer>14</integer>
       <key>ucircumflex</key>
       <integer>12</integer>
       <key>uni013C</key>
@@ -1125,6 +1133,8 @@
       <key>Ecaron</key>
       <integer>26</integer>
       <key>Ecircumflex</key>
+      <integer>26</integer>
+      <key>Eng</key>
       <integer>26</integer>
       <key>Hbar</key>
       <integer>28</integer>
@@ -1158,6 +1168,8 @@
       <integer>24</integer>
       <key>acircumflex</key>
       <integer>22</integer>
+      <key>ae</key>
+      <integer>24</integer>
       <key>atilde</key>
       <integer>24</integer>
       <key>backslash</key>
@@ -1180,6 +1192,8 @@
       <integer>20</integer>
       <key>ecircumflex</key>
       <integer>20</integer>
+      <key>eng</key>
+      <integer>24</integer>
       <key>eth</key>
       <integer>16</integer>
       <key>f</key>
@@ -1191,7 +1205,7 @@
       <key>four</key>
       <integer>22</integer>
       <key>four.osf</key>
-      <integer>12</integer>
+      <integer>14</integer>
       <key>gcircumflex</key>
       <integer>18</integer>
       <key>germandbls</key>
@@ -1369,6 +1383,8 @@
       <integer>32</integer>
       <key>Ecircumflex</key>
       <integer>32</integer>
+      <key>Eng</key>
+      <integer>32</integer>
       <key>Hbar</key>
       <integer>32</integer>
       <key>Ibreve</key>
@@ -1401,6 +1417,8 @@
       <integer>30</integer>
       <key>acircumflex</key>
       <integer>26</integer>
+      <key>ae</key>
+      <integer>28</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>atilde</key>
@@ -1427,6 +1445,8 @@
       <integer>24</integer>
       <key>ecircumflex</key>
       <integer>24</integer>
+      <key>eng</key>
+      <integer>28</integer>
       <key>eth</key>
       <integer>22</integer>
       <key>exclam</key>
@@ -1444,7 +1464,7 @@
       <key>four</key>
       <integer>28</integer>
       <key>four.osf</key>
-      <integer>16</integer>
+      <integer>18</integer>
       <key>gcircumflex</key>
       <integer>24</integer>
       <key>germandbls</key>
@@ -1630,6 +1650,8 @@
       <integer>14</integer>
       <key>Ecircumflex</key>
       <integer>14</integer>
+      <key>Eng</key>
+      <integer>14</integer>
       <key>Hbar</key>
       <integer>16</integer>
       <key>Ibreve</key>
@@ -1662,6 +1684,8 @@
       <integer>14</integer>
       <key>acircumflex</key>
       <integer>10</integer>
+      <key>ae</key>
+      <integer>14</integer>
       <key>atilde</key>
       <integer>14</integer>
       <key>backslash</key>
@@ -1686,6 +1710,8 @@
       <integer>8</integer>
       <key>ecircumflex</key>
       <integer>8</integer>
+      <key>eng</key>
+      <integer>14</integer>
       <key>eth</key>
       <integer>4</integer>
       <key>f</key>
@@ -1902,7 +1928,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>hcircumflex</key>
       <integer>34</integer>
       <key>iacute</key>
@@ -1956,6 +1982,8 @@
       <integer>14</integer>
       <key>Ecircumflex</key>
       <integer>14</integer>
+      <key>Eng</key>
+      <integer>16</integer>
       <key>Hbar</key>
       <integer>18</integer>
       <key>Ibreve</key>
@@ -1988,6 +2016,8 @@
       <integer>16</integer>
       <key>acircumflex</key>
       <integer>12</integer>
+      <key>ae</key>
+      <integer>16</integer>
       <key>atilde</key>
       <integer>14</integer>
       <key>backslash</key>
@@ -2012,6 +2042,8 @@
       <integer>10</integer>
       <key>ecircumflex</key>
       <integer>10</integer>
+      <key>eng</key>
+      <integer>14</integer>
       <key>eth</key>
       <integer>6</integer>
       <key>f</key>
@@ -2023,7 +2055,7 @@
       <key>four</key>
       <integer>12</integer>
       <key>four.osf</key>
-      <integer>2</integer>
+      <integer>4</integer>
       <key>gcircumflex</key>
       <integer>10</integer>
       <key>germandbls</key>
@@ -2209,6 +2241,8 @@
       <integer>30</integer>
       <key>Ecircumflex</key>
       <integer>30</integer>
+      <key>Eng</key>
+      <integer>28</integer>
       <key>Hbar</key>
       <integer>30</integer>
       <key>Ibreve</key>
@@ -2241,6 +2275,8 @@
       <integer>28</integer>
       <key>acircumflex</key>
       <integer>24</integer>
+      <key>ae</key>
+      <integer>26</integer>
       <key>atilde</key>
       <integer>28</integer>
       <key>backslash</key>
@@ -2265,6 +2301,8 @@
       <integer>22</integer>
       <key>ecircumflex</key>
       <integer>22</integer>
+      <key>eng</key>
+      <integer>26</integer>
       <key>eth</key>
       <integer>18</integer>
       <key>f</key>
@@ -2276,7 +2314,7 @@
       <key>four</key>
       <integer>26</integer>
       <key>four.osf</key>
-      <integer>14</integer>
+      <integer>16</integer>
       <key>gcircumflex</key>
       <integer>22</integer>
       <key>germandbls</key>
@@ -2470,8 +2508,14 @@
       <integer>-24</integer>
       <key>braceleft.case</key>
       <integer>-24</integer>
+      <key>bracketleft</key>
+      <integer>-12</integer>
+      <key>bracketleft.case</key>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-18</integer>
+      <key>eng</key>
+      <integer>-12</integer>
       <key>eth</key>
       <integer>-16</integer>
       <key>florin</key>
@@ -2539,6 +2583,8 @@
       <integer>36</integer>
       <key>Ecircumflex</key>
       <integer>36</integer>
+      <key>Eng</key>
+      <integer>36</integer>
       <key>Hbar</key>
       <integer>36</integer>
       <key>Ibreve</key>
@@ -2571,6 +2617,8 @@
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>32</integer>
+      <key>ae</key>
+      <integer>34</integer>
       <key>atilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -2595,6 +2643,8 @@
       <integer>30</integer>
       <key>ecircumflex</key>
       <integer>30</integer>
+      <key>eng</key>
+      <integer>34</integer>
       <key>eth</key>
       <integer>28</integer>
       <key>f</key>
@@ -2608,7 +2658,7 @@
       <key>four</key>
       <integer>34</integer>
       <key>four.osf</key>
-      <integer>22</integer>
+      <integer>24</integer>
       <key>gcircumflex</key>
       <integer>30</integer>
       <key>germandbls</key>
@@ -2829,7 +2879,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>iacute</key>
@@ -2889,6 +2939,8 @@
       <integer>32</integer>
       <key>Ecircumflex</key>
       <integer>32</integer>
+      <key>Eng</key>
+      <integer>30</integer>
       <key>Hbar</key>
       <integer>32</integer>
       <key>Ibreve</key>
@@ -2921,6 +2973,8 @@
       <integer>30</integer>
       <key>acircumflex</key>
       <integer>26</integer>
+      <key>ae</key>
+      <integer>26</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>atilde</key>
@@ -2947,6 +3001,8 @@
       <integer>24</integer>
       <key>ecircumflex</key>
       <integer>24</integer>
+      <key>eng</key>
+      <integer>26</integer>
       <key>eth</key>
       <integer>22</integer>
       <key>exclam</key>
@@ -2964,7 +3020,7 @@
       <key>four</key>
       <integer>28</integer>
       <key>four.osf</key>
-      <integer>14</integer>
+      <integer>16</integer>
       <key>gcircumflex</key>
       <integer>24</integer>
       <key>germandbls</key>
@@ -3140,7 +3196,7 @@
       <key>ycircumflex</key>
       <integer>32</integer>
       <key>zcaron</key>
-      <integer>32</integer>
+      <integer>30</integer>
     </dict>
     <key>Lslash</key>
     <dict>
@@ -3149,6 +3205,8 @@
       <key>Ecaron</key>
       <integer>-18</integer>
       <key>Ecircumflex</key>
+      <integer>-18</integer>
+      <key>Eng</key>
       <integer>-18</integer>
       <key>Hbar</key>
       <integer>-16</integer>
@@ -3390,7 +3448,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>iacute</key>
@@ -3648,6 +3706,8 @@
       <integer>24</integer>
       <key>Itilde</key>
       <integer>36</integer>
+      <key>ae</key>
+      <integer>-16</integer>
       <key>ampersand</key>
       <integer>-16</integer>
       <key>backslash</key>
@@ -3670,6 +3730,8 @@
       <integer>-28</integer>
       <key>ecaron</key>
       <integer>-14</integer>
+      <key>eng</key>
+      <integer>-16</integer>
       <key>eth</key>
       <integer>-22</integer>
       <key>exclamdown</key>
@@ -3677,7 +3739,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>gcircumflex</key>
       <integer>-16</integer>
       <key>hcircumflex</key>
@@ -3742,6 +3804,8 @@
       <integer>-16</integer>
       <key>public.kern2.u</key>
       <integer>-16</integer>
+      <key>public.kern2.z</key>
+      <integer>-14</integer>
       <key>question</key>
       <integer>-40</integer>
       <key>questiondown</key>
@@ -3874,6 +3938,8 @@
       <integer>18</integer>
       <key>X</key>
       <integer>10</integer>
+      <key>ae</key>
+      <integer>-24</integer>
       <key>ampersand</key>
       <integer>-18</integer>
       <key>asterisk</key>
@@ -3908,6 +3974,8 @@
       <integer>-18</integer>
       <key>ecircumflex</key>
       <integer>-16</integer>
+      <key>eng</key>
+      <integer>-24</integer>
       <key>eth</key>
       <integer>-24</integer>
       <key>exclam</key>
@@ -3921,7 +3989,7 @@
       <key>florin</key>
       <integer>-42</integer>
       <key>four.osf</key>
-      <integer>-46</integer>
+      <integer>-44</integer>
       <key>gcircumflex</key>
       <integer>-18</integer>
       <key>hbar</key>
@@ -4160,6 +4228,8 @@
       <integer>14</integer>
       <key>X</key>
       <integer>8</integer>
+      <key>ae</key>
+      <integer>-20</integer>
       <key>ampersand</key>
       <integer>-16</integer>
       <key>braceleft</key>
@@ -4184,6 +4254,8 @@
       <integer>-14</integer>
       <key>ecircumflex</key>
       <integer>-14</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>eth</key>
       <integer>-20</integer>
       <key>exclamdown</key>
@@ -4191,7 +4263,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-44</integer>
+      <integer>-42</integer>
       <key>gcircumflex</key>
       <integer>-16</integer>
       <key>hbar</key>
@@ -4303,7 +4375,7 @@
       <key>three.osf</key>
       <integer>-30</integer>
       <key>two.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>v</key>
       <integer>-20</integer>
       <key>x</key>
@@ -4452,6 +4524,8 @@
     </dict>
     <key>acircumflex</key>
     <dict>
+      <key>Itilde</key>
+      <integer>30</integer>
       <key>acircumflex</key>
       <integer>-24</integer>
       <key>ampersand</key>
@@ -4491,9 +4565,9 @@
       <key>florin</key>
       <integer>-54</integer>
       <key>four</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-20</integer>
       <key>gcircumflex</key>
       <integer>-28</integer>
       <key>germandbls</key>
@@ -4587,6 +4661,8 @@
       <integer>-34</integer>
       <key>Ecircumflex</key>
       <integer>-34</integer>
+      <key>Eng</key>
+      <integer>-34</integer>
       <key>Hbar</key>
       <integer>-30</integer>
       <key>Idotaccent</key>
@@ -4605,6 +4681,8 @@
       <integer>6</integer>
       <key>acircumflex</key>
       <integer>-40</integer>
+      <key>ae</key>
+      <integer>-18</integer>
       <key>ampersand</key>
       <integer>-46</integer>
       <key>asterisk</key>
@@ -4633,6 +4711,8 @@
       <integer>-44</integer>
       <key>ecircumflex</key>
       <integer>-44</integer>
+      <key>eng</key>
+      <integer>-18</integer>
       <key>eth</key>
       <integer>-52</integer>
       <key>exclam</key>
@@ -4646,7 +4726,7 @@
       <key>florin</key>
       <integer>-72</integer>
       <key>four</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>four.osf</key>
       <integer>12</integer>
       <key>gcircumflex</key>
@@ -4814,6 +4894,8 @@
       <integer>-16</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-18</integer>
       <key>exclam</key>
       <integer>-16</integer>
       <key>exclamdown</key>
@@ -4906,7 +4988,7 @@
       <key>four</key>
       <integer>-56</integer>
       <key>four.osf</key>
-      <integer>-72</integer>
+      <integer>-74</integer>
       <key>gcircumflex</key>
       <integer>-26</integer>
       <key>hbar</key>
@@ -4948,6 +5030,8 @@
     </dict>
     <key>atilde</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>26</integer>
       <key>Itilde</key>
       <integer>32</integer>
       <key>acircumflex</key>
@@ -4985,7 +5069,7 @@
       <key>four</key>
       <integer>-16</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-20</integer>
       <key>gcircumflex</key>
       <integer>-22</integer>
       <key>germandbls</key>
@@ -5057,6 +5141,8 @@
       <integer>-50</integer>
       <key>Ecircumflex</key>
       <integer>-50</integer>
+      <key>Eng</key>
+      <integer>-36</integer>
       <key>Hbar</key>
       <integer>-38</integer>
       <key>Idieresis</key>
@@ -5081,6 +5167,8 @@
       <integer>-26</integer>
       <key>acircumflex</key>
       <integer>-48</integer>
+      <key>ae</key>
+      <integer>-26</integer>
       <key>ampersand</key>
       <integer>-54</integer>
       <key>asterisk</key>
@@ -5105,6 +5193,8 @@
       <integer>-52</integer>
       <key>ecircumflex</key>
       <integer>-52</integer>
+      <key>eng</key>
+      <integer>-20</integer>
       <key>eth</key>
       <integer>-68</integer>
       <key>exclam</key>
@@ -5190,7 +5280,7 @@
       <key>public.kern2.Y</key>
       <integer>-50</integer>
       <key>public.kern2.Z</key>
-      <integer>-34</integer>
+      <integer>-36</integer>
       <key>public.kern2.a</key>
       <integer>-26</integer>
       <key>public.kern2.b</key>
@@ -5367,7 +5457,7 @@
       <key>seven</key>
       <integer>2</integer>
       <key>two.osf</key>
-      <integer>-12</integer>
+      <integer>-10</integer>
     </dict>
     <key>braceleft.case</key>
     <dict>
@@ -5388,7 +5478,7 @@
       <key>Itilde</key>
       <integer>56</integer>
       <key>four.osf</key>
-      <integer>-2</integer>
+      <integer>0</integer>
       <key>one</key>
       <integer>-34</integer>
       <key>one.osf</key>
@@ -5406,6 +5496,8 @@
       <integer>-24</integer>
       <key>Ecircumflex</key>
       <integer>-24</integer>
+      <key>Eng</key>
+      <integer>-34</integer>
       <key>Hbar</key>
       <integer>-18</integer>
       <key>Idotaccent</key>
@@ -5422,6 +5514,8 @@
       <integer>-22</integer>
       <key>acircumflex</key>
       <integer>-28</integer>
+      <key>ae</key>
+      <integer>-16</integer>
       <key>ampersand</key>
       <integer>-34</integer>
       <key>atilde</key>
@@ -5444,6 +5538,8 @@
       <integer>-32</integer>
       <key>ecircumflex</key>
       <integer>-32</integer>
+      <key>eng</key>
+      <integer>-34</integer>
       <key>eth</key>
       <integer>-44</integer>
       <key>exclam</key>
@@ -5617,6 +5713,8 @@
       <integer>-26</integer>
       <key>Ecircumflex</key>
       <integer>-26</integer>
+      <key>Eng</key>
+      <integer>-28</integer>
       <key>Hbar</key>
       <integer>-16</integer>
       <key>Idotaccent</key>
@@ -5638,7 +5736,7 @@
       <key>four</key>
       <integer>-26</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>nine</key>
       <integer>-20</integer>
       <key>nine.osf</key>
@@ -5684,7 +5782,7 @@
       <key>seven</key>
       <integer>-26</integer>
       <key>seven.osf</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>three</key>
       <integer>-22</integer>
       <key>three.osf</key>
@@ -5692,7 +5790,7 @@
       <key>two</key>
       <integer>-24</integer>
       <key>two.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>uni1E9E</key>
       <integer>-20</integer>
     </dict>
@@ -5722,6 +5820,8 @@
       <integer>2</integer>
       <key>acircumflex</key>
       <integer>-24</integer>
+      <key>ae</key>
+      <integer>-24</integer>
       <key>ampersand</key>
       <integer>-28</integer>
       <key>atilde</key>
@@ -5740,6 +5840,8 @@
       <integer>-28</integer>
       <key>ecircumflex</key>
       <integer>-26</integer>
+      <key>eng</key>
+      <integer>-20</integer>
       <key>eth</key>
       <integer>-32</integer>
       <key>florin</key>
@@ -5877,7 +5979,7 @@
       <key>three</key>
       <integer>-16</integer>
       <key>two</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>two.osf</key>
       <integer>-30</integer>
       <key>ucircumflex</key>
@@ -5960,13 +6062,13 @@
       <key>public.kern2.Y</key>
       <integer>-20</integer>
       <key>public.kern2.Z</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>public.kern2.eight</key>
       <integer>-16</integer>
       <key>public.kern2.zero</key>
       <integer>-16</integer>
       <key>seven</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>seven.osf</key>
       <integer>-14</integer>
       <key>three</key>
@@ -5974,7 +6076,7 @@
       <key>two</key>
       <integer>-22</integer>
       <key>two.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>uni1E9E</key>
       <integer>-18</integer>
     </dict>
@@ -5986,6 +6088,8 @@
       <integer>-16</integer>
       <key>Ecircumflex</key>
       <integer>-16</integer>
+      <key>Eng</key>
+      <integer>-22</integer>
       <key>Icircumflex</key>
       <integer>22</integer>
       <key>Idieresis</key>
@@ -6026,6 +6130,8 @@
       <integer>-24</integer>
       <key>ecircumflex</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-24</integer>
       <key>eth</key>
       <integer>-34</integer>
       <key>f</key>
@@ -6033,9 +6139,9 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>four.osf</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>gcircumflex</key>
       <integer>-30</integer>
       <key>germandbls</key>
@@ -6159,6 +6265,8 @@
       <integer>-18</integer>
       <key>Ecircumflex</key>
       <integer>-18</integer>
+      <key>Eng</key>
+      <integer>-18</integer>
       <key>Ibreve</key>
       <integer>4</integer>
       <key>Icircumflex</key>
@@ -6182,9 +6290,9 @@
       <key>X</key>
       <integer>-14</integer>
       <key>four</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>one</key>
       <integer>-46</integer>
       <key>one.osf</key>
@@ -6247,7 +6355,7 @@
       <key>florin</key>
       <integer>-66</integer>
       <key>four.osf</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>nine</key>
       <integer>-30</integer>
       <key>one</key>
@@ -6265,7 +6373,7 @@
       <key>public.kern2.Y</key>
       <integer>-56</integer>
       <key>public.kern2.Z</key>
-      <integer>-44</integer>
+      <integer>-42</integer>
       <key>public.kern2.guillemotright</key>
       <integer>-36</integer>
       <key>public.kern2.s</key>
@@ -6285,9 +6393,9 @@
       <key>semicolon</key>
       <integer>-68</integer>
       <key>seven</key>
-      <integer>-58</integer>
+      <integer>-60</integer>
       <key>seven.osf</key>
-      <integer>-30</integer>
+      <integer>-28</integer>
       <key>slash</key>
       <integer>-36</integer>
       <key>three</key>
@@ -6297,7 +6405,7 @@
       <key>two</key>
       <integer>-50</integer>
       <key>two.osf</key>
-      <integer>-44</integer>
+      <integer>-42</integer>
       <key>x</key>
       <integer>-40</integer>
       <key>zcaron</key>
@@ -6312,7 +6420,7 @@
       <key>X</key>
       <integer>-60</integer>
       <key>four.osf</key>
-      <integer>-74</integer>
+      <integer>-72</integer>
       <key>one</key>
       <integer>-38</integer>
       <key>public.kern2.A</key>
@@ -6330,16 +6438,18 @@
       <key>public.kern2.eight</key>
       <integer>-14</integer>
       <key>seven</key>
-      <integer>-54</integer>
+      <integer>-56</integer>
       <key>three</key>
       <integer>-48</integer>
       <key>two</key>
-      <integer>-58</integer>
+      <integer>-56</integer>
       <key>two.osf</key>
       <integer>-28</integer>
     </dict>
     <key>ccaron</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>acircumflex</key>
@@ -6372,6 +6482,8 @@
       <integer>6</integer>
       <key>florin</key>
       <integer>-38</integer>
+      <key>four</key>
+      <integer>-4</integer>
       <key>four.osf</key>
       <integer>-22</integer>
       <key>hbar</key>
@@ -6483,6 +6595,8 @@
     <dict>
       <key>Icircumflex</key>
       <integer>32</integer>
+      <key>Imacron</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>acircumflex</key>
@@ -6511,6 +6625,8 @@
       <integer>-10</integer>
       <key>ecircumflex</key>
       <integer>-10</integer>
+      <key>eng</key>
+      <integer>0</integer>
       <key>eth</key>
       <integer>-18</integer>
       <key>exclam</key>
@@ -6654,6 +6770,8 @@
       <integer>-22</integer>
       <key>Ecircumflex</key>
       <integer>-22</integer>
+      <key>Eng</key>
+      <integer>-20</integer>
       <key>Hbar</key>
       <integer>-20</integer>
       <key>Idotaccent</key>
@@ -6667,6 +6785,8 @@
       <key>X</key>
       <integer>-28</integer>
       <key>acircumflex</key>
+      <integer>-20</integer>
+      <key>ae</key>
       <integer>-20</integer>
       <key>atilde</key>
       <integer>-20</integer>
@@ -6690,6 +6810,8 @@
       <integer>-20</integer>
       <key>ecircumflex</key>
       <integer>-20</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>eth</key>
       <integer>-20</integer>
       <key>exclam</key>
@@ -6703,7 +6825,7 @@
       <key>florin</key>
       <integer>-58</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-16</integer>
       <key>gcircumflex</key>
       <integer>-20</integer>
       <key>germandbls</key>
@@ -6793,7 +6915,7 @@
       <key>public.kern2.y</key>
       <integer>-24</integer>
       <key>public.kern2.z</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>question</key>
       <integer>-76</integer>
       <key>questiondown</key>
@@ -6837,7 +6959,7 @@
       <key>ycircumflex</key>
       <integer>-24</integer>
       <key>zcaron</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
     </dict>
     <key>d</key>
     <dict>
@@ -6862,7 +6984,7 @@
       <key>florin</key>
       <integer>-44</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-14</integer>
       <key>hcircumflex</key>
@@ -6941,7 +7063,7 @@
       <key>florin</key>
       <integer>-30</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hbar</key>
       <integer>12</integer>
       <key>hcircumflex</key>
@@ -7034,7 +7156,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hbar</key>
       <integer>6</integer>
       <key>hcircumflex</key>
@@ -7101,7 +7223,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -7260,6 +7382,8 @@
     </dict>
     <key>ecircumflex</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>26</integer>
       <key>Itilde</key>
       <integer>32</integer>
       <key>acircumflex</key>
@@ -7293,7 +7417,7 @@
       <key>florin</key>
       <integer>-48</integer>
       <key>four</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>four.osf</key>
       <integer>-24</integer>
       <key>gcircumflex</key>
@@ -7377,6 +7501,8 @@
       <integer>-16</integer>
       <key>colon</key>
       <integer>-22</integer>
+      <key>eng</key>
+      <integer>-18</integer>
       <key>exclam</key>
       <integer>-14</integer>
       <key>florin</key>
@@ -7432,7 +7558,7 @@
       <key>semicolon</key>
       <integer>-20</integer>
       <key>seven</key>
-      <integer>-28</integer>
+      <integer>-30</integer>
       <key>slash</key>
       <integer>-16</integer>
       <key>two</key>
@@ -7440,6 +7566,8 @@
     </dict>
     <key>eth</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>ampersand</key>
@@ -7467,7 +7595,7 @@
       <key>florin</key>
       <integer>-48</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>gcircumflex</key>
       <integer>-16</integer>
       <key>germandbls</key>
@@ -7610,7 +7738,7 @@
       <key>three.osf</key>
       <integer>-22</integer>
       <key>two</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>two.osf</key>
       <integer>-18</integer>
       <key>ucircumflex</key>
@@ -7620,6 +7748,8 @@
     </dict>
     <key>exclamdown</key>
     <dict>
+      <key>Eng</key>
+      <integer>-22</integer>
       <key>Iogonek</key>
       <integer>0</integer>
       <key>Tbar</key>
@@ -7634,6 +7764,8 @@
       <integer>-32</integer>
       <key>colon</key>
       <integer>-32</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>florin</key>
       <integer>-26</integer>
       <key>four.osf</key>
@@ -7683,7 +7815,7 @@
       <key>semicolon</key>
       <integer>-30</integer>
       <key>seven</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>seven.osf</key>
       <integer>-16</integer>
       <key>three</key>
@@ -7706,7 +7838,7 @@
       <key>four</key>
       <integer>-16</integer>
       <key>four.osf</key>
-      <integer>-32</integer>
+      <integer>-30</integer>
       <key>one</key>
       <integer>-44</integer>
       <key>one.osf</key>
@@ -7722,9 +7854,9 @@
       <key>three.osf</key>
       <integer>-18</integer>
       <key>two</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>two.osf</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
     </dict>
     <key>f</key>
     <dict>
@@ -7809,7 +7941,7 @@
       <key>seven</key>
       <integer>22</integer>
       <key>seven.osf</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>slash</key>
       <integer>-34</integer>
       <key>three.osf</key>
@@ -8005,12 +8137,16 @@
     <dict>
       <key>AE</key>
       <integer>-42</integer>
+      <key>Eng</key>
+      <integer>-42</integer>
       <key>Icircumflex</key>
       <integer>34</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>-38</integer>
+      <key>ae</key>
+      <integer>-48</integer>
       <key>ampersand</key>
       <integer>-40</integer>
       <key>atilde</key>
@@ -8035,6 +8171,8 @@
       <integer>-40</integer>
       <key>ecircumflex</key>
       <integer>-40</integer>
+      <key>eng</key>
+      <integer>-74</integer>
       <key>eth</key>
       <integer>-44</integer>
       <key>exclam</key>
@@ -8184,7 +8322,7 @@
       <key>seven</key>
       <integer>18</integer>
       <key>seven.osf</key>
-      <integer>-62</integer>
+      <integer>-60</integer>
       <key>slash</key>
       <integer>-66</integer>
       <key>tbar</key>
@@ -8282,6 +8420,8 @@
       <integer>6</integer>
       <key>public.kern2.Iacute</key>
       <integer>18</integer>
+      <key>public.kern2.J</key>
+      <integer>-14</integer>
       <key>public.kern2.d</key>
       <integer>-18</integer>
       <key>public.kern2.endash</key>
@@ -8422,6 +8562,8 @@
       <integer>-24</integer>
       <key>ecircumflex</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>eth</key>
       <integer>-30</integer>
       <key>exclam</key>
@@ -8596,6 +8738,8 @@
     </dict>
     <key>i</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>ampersand</key>
@@ -8629,7 +8773,7 @@
       <key>florin</key>
       <integer>-42</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>gcircumflex</key>
       <integer>-18</integer>
       <key>hcircumflex</key>
@@ -8760,6 +8904,8 @@
       <integer>32</integer>
       <key>Ecircumflex</key>
       <integer>32</integer>
+      <key>Eng</key>
+      <integer>32</integer>
       <key>Hbar</key>
       <integer>34</integer>
       <key>Ibreve</key>
@@ -8788,8 +8934,12 @@
       <integer>36</integer>
       <key>V</key>
       <integer>36</integer>
+      <key>X</key>
+      <integer>30</integer>
       <key>acircumflex</key>
       <integer>28</integer>
+      <key>ae</key>
+      <integer>26</integer>
       <key>asterisk</key>
       <integer>52</integer>
       <key>atilde</key>
@@ -8810,6 +8960,8 @@
       <integer>26</integer>
       <key>ecircumflex</key>
       <integer>28</integer>
+      <key>eng</key>
+      <integer>26</integer>
       <key>eth</key>
       <integer>24</integer>
       <key>exclam</key>
@@ -8821,9 +8973,9 @@
       <key>five.osf</key>
       <integer>32</integer>
       <key>four</key>
-      <integer>30</integer>
+      <integer>32</integer>
       <key>four.osf</key>
-      <integer>14</integer>
+      <integer>16</integer>
       <key>gcircumflex</key>
       <integer>26</integer>
       <key>germandbls</key>
@@ -9001,9 +9153,13 @@
     </dict>
     <key>icircumflex</key>
     <dict>
+      <key>AE</key>
+      <integer>30</integer>
       <key>Ecaron</key>
       <integer>36</integer>
       <key>Ecircumflex</key>
+      <integer>36</integer>
+      <key>Eng</key>
       <integer>36</integer>
       <key>Hbar</key>
       <integer>36</integer>
@@ -9037,6 +9193,8 @@
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>32</integer>
+      <key>ae</key>
+      <integer>32</integer>
       <key>ampersand</key>
       <integer>0</integer>
       <key>asterisk</key>
@@ -9063,6 +9221,8 @@
       <integer>30</integer>
       <key>ecircumflex</key>
       <integer>32</integer>
+      <key>eng</key>
+      <integer>30</integer>
       <key>eth</key>
       <integer>28</integer>
       <key>exclam</key>
@@ -9080,7 +9240,7 @@
       <key>four</key>
       <integer>34</integer>
       <key>four.osf</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>gcircumflex</key>
       <integer>30</integer>
       <key>germandbls</key>
@@ -9153,6 +9313,8 @@
       <integer>36</integer>
       <key>public.kern2.Iacute</key>
       <integer>36</integer>
+      <key>public.kern2.J</key>
+      <integer>30</integer>
       <key>public.kern2.O</key>
       <integer>36</integer>
       <key>public.kern2.Q</key>
@@ -9278,6 +9440,8 @@
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>14</integer>
+      <key>ae</key>
+      <integer>14</integer>
       <key>asterisk</key>
       <integer>8</integer>
       <key>atilde</key>
@@ -9298,6 +9462,8 @@
       <integer>12</integer>
       <key>ecircumflex</key>
       <integer>12</integer>
+      <key>eng</key>
+      <integer>14</integer>
       <key>eth</key>
       <integer>10</integer>
       <key>exclam</key>
@@ -9556,6 +9722,8 @@
       <integer>34</integer>
       <key>Ecircumflex</key>
       <integer>34</integer>
+      <key>Eng</key>
+      <integer>34</integer>
       <key>Hbar</key>
       <integer>36</integer>
       <key>Ibreve</key>
@@ -9584,8 +9752,12 @@
       <integer>34</integer>
       <key>V</key>
       <integer>34</integer>
+      <key>X</key>
+      <integer>30</integer>
       <key>acircumflex</key>
       <integer>32</integer>
+      <key>ae</key>
+      <integer>28</integer>
       <key>asterisk</key>
       <integer>56</integer>
       <key>atilde</key>
@@ -9606,6 +9778,8 @@
       <integer>28</integer>
       <key>ecircumflex</key>
       <integer>30</integer>
+      <key>eng</key>
+      <integer>28</integer>
       <key>eth</key>
       <integer>26</integer>
       <key>exclam</key>
@@ -9704,6 +9878,8 @@
       <integer>32</integer>
       <key>public.kern2.Y</key>
       <integer>36</integer>
+      <key>public.kern2.Z</key>
+      <integer>30</integer>
       <key>public.kern2.a</key>
       <integer>28</integer>
       <key>public.kern2.b</key>
@@ -9797,6 +9973,8 @@
     </dict>
     <key>iogonek</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>ampersand</key>
@@ -9819,6 +9997,8 @@
       <integer>-18</integer>
       <key>ecircumflex</key>
       <integer>-16</integer>
+      <key>eng</key>
+      <integer>-18</integer>
       <key>eth</key>
       <integer>-24</integer>
       <key>exclam</key>
@@ -9875,6 +10055,8 @@
       <integer>-12</integer>
       <key>semicolon</key>
       <integer>-26</integer>
+      <key>seven.osf</key>
+      <integer>-12</integer>
       <key>slash</key>
       <integer>-38</integer>
       <key>ucircumflex</key>
@@ -9887,6 +10069,8 @@
       <key>Ecaron</key>
       <integer>36</integer>
       <key>Ecircumflex</key>
+      <integer>36</integer>
+      <key>Eng</key>
       <integer>36</integer>
       <key>Hbar</key>
       <integer>36</integer>
@@ -9920,6 +10104,8 @@
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>36</integer>
+      <key>ae</key>
+      <integer>36</integer>
       <key>ampersand</key>
       <integer>0</integer>
       <key>asterisk</key>
@@ -9943,6 +10129,8 @@
       <key>ecaron</key>
       <integer>36</integer>
       <key>ecircumflex</key>
+      <integer>36</integer>
+      <key>eng</key>
       <integer>36</integer>
       <key>eth</key>
       <integer>36</integer>
@@ -10149,6 +10337,8 @@
       <integer>36</integer>
       <key>Ecircumflex</key>
       <integer>36</integer>
+      <key>Eng</key>
+      <integer>32</integer>
       <key>Hbar</key>
       <integer>36</integer>
       <key>Ibreve</key>
@@ -10181,6 +10371,8 @@
       <integer>36</integer>
       <key>acircumflex</key>
       <integer>36</integer>
+      <key>ae</key>
+      <integer>34</integer>
       <key>ampersand</key>
       <integer>0</integer>
       <key>asterisk</key>
@@ -10207,6 +10399,8 @@
       <integer>34</integer>
       <key>ecircumflex</key>
       <integer>34</integer>
+      <key>eng</key>
+      <integer>24</integer>
       <key>eth</key>
       <integer>30</integer>
       <key>exclam</key>
@@ -10374,7 +10568,7 @@
       <key>seven</key>
       <integer>36</integer>
       <key>seven.osf</key>
-      <integer>28</integer>
+      <integer>30</integer>
       <key>tbar</key>
       <integer>36</integer>
       <key>thorn</key>
@@ -10425,7 +10619,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -10576,8 +10770,12 @@
       <integer>36</integer>
       <key>V</key>
       <integer>32</integer>
+      <key>X</key>
+      <integer>26</integer>
       <key>acircumflex</key>
       <integer>10</integer>
+      <key>ae</key>
+      <integer>4</integer>
       <key>asterisk</key>
       <integer>16</integer>
       <key>atilde</key>
@@ -10602,6 +10800,8 @@
       <integer>8</integer>
       <key>ecircumflex</key>
       <integer>8</integer>
+      <key>eng</key>
+      <integer>4</integer>
       <key>eth</key>
       <integer>6</integer>
       <key>exclam</key>
@@ -10614,8 +10814,6 @@
       <integer>10</integer>
       <key>four</key>
       <integer>12</integer>
-      <key>four.osf</key>
-      <integer>-16</integer>
       <key>gcircumflex</key>
       <integer>8</integer>
       <key>germandbls</key>
@@ -10756,6 +10954,8 @@
       <integer>14</integer>
       <key>two</key>
       <integer>12</integer>
+      <key>two.osf</key>
+      <integer>0</integer>
       <key>ucircumflex</key>
       <integer>10</integer>
       <key>uni013C</key>
@@ -10820,7 +11020,7 @@
       <key>florin</key>
       <integer>-60</integer>
       <key>four</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>four.osf</key>
       <integer>-28</integer>
       <key>gcircumflex</key>
@@ -10946,6 +11146,8 @@
       <integer>36</integer>
       <key>Tbar</key>
       <integer>32</integer>
+      <key>ae</key>
+      <integer>-8</integer>
       <key>ampersand</key>
       <integer>-6</integer>
       <key>atilde</key>
@@ -10960,6 +11162,8 @@
       <integer>-20</integer>
       <key>colon</key>
       <integer>-30</integer>
+      <key>eng</key>
+      <integer>-10</integer>
       <key>eth</key>
       <integer>-10</integer>
       <key>exclamdown</key>
@@ -10969,7 +11173,7 @@
       <key>florin</key>
       <integer>-30</integer>
       <key>four.osf</key>
-      <integer>-32</integer>
+      <integer>-30</integer>
       <key>hbar</key>
       <integer>12</integer>
       <key>hcircumflex</key>
@@ -11045,7 +11249,7 @@
       <key>public.kern2.y</key>
       <integer>-8</integer>
       <key>public.kern2.z</key>
-      <integer>-10</integer>
+      <integer>-8</integer>
       <key>public.kern2.zero.osf</key>
       <integer>0</integer>
       <key>question</key>
@@ -11151,7 +11355,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -11205,6 +11409,8 @@
     </dict>
     <key>ncaron</key>
     <dict>
+      <key>Itilde</key>
+      <integer>30</integer>
       <key>acircumflex</key>
       <integer>-24</integer>
       <key>ampersand</key>
@@ -11242,9 +11448,9 @@
       <key>florin</key>
       <integer>-52</integer>
       <key>four</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>four.osf</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>gcircumflex</key>
       <integer>-28</integer>
       <key>germandbls</key>
@@ -11470,6 +11676,8 @@
     </dict>
     <key>ntilde</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>26</integer>
       <key>Itilde</key>
       <integer>32</integer>
       <key>acircumflex</key>
@@ -11502,10 +11710,8 @@
       <integer>-20</integer>
       <key>florin</key>
       <integer>-46</integer>
-      <key>four</key>
-      <integer>-14</integer>
       <key>four.osf</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>gcircumflex</key>
       <integer>-22</integer>
       <key>germandbls</key>
@@ -11556,8 +11762,6 @@
       <integer>-16</integer>
       <key>slash</key>
       <integer>-50</integer>
-      <key>two</key>
-      <integer>-14</integer>
       <key>ucircumflex</key>
       <integer>-18</integer>
       <key>utilde</key>
@@ -11638,6 +11842,8 @@
     </dict>
     <key>oslash</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -11705,6 +11911,8 @@
     </dict>
     <key>otilde</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -11720,7 +11928,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -11766,6 +11974,8 @@
       <integer>-16</integer>
       <key>Ecircumflex</key>
       <integer>-16</integer>
+      <key>Eng</key>
+      <integer>-18</integer>
       <key>Hbar</key>
       <integer>-16</integer>
       <key>Ibreve</key>
@@ -11790,6 +12000,8 @@
       <integer>-22</integer>
       <key>acircumflex</key>
       <integer>-30</integer>
+      <key>ae</key>
+      <integer>-32</integer>
       <key>ampersand</key>
       <integer>-34</integer>
       <key>atilde</key>
@@ -11808,6 +12020,8 @@
       <integer>-32</integer>
       <key>ecircumflex</key>
       <integer>-32</integer>
+      <key>eng</key>
+      <integer>-26</integer>
       <key>eth</key>
       <integer>-38</integer>
       <key>exclam</key>
@@ -11823,7 +12037,7 @@
       <key>four</key>
       <integer>-26</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>gcircumflex</key>
       <integer>-28</integer>
       <key>germandbls</key>
@@ -11993,6 +12207,8 @@
       <integer>-18</integer>
       <key>Ecircumflex</key>
       <integer>-18</integer>
+      <key>Eng</key>
+      <integer>-18</integer>
       <key>Hbar</key>
       <integer>-18</integer>
       <key>Ibreve</key>
@@ -12090,6 +12306,8 @@
     <dict>
       <key>AE</key>
       <integer>-18</integer>
+      <key>Eng</key>
+      <integer>-22</integer>
       <key>backslash</key>
       <integer>-50</integer>
       <key>braceleft</key>
@@ -12098,12 +12316,12 @@
       <integer>-30</integer>
       <key>ecaron</key>
       <integer>-14</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>eth</key>
       <integer>-30</integer>
       <key>florin</key>
       <integer>-42</integer>
-      <key>four.osf</key>
-      <integer>-14</integer>
       <key>gcircumflex</key>
       <integer>-30</integer>
       <key>germandbls</key>
@@ -12153,8 +12371,10 @@
       <integer>-16</integer>
       <key>Ecircumflex</key>
       <integer>-16</integer>
+      <key>Eng</key>
+      <integer>-16</integer>
       <key>four.osf</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>one</key>
       <integer>-36</integer>
       <key>one.osf</key>
@@ -12176,8 +12396,6 @@
       <integer>-46</integer>
       <key>florin</key>
       <integer>-38</integer>
-      <key>four.osf</key>
-      <integer>-12</integer>
       <key>one</key>
       <integer>-46</integer>
       <key>one.osf</key>
@@ -12188,8 +12406,6 @@
       <integer>-28</integer>
       <key>public.kern2.Y</key>
       <integer>-34</integer>
-      <key>public.kern2.Z</key>
-      <integer>-16</integer>
       <key>public.kern2.z</key>
       <integer>-28</integer>
       <key>question</key>
@@ -12199,11 +12415,11 @@
       <key>semicolon</key>
       <integer>-54</integer>
       <key>seven</key>
-      <integer>-34</integer>
+      <integer>-36</integer>
       <key>three.osf</key>
       <integer>-16</integer>
       <key>two</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>two.osf</key>
       <integer>-30</integer>
       <key>x</key>
@@ -12218,7 +12434,7 @@
       <key>X</key>
       <integer>-46</integer>
       <key>four.osf</key>
-      <integer>-48</integer>
+      <integer>-46</integer>
       <key>one</key>
       <integer>-10</integer>
       <key>public.kern2.Eth</key>
@@ -12230,9 +12446,9 @@
       <key>public.kern2.Y</key>
       <integer>-12</integer>
       <key>public.kern2.Z</key>
-      <integer>-46</integer>
+      <integer>-48</integer>
       <key>seven</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>three</key>
       <integer>-22</integer>
       <key>two</key>
@@ -12343,7 +12559,7 @@
       <key>slash</key>
       <integer>-22</integer>
       <key>two</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>x</key>
       <integer>10</integer>
     </dict>
@@ -12386,7 +12602,7 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four.osf</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>iacute</key>
@@ -12802,7 +13018,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>ibreve</key>
@@ -12900,6 +13116,8 @@
       <integer>-16</integer>
       <key>ecircumflex</key>
       <integer>-16</integer>
+      <key>eng</key>
+      <integer>-14</integer>
       <key>eth</key>
       <integer>-22</integer>
       <key>exclamdown</key>
@@ -12907,7 +13125,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>22</integer>
+      <integer>20</integer>
       <key>gcircumflex</key>
       <integer>-16</integer>
       <key>hcircumflex</key>
@@ -12957,7 +13175,7 @@
       <key>public.kern2.Y</key>
       <integer>16</integer>
       <key>public.kern2.Z</key>
-      <integer>12</integer>
+      <integer>10</integer>
       <key>public.kern2.a</key>
       <integer>-14</integer>
       <key>public.kern2.d</key>
@@ -13014,6 +13232,8 @@
       <key>Ecaron</key>
       <integer>-18</integer>
       <key>Ecircumflex</key>
+      <integer>-18</integer>
+      <key>Eng</key>
       <integer>-18</integer>
       <key>Hbar</key>
       <integer>-16</integer>
@@ -13256,8 +13476,6 @@
       <integer>-18</integer>
       <key>florin</key>
       <integer>-36</integer>
-      <key>four.osf</key>
-      <integer>-14</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>ibreve</key>
@@ -13310,6 +13528,8 @@
       <integer>-30</integer>
       <key>semicolon</key>
       <integer>-20</integer>
+      <key>seven</key>
+      <integer>-4</integer>
       <key>slash</key>
       <integer>-40</integer>
     </dict>
@@ -13351,8 +13571,6 @@
       <integer>-16</integer>
       <key>florin</key>
       <integer>-36</integer>
-      <key>four.osf</key>
-      <integer>4</integer>
       <key>hcircumflex</key>
       <integer>32</integer>
       <key>iacute</key>
@@ -13467,9 +13685,9 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -13551,6 +13769,8 @@
       <integer>16</integer>
       <key>acircumflex</key>
       <integer>-20</integer>
+      <key>ae</key>
+      <integer>-34</integer>
       <key>ampersand</key>
       <integer>-24</integer>
       <key>asterisk</key>
@@ -13585,6 +13805,8 @@
       <integer>-24</integer>
       <key>ecircumflex</key>
       <integer>-22</integer>
+      <key>eng</key>
+      <integer>-34</integer>
       <key>eth</key>
       <integer>-28</integer>
       <key>exclam</key>
@@ -13891,6 +14113,8 @@
       <integer>-24</integer>
       <key>colon</key>
       <integer>-34</integer>
+      <key>eng</key>
+      <integer>-14</integer>
       <key>eth</key>
       <integer>-18</integer>
       <key>exclamdown</key>
@@ -13898,7 +14122,7 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four.osf</key>
-      <integer>-36</integer>
+      <integer>-34</integer>
       <key>hbar</key>
       <integer>6</integer>
       <key>hcircumflex</key>
@@ -14010,6 +14234,8 @@
       <integer>18</integer>
       <key>acircumflex</key>
       <integer>-18</integer>
+      <key>ae</key>
+      <integer>-34</integer>
       <key>ampersand</key>
       <integer>-22</integer>
       <key>braceleft</key>
@@ -14040,6 +14266,8 @@
       <integer>-22</integer>
       <key>ecircumflex</key>
       <integer>-22</integer>
+      <key>eng</key>
+      <integer>-34</integer>
       <key>eth</key>
       <integer>-28</integer>
       <key>exclam</key>
@@ -14055,9 +14283,9 @@
       <key>florin</key>
       <integer>-48</integer>
       <key>four</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>four.osf</key>
-      <integer>-56</integer>
+      <integer>-54</integer>
       <key>gcircumflex</key>
       <integer>-22</integer>
       <key>germandbls</key>
@@ -14211,7 +14439,7 @@
       <key>two</key>
       <integer>-14</integer>
       <key>two.osf</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>ucircumflex</key>
       <integer>-20</integer>
       <key>uni0157</key>
@@ -14228,7 +14456,7 @@
     <key>public.kern1.Z</key>
     <dict>
       <key>AE</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>Ibreve</key>
       <integer>24</integer>
       <key>Icircumflex</key>
@@ -14248,7 +14476,7 @@
       <key>ampersand</key>
       <integer>-14</integer>
       <key>backslash</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>braceleft</key>
       <integer>-22</integer>
       <key>braceleft.case</key>
@@ -14258,7 +14486,7 @@
       <key>bracketleft.case</key>
       <integer>-14</integer>
       <key>bracketright</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>bracketright.case</key>
       <integer>-18</integer>
       <key>bullet</key>
@@ -14269,14 +14497,14 @@
       <integer>-26</integer>
       <key>ecaron</key>
       <integer>-14</integer>
+      <key>eng</key>
+      <integer>-14</integer>
       <key>eth</key>
       <integer>-20</integer>
       <key>exclamdown</key>
       <integer>-24</integer>
       <key>florin</key>
       <integer>-40</integer>
-      <key>four.osf</key>
-      <integer>12</integer>
       <key>gcircumflex</key>
       <integer>-14</integer>
       <key>hcircumflex</key>
@@ -14295,16 +14523,18 @@
       <integer>20</integer>
       <key>itilde</key>
       <integer>36</integer>
+      <key>j</key>
+      <integer>6</integer>
       <key>jcircumflex</key>
       <integer>36</integer>
       <key>lacute</key>
       <integer>14</integer>
       <key>one</key>
-      <integer>-36</integer>
+      <integer>-34</integer>
       <key>one.osf</key>
       <integer>-52</integer>
       <key>oslash</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>p</key>
       <integer>-14</integer>
       <key>parenright</key>
@@ -14312,15 +14542,15 @@
       <key>parenright.case</key>
       <integer>-24</integer>
       <key>periodcentered</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>periodcentered.case</key>
       <integer>-48</integer>
       <key>public.kern2.A</key>
-      <integer>12</integer>
+      <integer>10</integer>
       <key>public.kern2.Eth</key>
       <integer>2</integer>
       <key>public.kern2.Iacute</key>
-      <integer>14</integer>
+      <integer>16</integer>
       <key>public.kern2.J</key>
       <integer>-18</integer>
       <key>public.kern2.T</key>
@@ -14330,7 +14560,7 @@
       <key>public.kern2.d</key>
       <integer>-22</integer>
       <key>public.kern2.emdash.case</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>public.kern2.guillemotleft</key>
       <integer>-40</integer>
       <key>public.kern2.guillemotleft.case</key>
@@ -14340,9 +14570,9 @@
       <key>public.kern2.guillemotright.case</key>
       <integer>-50</integer>
       <key>public.kern2.hyphen</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>public.kern2.hyphen.case</key>
-      <integer>-54</integer>
+      <integer>-56</integer>
       <key>public.kern2.m</key>
       <integer>-14</integer>
       <key>public.kern2.s</key>
@@ -14362,9 +14592,11 @@
       <key>seven.osf</key>
       <integer>-18</integer>
       <key>slash</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>three.osf</key>
       <integer>-24</integer>
+      <key>two.osf</key>
+      <integer>-14</integer>
     </dict>
     <key>public.kern1.a</key>
     <dict>
@@ -14389,7 +14621,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-20</integer>
       <key>hcircumflex</key>
       <integer>26</integer>
       <key>ibreve</key>
@@ -14486,7 +14718,7 @@
       <key>florin</key>
       <integer>-70</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-32</integer>
       <key>germandbls</key>
@@ -14592,6 +14824,8 @@
     </dict>
     <key>public.kern1.c</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -14710,6 +14944,8 @@
     </dict>
     <key>public.kern1.e</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -14769,7 +15005,7 @@
       <key>semicolon</key>
       <integer>-28</integer>
       <key>seven</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>slash</key>
       <integer>-26</integer>
       <key>two</key>
@@ -14861,7 +15097,7 @@
       <key>X</key>
       <integer>-18</integer>
       <key>four.osf</key>
-      <integer>-18</integer>
+      <integer>-14</integer>
       <key>nine.osf</key>
       <integer>0</integer>
       <key>one</key>
@@ -14889,9 +15125,13 @@
       <integer>0</integer>
       <key>semicolon</key>
       <integer>-28</integer>
+      <key>seven</key>
+      <integer>-6</integer>
     </dict>
     <key>public.kern1.g</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -14902,6 +15142,8 @@
       <integer>-18</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>exclamdown</key>
       <integer>-16</integer>
       <key>florin</key>
@@ -14998,7 +15240,7 @@
       <key>florin</key>
       <integer>-62</integer>
       <key>four.osf</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>nine</key>
       <integer>-22</integer>
       <key>one</key>
@@ -15048,7 +15290,7 @@
       <key>semicolon</key>
       <integer>-58</integer>
       <key>seven</key>
-      <integer>-52</integer>
+      <integer>-54</integer>
       <key>seven.osf</key>
       <integer>-30</integer>
       <key>slash</key>
@@ -15062,7 +15304,7 @@
       <key>two</key>
       <integer>-42</integer>
       <key>two.osf</key>
-      <integer>-34</integer>
+      <integer>-32</integer>
       <key>v</key>
       <integer>-14</integer>
       <key>x</key>
@@ -15099,9 +15341,9 @@
       <key>public.kern2.Y</key>
       <integer>-38</integer>
       <key>public.kern2.Z</key>
-      <integer>-52</integer>
+      <integer>-50</integer>
       <key>seven</key>
-      <integer>-48</integer>
+      <integer>-50</integer>
       <key>three</key>
       <integer>-40</integer>
       <key>two</key>
@@ -15133,6 +15375,8 @@
       <integer>-40</integer>
       <key>colon</key>
       <integer>-50</integer>
+      <key>eng</key>
+      <integer>-14</integer>
       <key>exclam</key>
       <integer>-26</integer>
       <key>exclamdown</key>
@@ -15144,7 +15388,7 @@
       <key>florin</key>
       <integer>-62</integer>
       <key>four.osf</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>germandbls</key>
       <integer>-14</integer>
       <key>nine</key>
@@ -15172,7 +15416,7 @@
       <key>public.kern2.Y</key>
       <integer>-54</integer>
       <key>public.kern2.Z</key>
-      <integer>-40</integer>
+      <integer>-38</integer>
       <key>public.kern2.b</key>
       <integer>-14</integer>
       <key>public.kern2.comma</key>
@@ -15206,7 +15450,7 @@
       <key>semicolon</key>
       <integer>-58</integer>
       <key>seven</key>
-      <integer>-52</integer>
+      <integer>-54</integer>
       <key>seven.osf</key>
       <integer>-30</integer>
       <key>slash</key>
@@ -15245,7 +15489,7 @@
       <key>X</key>
       <integer>-50</integer>
       <key>four.osf</key>
-      <integer>-70</integer>
+      <integer>-68</integer>
       <key>one</key>
       <integer>-42</integer>
       <key>one.osf</key>
@@ -15328,9 +15572,9 @@
       <key>florin</key>
       <integer>-74</integer>
       <key>four</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>four.osf</key>
-      <integer>-22</integer>
+      <integer>-20</integer>
       <key>gcircumflex</key>
       <integer>-36</integer>
       <key>germandbls</key>
@@ -15442,8 +15686,6 @@
       <integer>-42</integer>
       <key>four</key>
       <integer>0</integer>
-      <key>four.osf</key>
-      <integer>-14</integer>
       <key>one</key>
       <integer>-52</integer>
       <key>one.osf</key>
@@ -15457,7 +15699,7 @@
       <key>public.kern2.Y</key>
       <integer>-38</integer>
       <key>public.kern2.Z</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>public.kern2.guillemotright</key>
       <integer>-30</integer>
       <key>public.kern2.z</key>
@@ -15469,13 +15711,13 @@
       <key>semicolon</key>
       <integer>-62</integer>
       <key>seven</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>three</key>
       <integer>-16</integer>
       <key>three.osf</key>
       <integer>-22</integer>
       <key>two</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>two.osf</key>
       <integer>-38</integer>
       <key>x</key>
@@ -15490,7 +15732,7 @@
       <key>X</key>
       <integer>-52</integer>
       <key>four.osf</key>
-      <integer>-50</integer>
+      <integer>-48</integer>
       <key>one</key>
       <integer>-16</integer>
       <key>public.kern2.Eth</key>
@@ -15502,9 +15744,9 @@
       <key>public.kern2.Y</key>
       <integer>-18</integer>
       <key>public.kern2.Z</key>
-      <integer>-50</integer>
+      <integer>-52</integer>
       <key>seven</key>
-      <integer>-44</integer>
+      <integer>-42</integer>
       <key>three</key>
       <integer>-26</integer>
       <key>two</key>
@@ -15512,6 +15754,8 @@
     </dict>
     <key>public.kern1.j</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>ampersand</key>
@@ -15534,6 +15778,8 @@
       <integer>-18</integer>
       <key>ecircumflex</key>
       <integer>-16</integer>
+      <key>eng</key>
+      <integer>-22</integer>
       <key>eth</key>
       <integer>-24</integer>
       <key>exclam</key>
@@ -15601,6 +15847,8 @@
       <integer>32</integer>
       <key>Itilde</key>
       <integer>36</integer>
+      <key>ampersand</key>
+      <integer>-14</integer>
       <key>backslash</key>
       <integer>-30</integer>
       <key>braceleft</key>
@@ -15616,7 +15864,7 @@
       <key>florin</key>
       <integer>-44</integer>
       <key>four.osf</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>ibreve</key>
@@ -15733,6 +15981,8 @@
     </dict>
     <key>public.kern1.n</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>asterisk</key>
@@ -15750,7 +16000,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -15812,8 +16062,10 @@
       <integer>-18</integer>
       <key>florin</key>
       <integer>-30</integer>
+      <key>four</key>
+      <integer>14</integer>
       <key>four.osf</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>hcircumflex</key>
       <integer>32</integer>
       <key>ibreve</key>
@@ -15950,6 +16202,8 @@
       <integer>-76</integer>
       <key>florin</key>
       <integer>0</integer>
+      <key>four.osf</key>
+      <integer>0</integer>
       <key>nine.osf</key>
       <integer>-22</integer>
       <key>one</key>
@@ -15983,7 +16237,7 @@
       <key>question</key>
       <integer>-34</integer>
       <key>seven.osf</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>ucircumflex</key>
       <integer>-20</integer>
       <key>utilde</key>
@@ -16018,7 +16272,7 @@
       <key>florin</key>
       <integer>-28</integer>
       <key>four</key>
-      <integer>-60</integer>
+      <integer>-62</integer>
       <key>four.osf</key>
       <integer>0</integer>
       <key>gcircumflex</key>
@@ -16099,7 +16353,7 @@
       <key>florin</key>
       <integer>-40</integer>
       <key>four</key>
-      <integer>-72</integer>
+      <integer>-74</integer>
       <key>four.osf</key>
       <integer>0</integer>
       <key>gcircumflex</key>
@@ -16155,6 +16409,8 @@
       <integer>2</integer>
       <key>acircumflex</key>
       <integer>-20</integer>
+      <key>ae</key>
+      <integer>0</integer>
       <key>ampersand</key>
       <integer>-28</integer>
       <key>ccaron</key>
@@ -16170,7 +16426,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four</key>
-      <integer>-72</integer>
+      <integer>-74</integer>
       <key>four.osf</key>
       <integer>0</integer>
       <key>gcircumflex</key>
@@ -16265,7 +16521,7 @@
       <key>florin</key>
       <integer>-44</integer>
       <key>four.osf</key>
-      <integer>-32</integer>
+      <integer>-30</integer>
       <key>hcircumflex</key>
       <integer>24</integer>
       <key>ibreve</key>
@@ -16343,6 +16599,8 @@
     </dict>
     <key>public.kern1.s</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -16360,7 +16618,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -16497,6 +16755,8 @@
     </dict>
     <key>public.kern1.t</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -16514,7 +16774,7 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-20</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>ibreve</key>
@@ -16555,11 +16815,15 @@
       <integer>-46</integer>
       <key>semicolon</key>
       <integer>-32</integer>
+      <key>seven</key>
+      <integer>-12</integer>
       <key>slash</key>
       <integer>-38</integer>
     </dict>
     <key>public.kern1.u</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -16575,7 +16839,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -16627,6 +16891,8 @@
     </dict>
     <key>public.kern1.w</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -16640,7 +16906,7 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>hcircumflex</key>
       <integer>30</integer>
       <key>ibreve</key>
@@ -16692,6 +16958,10 @@
     </dict>
     <key>public.kern1.y</key>
     <dict>
+      <key>Eng</key>
+      <integer>-32</integer>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -16706,6 +16976,8 @@
       <integer>-28</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-38</integer>
       <key>exclamdown</key>
       <integer>-30</integer>
       <key>five.osf</key>
@@ -16783,7 +17055,7 @@
       <key>three.osf</key>
       <integer>-22</integer>
       <key>two</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>uni013C</key>
       <integer>-14</integer>
       <key>uni0157</key>
@@ -16793,12 +17065,14 @@
     </dict>
     <key>public.kern1.z</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
       <integer>-50</integer>
       <key>braceleft</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>bracketleft</key>
       <integer>-14</integer>
       <key>bracketright</key>
@@ -16824,13 +17098,13 @@
       <key>itilde</key>
       <integer>36</integer>
       <key>jcircumflex</key>
-      <integer>30</integer>
+      <integer>32</integer>
       <key>lacute</key>
       <integer>14</integer>
       <key>lslash</key>
       <integer>14</integer>
       <key>one</key>
-      <integer>-28</integer>
+      <integer>-30</integer>
       <key>one.osf</key>
       <integer>-40</integer>
       <key>parenright</key>
@@ -16846,7 +17120,7 @@
       <key>public.kern2.guillemotright</key>
       <integer>-32</integer>
       <key>public.kern2.hyphen</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>question</key>
       <integer>-56</integer>
       <key>questiondown</key>
@@ -16977,6 +17251,8 @@
       <integer>36</integer>
       <key>idieresis</key>
       <integer>20</integer>
+      <key>igrave</key>
+      <integer>14</integer>
       <key>imacron</key>
       <integer>34</integer>
       <key>iogonek</key>
@@ -17020,6 +17296,8 @@
     </dict>
     <key>q</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -17030,6 +17308,8 @@
       <integer>-16</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-18</integer>
       <key>florin</key>
       <integer>-16</integer>
       <key>hcircumflex</key>
@@ -17091,6 +17371,8 @@
       <integer>-32</integer>
       <key>Ecircumflex</key>
       <integer>-32</integer>
+      <key>Eng</key>
+      <integer>-32</integer>
       <key>Hbar</key>
       <integer>-30</integer>
       <key>Idotaccent</key>
@@ -17109,6 +17391,8 @@
       <integer>-34</integer>
       <key>acircumflex</key>
       <integer>-40</integer>
+      <key>ae</key>
+      <integer>-48</integer>
       <key>ampersand</key>
       <integer>-46</integer>
       <key>atilde</key>
@@ -17135,6 +17419,8 @@
       <integer>-44</integer>
       <key>ecircumflex</key>
       <integer>-44</integer>
+      <key>eng</key>
+      <integer>-48</integer>
       <key>eth</key>
       <integer>-52</integer>
       <key>exclam</key>
@@ -17152,7 +17438,7 @@
       <key>four</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-70</integer>
+      <integer>-68</integer>
       <key>gcircumflex</key>
       <integer>-44</integer>
       <key>germandbls</key>
@@ -17282,7 +17568,7 @@
       <key>public.kern2.y</key>
       <integer>-16</integer>
       <key>public.kern2.z</key>
-      <integer>-38</integer>
+      <integer>-40</integer>
       <key>public.kern2.zero</key>
       <integer>-32</integer>
       <key>public.kern2.zero.osf</key>
@@ -17312,7 +17598,7 @@
       <key>three.osf</key>
       <integer>-56</integer>
       <key>two</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>two.osf</key>
       <integer>-54</integer>
       <key>ucircumflex</key>
@@ -17342,6 +17628,8 @@
       <integer>-54</integer>
       <key>Ecircumflex</key>
       <integer>-54</integer>
+      <key>Eng</key>
+      <integer>-48</integer>
       <key>Hbar</key>
       <integer>-52</integer>
       <key>Idieresis</key>
@@ -17365,6 +17653,8 @@
       <key>X</key>
       <integer>-66</integer>
       <key>acircumflex</key>
+      <integer>-54</integer>
+      <key>ae</key>
       <integer>-54</integer>
       <key>ampersand</key>
       <integer>-58</integer>
@@ -17394,6 +17684,8 @@
       <integer>-54</integer>
       <key>ecircumflex</key>
       <integer>-54</integer>
+      <key>eng</key>
+      <integer>-50</integer>
       <key>eth</key>
       <integer>-54</integer>
       <key>exclam</key>
@@ -17411,7 +17703,7 @@
       <key>four</key>
       <integer>-34</integer>
       <key>four.osf</key>
-      <integer>-42</integer>
+      <integer>-44</integer>
       <key>gcircumflex</key>
       <integer>-48</integer>
       <key>germandbls</key>
@@ -17539,7 +17831,7 @@
       <key>public.kern2.y</key>
       <integer>-46</integer>
       <key>public.kern2.z</key>
-      <integer>-56</integer>
+      <integer>-54</integer>
       <key>public.kern2.zero</key>
       <integer>-46</integer>
       <key>public.kern2.zero.osf</key>
@@ -17571,9 +17863,9 @@
       <key>three.osf</key>
       <integer>-38</integer>
       <key>two</key>
-      <integer>-68</integer>
+      <integer>-66</integer>
       <key>two.osf</key>
-      <integer>-62</integer>
+      <integer>-60</integer>
       <key>ucircumflex</key>
       <integer>-56</integer>
       <key>uni013C</key>
@@ -17591,7 +17883,7 @@
       <key>ycircumflex</key>
       <integer>-46</integer>
       <key>zcaron</key>
-      <integer>-56</integer>
+      <integer>-54</integer>
     </dict>
     <key>questiondown.case</key>
     <dict>
@@ -17600,6 +17892,8 @@
       <key>Ecaron</key>
       <integer>-38</integer>
       <key>Ecircumflex</key>
+      <integer>-38</integer>
+      <key>Eng</key>
       <integer>-38</integer>
       <key>Hbar</key>
       <integer>-34</integer>
@@ -17622,7 +17916,7 @@
       <key>five.osf</key>
       <integer>-20</integer>
       <key>four</key>
-      <integer>-42</integer>
+      <integer>-44</integer>
       <key>four.osf</key>
       <integer>-52</integer>
       <key>nine</key>
@@ -17690,6 +17984,8 @@
       <integer>34</integer>
       <key>Icircumflex</key>
       <integer>36</integer>
+      <key>Igrave</key>
+      <integer>26</integer>
       <key>Imacron</key>
       <integer>36</integer>
       <key>Iogonek</key>
@@ -17700,8 +17996,12 @@
       <integer>34</integer>
       <key>V</key>
       <integer>32</integer>
+      <key>X</key>
+      <integer>24</integer>
       <key>acircumflex</key>
       <integer>4</integer>
+      <key>ae</key>
+      <integer>-2</integer>
       <key>asterisk</key>
       <integer>24</integer>
       <key>atilde</key>
@@ -17724,6 +18024,8 @@
       <integer>2</integer>
       <key>ecircumflex</key>
       <integer>2</integer>
+      <key>eng</key>
+      <integer>-4</integer>
       <key>eth</key>
       <integer>-2</integer>
       <key>exclam</key>
@@ -17739,7 +18041,7 @@
       <key>four</key>
       <integer>6</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>2</integer>
       <key>germandbls</key>
@@ -17794,8 +18096,12 @@
       <integer>-4</integer>
       <key>parenright</key>
       <integer>8</integer>
+      <key>public.kern2.Iacute</key>
+      <integer>24</integer>
       <key>public.kern2.T</key>
       <integer>36</integer>
+      <key>public.kern2.W</key>
+      <integer>24</integer>
       <key>public.kern2.Y</key>
       <integer>36</integer>
       <key>public.kern2.a</key>
@@ -17881,7 +18187,7 @@
       <key>two</key>
       <integer>6</integer>
       <key>two.osf</key>
-      <integer>-10</integer>
+      <integer>-8</integer>
       <key>ucircumflex</key>
       <integer>4</integer>
       <key>uni013C</key>
@@ -17901,6 +18207,8 @@
     </dict>
     <key>scaron</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>acircumflex</key>
@@ -17934,7 +18242,7 @@
       <key>florin</key>
       <integer>-44</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-18</integer>
       <key>hcircumflex</key>
@@ -17988,6 +18296,8 @@
     </dict>
     <key>scircumflex</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>ampersand</key>
@@ -18019,7 +18329,7 @@
       <key>florin</key>
       <integer>-42</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-18</integer>
       <key>hbar</key>
@@ -18073,7 +18383,7 @@
       <key>semicolon</key>
       <integer>-30</integer>
       <key>seven</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>slash</key>
       <integer>-46</integer>
       <key>ucircumflex</key>
@@ -18081,6 +18391,8 @@
     </dict>
     <key>semicolon</key>
     <dict>
+      <key>Eng</key>
+      <integer>-16</integer>
       <key>Tbar</key>
       <integer>-38</integer>
       <key>V</key>
@@ -18097,6 +18409,8 @@
       <integer>-50</integer>
       <key>colon</key>
       <integer>-34</integer>
+      <key>eng</key>
+      <integer>-16</integer>
       <key>five</key>
       <integer>-14</integer>
       <key>florin</key>
@@ -18134,7 +18448,7 @@
       <key>public.kern2.Y</key>
       <integer>-48</integer>
       <key>public.kern2.Z</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>public.kern2.b</key>
       <integer>-14</integer>
       <key>public.kern2.g</key>
@@ -18180,7 +18494,7 @@
       <key>three.osf</key>
       <integer>-14</integer>
       <key>two</key>
-      <integer>-28</integer>
+      <integer>-26</integer>
       <key>two.osf</key>
       <integer>-20</integer>
       <key>ucircumflex</key>
@@ -18203,7 +18517,7 @@
       <key>Ibreve</key>
       <integer>24</integer>
       <key>Icircumflex</key>
-      <integer>28</integer>
+      <integer>30</integer>
       <key>Idieresis</key>
       <integer>12</integer>
       <key>Igrave</key>
@@ -18215,61 +18529,61 @@
       <key>Itilde</key>
       <integer>36</integer>
       <key>Tbar</key>
-      <integer>24</integer>
+      <integer>22</integer>
       <key>V</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>X</key>
-      <integer>12</integer>
+      <integer>10</integer>
+      <key>ae</key>
+      <integer>-26</integer>
       <key>ampersand</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>atilde</key>
-      <integer>-8</integer>
+      <integer>-6</integer>
       <key>braceleft</key>
       <integer>-24</integer>
       <key>braceleft.case</key>
       <integer>-24</integer>
       <key>braceright</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>bracketleft</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>bracketleft.case</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>bracketright</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>bracketright.case</key>
       <integer>-20</integer>
       <key>bullet</key>
-      <integer>-38</integer>
+      <integer>-36</integer>
       <key>bullet.case</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>ccaron</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>colon</key>
       <integer>-48</integer>
       <key>ecaron</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>ecircumflex</key>
       <integer>-16</integer>
+      <key>eng</key>
+      <integer>-26</integer>
       <key>eth</key>
-      <integer>-24</integer>
-      <key>exclam</key>
-      <integer>-14</integer>
+      <integer>-22</integer>
       <key>exclamdown</key>
       <integer>-36</integer>
-      <key>exclamdown.case</key>
-      <integer>-14</integer>
       <key>florin</key>
       <integer>-42</integer>
       <key>gcircumflex</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>hbar</key>
-      <integer>2</integer>
+      <integer>4</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>iacute</key>
-      <integer>6</integer>
+      <integer>8</integer>
       <key>ibreve</key>
       <integer>36</integer>
       <key>icircumflex</key>
@@ -18277,7 +18591,7 @@
       <key>idieresis</key>
       <integer>12</integer>
       <key>igrave</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>imacron</key>
       <integer>36</integer>
       <key>iogonek</key>
@@ -18303,17 +18617,17 @@
       <key>public.kern2.J</key>
       <integer>-20</integer>
       <key>public.kern2.T</key>
-      <integer>30</integer>
+      <integer>28</integer>
       <key>public.kern2.W</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>public.kern2.Y</key>
-      <integer>30</integer>
+      <integer>28</integer>
       <key>public.kern2.a</key>
       <integer>-26</integer>
       <key>public.kern2.c</key>
       <integer>-26</integer>
       <key>public.kern2.comma</key>
-      <integer>-70</integer>
+      <integer>-72</integer>
       <key>public.kern2.d</key>
       <integer>-24</integer>
       <key>public.kern2.e</key>
@@ -18323,7 +18637,7 @@
       <key>public.kern2.guillemotleft</key>
       <integer>-40</integer>
       <key>public.kern2.guillemotleft.case</key>
-      <integer>-20</integer>
+      <integer>-18</integer>
       <key>public.kern2.guillemotright</key>
       <integer>-40</integer>
       <key>public.kern2.guillemotright.case</key>
@@ -18337,11 +18651,11 @@
       <key>public.kern2.o</key>
       <integer>-20</integer>
       <key>public.kern2.period</key>
-      <integer>-62</integer>
+      <integer>-66</integer>
       <key>public.kern2.quotedbl</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>public.kern2.quoteleft</key>
-      <integer>10</integer>
+      <integer>8</integer>
       <key>public.kern2.s</key>
       <integer>-26</integer>
       <key>public.kern2.u</key>
@@ -18353,21 +18667,19 @@
       <key>public.kern2.z</key>
       <integer>-26</integer>
       <key>question</key>
-      <integer>-36</integer>
+      <integer>-24</integer>
       <key>questiondown</key>
       <integer>-72</integer>
       <key>questiondown.case</key>
       <integer>-36</integer>
       <key>rcaron</key>
-      <integer>-12</integer>
-      <key>scircumflex</key>
       <integer>-10</integer>
+      <key>scircumflex</key>
+      <integer>-8</integer>
       <key>semicolon</key>
       <integer>-56</integer>
       <key>slash</key>
       <integer>-46</integer>
-      <key>ucircumflex</key>
-      <integer>-14</integer>
       <key>uni0157</key>
       <integer>-18</integer>
       <key>v</key>
@@ -18379,8 +18691,12 @@
     </dict>
     <key>seven.osf</key>
     <dict>
+      <key>AE</key>
+      <integer>14</integer>
+      <key>Eng</key>
+      <integer>-14</integer>
       <key>Ibreve</key>
-      <integer>34</integer>
+      <integer>36</integer>
       <key>Icircumflex</key>
       <integer>36</integer>
       <key>Idieresis</key>
@@ -18390,39 +18706,37 @@
       <key>Imacron</key>
       <integer>36</integer>
       <key>Iogonek</key>
-      <integer>28</integer>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>Lslash</key>
-      <integer>16</integer>
-      <key>Tbar</key>
-      <integer>-6</integer>
+      <integer>18</integer>
       <key>asterisk</key>
-      <integer>12</integer>
+      <integer>8</integer>
       <key>backslash</key>
-      <integer>-56</integer>
+      <integer>-54</integer>
       <key>braceleft</key>
       <integer>-26</integer>
       <key>braceleft.case</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>bracketleft</key>
-      <integer>-18</integer>
-      <key>exclamdown</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
+      <key>eng</key>
+      <integer>-16</integer>
       <key>florin</key>
       <integer>-20</integer>
-      <key>gcircumflex</key>
-      <integer>-14</integer>
+      <key>hbar</key>
+      <integer>12</integer>
       <key>hcircumflex</key>
       <integer>36</integer>
       <key>iacute</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>ibreve</key>
       <integer>36</integer>
       <key>icircumflex</key>
       <integer>36</integer>
       <key>idieresis</key>
-      <integer>24</integer>
+      <integer>26</integer>
       <key>igrave</key>
       <integer>18</integer>
       <key>imacron</key>
@@ -18436,63 +18750,63 @@
       <key>jcircumflex</key>
       <integer>36</integer>
       <key>lacute</key>
-      <integer>24</integer>
+      <integer>26</integer>
       <key>longs</key>
-      <integer>14</integer>
+      <integer>16</integer>
       <key>lslash</key>
       <integer>26</integer>
       <key>parenright</key>
-      <integer>-20</integer>
-      <key>parenright.case</key>
-      <integer>-12</integer>
+      <integer>-18</integer>
       <key>public.kern2.A</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>public.kern2.Eth</key>
       <integer>14</integer>
       <key>public.kern2.Iacute</key>
-      <integer>24</integer>
+      <integer>26</integer>
+      <key>public.kern2.J</key>
+      <integer>14</integer>
       <key>public.kern2.O</key>
       <integer>14</integer>
       <key>public.kern2.S</key>
       <integer>6</integer>
       <key>public.kern2.T</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>public.kern2.Y</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
       <key>public.kern2.comma</key>
-      <integer>-32</integer>
+      <integer>-34</integer>
       <key>public.kern2.emdash.case</key>
       <integer>0</integer>
-      <key>public.kern2.g</key>
-      <integer>-14</integer>
       <key>public.kern2.guillemotright.case</key>
-      <integer>12</integer>
+      <integer>8</integer>
       <key>public.kern2.period</key>
       <integer>-20</integer>
       <key>public.kern2.quotedbl</key>
       <integer>0</integer>
       <key>public.kern2.quoteright</key>
       <integer>0</integer>
+      <key>public.kern2.s</key>
+      <integer>10</integer>
       <key>public.kern2.w</key>
       <integer>10</integer>
       <key>public.kern2.y</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>question</key>
       <integer>-36</integer>
       <key>questiondown</key>
       <integer>-36</integer>
       <key>rcaron</key>
-      <integer>8</integer>
-      <key>semicolon</key>
-      <integer>-18</integer>
-      <key>slash</key>
-      <integer>-10</integer>
-      <key>v</key>
-      <integer>16</integer>
-      <key>x</key>
       <integer>10</integer>
+      <key>scaron</key>
+      <integer>10</integer>
+      <key>scircumflex</key>
+      <integer>10</integer>
+      <key>semicolon</key>
+      <integer>-16</integer>
+      <key>v</key>
+      <integer>14</integer>
       <key>ycircumflex</key>
-      <integer>16</integer>
+      <integer>14</integer>
     </dict>
     <key>slash</key>
     <dict>
@@ -18502,6 +18816,8 @@
       <integer>-28</integer>
       <key>Ecircumflex</key>
       <integer>-28</integer>
+      <key>Eng</key>
+      <integer>-46</integer>
       <key>Hbar</key>
       <integer>-28</integer>
       <key>Ibreve</key>
@@ -18528,6 +18844,8 @@
       <integer>-18</integer>
       <key>acircumflex</key>
       <integer>-40</integer>
+      <key>ae</key>
+      <integer>-50</integer>
       <key>ampersand</key>
       <integer>-44</integer>
       <key>atilde</key>
@@ -18548,6 +18866,8 @@
       <integer>-44</integer>
       <key>ecircumflex</key>
       <integer>-44</integer>
+      <key>eng</key>
+      <integer>-66</integer>
       <key>eth</key>
       <integer>-48</integer>
       <key>exclam</key>
@@ -18749,6 +19069,8 @@
     </dict>
     <key>tbar</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>30</integer>
       <key>Itilde</key>
       <integer>36</integer>
       <key>backslash</key>
@@ -18766,7 +19088,7 @@
       <key>florin</key>
       <integer>-36</integer>
       <key>four.osf</key>
-      <integer>-24</integer>
+      <integer>-22</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -18803,6 +19125,8 @@
       <integer>-46</integer>
       <key>semicolon</key>
       <integer>-30</integer>
+      <key>seven</key>
+      <integer>-12</integer>
       <key>slash</key>
       <integer>-38</integer>
     </dict>
@@ -18812,6 +19136,8 @@
       <integer>36</integer>
       <key>Icircumflex</key>
       <integer>36</integer>
+      <key>Igrave</key>
+      <integer>26</integer>
       <key>Imacron</key>
       <integer>36</integer>
       <key>Iogonek</key>
@@ -18842,6 +19168,8 @@
       <integer>0</integer>
       <key>ecircumflex</key>
       <integer>2</integer>
+      <key>eng</key>
+      <integer>2</integer>
       <key>f</key>
       <integer>8</integer>
       <key>five</key>
@@ -18853,7 +19181,7 @@
       <key>four</key>
       <integer>4</integer>
       <key>four.osf</key>
-      <integer>-18</integer>
+      <integer>-16</integer>
       <key>gcircumflex</key>
       <integer>0</integer>
       <key>germandbls</key>
@@ -18910,6 +19238,8 @@
       <integer>12</integer>
       <key>periodcentered</key>
       <integer>-20</integer>
+      <key>public.kern2.Iacute</key>
+      <integer>26</integer>
       <key>public.kern2.b</key>
       <integer>8</integer>
       <key>public.kern2.c</key>
@@ -19172,7 +19502,7 @@
       <key>bullet</key>
       <integer>-40</integer>
       <key>bullet.case</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>colon</key>
       <integer>-22</integer>
       <key>eth</key>
@@ -19210,15 +19540,15 @@
       <key>parenright.case</key>
       <integer>-18</integer>
       <key>periodcentered</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>public.kern2.Eth</key>
       <integer>6</integer>
       <key>public.kern2.Iacute</key>
       <integer>18</integer>
       <key>public.kern2.d</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>public.kern2.guillemotleft</key>
-      <integer>-30</integer>
+      <integer>-32</integer>
       <key>public.kern2.guillemotleft.case</key>
       <integer>-22</integer>
       <key>public.kern2.guillemotright</key>
@@ -19226,7 +19556,7 @@
       <key>public.kern2.guillemotright.case</key>
       <integer>-22</integer>
       <key>public.kern2.hyphen</key>
-      <integer>-34</integer>
+      <integer>-36</integer>
       <key>question</key>
       <integer>-34</integer>
       <key>questiondown</key>
@@ -19248,6 +19578,8 @@
       <integer>14</integer>
       <key>Ecircumflex</key>
       <integer>14</integer>
+      <key>Eng</key>
+      <integer>16</integer>
       <key>Hbar</key>
       <integer>16</integer>
       <key>Ibreve</key>
@@ -19276,6 +19608,8 @@
       <integer>8</integer>
       <key>acircumflex</key>
       <integer>14</integer>
+      <key>ae</key>
+      <integer>14</integer>
       <key>atilde</key>
       <integer>14</integer>
       <key>backslash</key>
@@ -19288,6 +19622,8 @@
       <integer>16</integer>
       <key>ecircumflex</key>
       <integer>16</integer>
+      <key>eng</key>
+      <integer>14</integer>
       <key>eth</key>
       <integer>14</integer>
       <key>f</key>
@@ -19333,7 +19669,7 @@
       <key>ntilde</key>
       <integer>16</integer>
       <key>oe</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>oslash</key>
       <integer>16</integer>
       <key>otilde</key>
@@ -19345,11 +19681,11 @@
       <key>public.kern2.B</key>
       <integer>14</integer>
       <key>public.kern2.C</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>public.kern2.Eth</key>
       <integer>20</integer>
       <key>public.kern2.G</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>public.kern2.H</key>
       <integer>16</integer>
       <key>public.kern2.Iacute</key>
@@ -19359,7 +19695,7 @@
       <key>public.kern2.O</key>
       <integer>20</integer>
       <key>public.kern2.Q</key>
-      <integer>20</integer>
+      <integer>18</integer>
       <key>public.kern2.T</key>
       <integer>-6</integer>
       <key>public.kern2.Y</key>
@@ -19376,8 +19712,6 @@
       <integer>16</integer>
       <key>public.kern2.g</key>
       <integer>16</integer>
-      <key>public.kern2.i</key>
-      <integer>14</integer>
       <key>public.kern2.l</key>
       <integer>14</integer>
       <key>public.kern2.m</key>
@@ -19472,7 +19806,7 @@
       <key>four</key>
       <integer>-16</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-24</integer>
       <key>germandbls</key>
@@ -19541,6 +19875,8 @@
       <integer>-20</integer>
       <key>slash</key>
       <integer>-52</integer>
+      <key>three</key>
+      <integer>-14</integer>
       <key>two</key>
       <integer>-16</integer>
       <key>ucircumflex</key>
@@ -19594,8 +19930,6 @@
       <integer>-42</integer>
       <key>four</key>
       <integer>6</integer>
-      <key>four.osf</key>
-      <integer>-16</integer>
       <key>gcircumflex</key>
       <integer>-16</integer>
       <key>hcircumflex</key>
@@ -19655,6 +19989,8 @@
     </dict>
     <key>uogonek</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -19667,6 +20003,8 @@
       <integer>-18</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-20</integer>
       <key>exclamdown</key>
       <integer>-20</integer>
       <key>florin</key>
@@ -19728,7 +20066,7 @@
       <key>seven</key>
       <integer>-28</integer>
       <key>seven.osf</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>slash</key>
       <integer>-20</integer>
       <key>two</key>
@@ -19738,6 +20076,8 @@
     </dict>
     <key>utilde</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>26</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>acircumflex</key>
@@ -19769,7 +20109,7 @@
       <key>florin</key>
       <integer>-46</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>gcircumflex</key>
       <integer>-20</integer>
       <key>germandbls</key>
@@ -19829,6 +20169,8 @@
     </dict>
     <key>v</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -19844,7 +20186,7 @@
       <key>florin</key>
       <integer>-38</integer>
       <key>four.osf</key>
-      <integer>-26</integer>
+      <integer>-24</integer>
       <key>hcircumflex</key>
       <integer>28</integer>
       <key>ibreve</key>
@@ -19896,10 +20238,12 @@
       <key>slash</key>
       <integer>-26</integer>
       <key>two</key>
-      <integer>-16</integer>
+      <integer>-14</integer>
     </dict>
     <key>x</key>
     <dict>
+      <key>Icircumflex</key>
+      <integer>28</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>backslash</key>
@@ -19985,6 +20329,8 @@
       <integer>-18</integer>
       <key>colon</key>
       <integer>-24</integer>
+      <key>eng</key>
+      <integer>-38</integer>
       <key>eth</key>
       <integer>-16</integer>
       <key>exclamdown</key>
@@ -20097,7 +20443,7 @@
       <key>iacute</key>
       <integer>10</integer>
       <key>ibreve</key>
-      <integer>34</integer>
+      <integer>32</integer>
       <key>icircumflex</key>
       <integer>36</integer>
       <key>idieresis</key>
@@ -20119,7 +20465,7 @@
       <key>lslash</key>
       <integer>14</integer>
       <key>one</key>
-      <integer>-28</integer>
+      <integer>-30</integer>
       <key>one.osf</key>
       <integer>-40</integer>
       <key>parenright</key>
@@ -20133,7 +20479,7 @@
       <key>public.kern2.guillemotright</key>
       <integer>-32</integer>
       <key>public.kern2.hyphen</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>question</key>
       <integer>-38</integer>
       <key>questiondown</key>

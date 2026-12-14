@@ -1,4 +1,4 @@
-/* Moritz Pulse, Moritz Beat und Moritz Beat Italic – Einbindung im Web.
+/* Moritz Pulse, Moritz Beat, Moritz Beat Italic und Moritz Code – Einbindung im Web.
    Automatisch erzeugt von scripts/build.py aus sources/config.py.
    Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.
    Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */
@@ -37,10 +37,21 @@
   font-display: swap;
 }
 
+/* Dicktengleich, für Code, Kennungen und Tabellen. */
+@font-face {
+  font-family: "Moritz Code";
+  src: url("../fonts/webfonts/MoritzCode%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-display: "Moritz Pulse", "Moritz Beat", system-ui, sans-serif;
   --font-text: "Moritz Beat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-cursive: "Moritz Beat Italic", "Moritz Beat", system-ui, sans-serif;
+  --font-mono: "Moritz Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-weight-text: 300;   /* voreingestelltes Gewicht für Fließtext: Light */
 }
 
 /* Hilfsklassen für die OpenType-Features */

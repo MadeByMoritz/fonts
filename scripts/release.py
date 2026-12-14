@@ -66,9 +66,9 @@ def packe(name, liste):
 
 
 def familie(stamm):
-    """Alle Font-Dateien, deren Name mit dem Dateistamm einer Familie beginnt."""
+    """Alle Font-Dateien einer Familie: Dateistamm, dann Bindestrich (statisch) oder Klammer (variabel)."""
     return [p for p in dateien("fonts/ttf", "fonts/otf", "fonts/variable", "fonts/webfonts")
-            if os.path.basename(p).startswith(stamm)]
+            if os.path.basename(p).startswith((stamm + "-", stamm + "["))]
 
 
 def main():
@@ -77,14 +77,16 @@ def main():
     os.makedirs(DIST)
     pulse = namen.dateistamm(config, "display")
     beat = namen.dateistamm(config, "text")
+    mono = namen.dateistamm(config, "mono")
 
     # 1. Alles für Anwender: Fonts (TTF, OTF, variabel, WOFF2), CSS, Installation, Beispielseite, Schriftprobe
     packe("MoritzFonts-%s.zip" % v, dateien(
-        "fonts", "css", "install", "beispiel", "specimen/schriftprobe.html",
-        "README.md", "CHANGELOG.md", *LIZENZ))
+        "fonts/ttf", "fonts/otf", "fonts/variable", "fonts/webfonts", "css", "install", "beispiel",
+        "specimen/schriftprobe.html", "README.md", "CHANGELOG.md", *LIZENZ))
     # 2. Je Familie einzeln (die Kursive gehört zur Familie der Text-Schrift)
     packe("%s-%s.zip" % (pulse, v), familie(pulse) + dateien(*LIZENZ))
     packe("%s-%s.zip" % (beat, v), familie(beat) + dateien(*LIZENZ))
+    packe("%s-%s.zip" % (mono, v), familie(mono) + dateien(*LIZENZ))
     # 3. Nur Web: WOFF2, CSS und Beispielseite
     packe("MoritzFonts-Web-%s.zip" % v, dateien("fonts/webfonts", "css", "beispiel", *LIZENZ))
     # 4. Alle Zeichen als SVG (je Schnitt ein Ordner) und alle Vorschau-Blätter
@@ -92,7 +94,13 @@ def main():
     # 5. Alles zum Selberbauen und Nachprüfen: Rezepte, UFO-Master, Skripte, Herkunftsnachweis
     packe("MoritzFonts-Quellen-%s.zip" % v, dateien(
         "sources", "scripts", "docs", "ci", "requirements.txt", "README.md", "CHANGELOG.md", *LIZENZ))
-    # 6. Einzeldateien, die man direkt öffnet
+    # 6. Standard-Dateien: je Familie eine einzelne TTF ohne Stilnamen, direkt im Release.
+    #    Sie stehen bewusst in keinem Paket: Wer sie neben den Schnitten der Familie installiert,
+    #    hätte denselben Familiennamen doppelt.
+    for rel in dateien("fonts/standard"):
+        shutil.copyfile(os.path.join(WURZEL, rel), os.path.join(DIST, os.path.basename(rel)))
+        log("%-34s Standard-Datei" % os.path.basename(rel))
+    # 7. Einzeldateien, die man direkt öffnet
     for rel, neu in (("install/android/moritz-fonts-magisk.zip", "moritz-fonts-magisk-%s.zip" % v),
                      ("install/apple/moritz-fonts.mobileconfig", "moritz-fonts-%s.mobileconfig" % v),
                      ("css/fonts-eingebettet.css", "fonts-eingebettet-%s.css" % v),

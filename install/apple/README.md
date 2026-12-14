@@ -10,13 +10,13 @@ Stand: ungeprüft. In der Bau-Umgebung stand kein Apple-Gerät zur Verfügung (s
 
 Statt der statischen Dateien lassen sich die variablen aus `fonts/variable` installieren. Bitte nicht beide zugleich.
 
-Die Schrift der macOS-Oberfläche lässt sich nicht austauschen. In Programmen mit eigener Einstellung (Terminal ausgenommen, dafür fehlt eine Monospace) lässt sich Moritz Beat als Standardschrift wählen.
+Die Schrift der macOS-Oberfläche lässt sich nicht austauschen. In Programmen mit eigener Einstellung lässt sich Moritz Beat als Standardschrift wählen, im Terminal und in Editoren Moritz Code.
 
 Entfernen: in der Schriftsammlung die Familie markieren und „Entfernen“ wählen.
 
 ## iOS und iPadOS
 
-Apple-Geräte nehmen eigene Schriften über ein Konfigurationsprofil an. `moritz-fonts.mobileconfig` wird von `scripts/build.py` erzeugt und enthält alle 16 statischen Schnitte.
+Apple-Geräte nehmen eigene Schriften über ein Konfigurationsprofil an. `moritz-fonts.mobileconfig` wird von `scripts/build.py` erzeugt und enthält alle 23 statischen Schnitte.
 
 1. Die Datei auf das Gerät bringen (AirDrop, Mail, iCloud Drive oder Download) und antippen.
 2. Einstellungen → „Profil geladen“ → „Installieren“. Das Profil ist nicht signiert; iOS zeigt deshalb den Hinweis „Nicht signiert“.

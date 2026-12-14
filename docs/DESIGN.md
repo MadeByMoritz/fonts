@@ -16,7 +16,7 @@ Entwurfsentscheidungen, Maße und Abweichungen vom Auftrag. Alle Zahlen in Einhe
 | Unterstreichung (Lage / Stärke) | −110 / 64 | −110 / 64 | −110 / 64 |
 | Neigung | 0° | 0° | 10° |
 
-Die Zeilenmaße sind in allen 19 Font-Dateien identisch, `USE_TYPO_METRICS` ist gesetzt. Die Zeile ist damit 1200 Einheiten hoch (Zeilenhöhe 1,2). Der höchste Umriss ist ĥ (939 in Moritz Pulse Black), der tiefste der Unterstrich und die Klammern (−240).
+Die Zeilenmaße sind in allen Font-Dateien identisch, `USE_TYPO_METRICS` ist gesetzt. Die Zeile ist damit 1200 Einheiten hoch (Zeilenhöhe 1,2). Der höchste Umriss ist ĥ (939 in Moritz Pulse Black), der tiefste der Unterstrich und die Klammern (−240).
 
 Die x-Höhe der Display liegt bei 525 statt 520, weil das genau 15 Rastereinheiten der Wortmarke sind (20 Einheiten = Versalhöhe).
 
@@ -37,12 +37,13 @@ Die Master unterscheiden sich nur in Zahlenwerten, nie im Aufbau. Deshalb sind a
 
 ## Moritz Pulse (Display)
 
-Rechteck-Groteske auf dem 20er-Raster der Wortmarke: 1 Rastereinheit = 35 Einheiten. Master bei 200, 400, 700 und 900 – jeder benannte Schnitt ist damit ein Master.
+Rechteck-Groteske auf dem 20er-Raster der Wortmarke: 1 Rastereinheit = 35 Einheiten. Master bei 200, 400, 700 und 900; Medium 500 ist zwischen Regular und Bold interpoliert.
 
 | Schnitt | Stamm | Balken | Eckradius außen | Breitenfaktor | Vorbreite gerader Stämme |
 |---|---:|---:|---:|---:|---:|
 | ExtraLight 200 | 32 | 32 | 188 | 0,93 | 82 |
 | Regular 400 | 78 | 75 | 196 | 0,96 | 72 |
+| Medium 500 | 94 | 89 | 198 | 0,97 | 68 |
 | Bold 700 | 126 | 117 | 203 | 1,00 | 60 |
 | Black 900 | 184 | 156 | 214 | 1,07 | 50 |
 
@@ -69,7 +70,7 @@ Das Blatt `specimen/display/logo-abgleich-*.svg` legt Schrift und Wortmarke übe
 
 ## Moritz Beat (Text)
 
-Grotesk mit leicht eckig gespannten Rundungen: Viertelbögen als kubische Kurven mit Griff-Faktor 0,60 (Kreis: 0,5523). Master bei 200, 400 und 700; Light, Medium und SemiBold sind interpoliert.
+Grotesk mit leicht eckig gespannten Rundungen: Viertelbögen als kubische Kurven mit Griff-Faktor 0,60 (Kreis: 0,5523). Master bei 200, 300, 400 und 700; Medium und SemiBold sind interpoliert. Der Master bei 300 trägt die Standardlage des variablen Fonts: Light ist das voreingestellte Gewicht.
 
 | Schnitt | Stamm | Balken | Versalstamm | Breitenfaktor | Vorbreite gerade | Vorbreite rund |
 |---|---:|---:|---:|---:|---:|---:|
@@ -84,6 +85,8 @@ Entscheidungen:
 
 - Zweistöckiges a, einstöckiges g, l mit Bogen nach rechts, 1 mit Fahne und flacher Oberkante.
 - Offene Öffnungen bei a, c, e, s; die Enden sind quer zum Strich geschnitten.
+- a: Der Bauch läuft oben als gerader Balken in voller Stärke in den Stamm. Ober- und Unterkante sind waagerecht, ohne Verjüngung und ohne Knick (Wunsch von Moritz, 14.12.2026).
+- z, Z, 2, 4, 7: Die Schräge endet an der Innenkante des Balkens, an den sie stößt, und ihre Außenkante trifft dort das Balkenende. Kein Balken steht über die Schräge hinaus.
 - S, s und $: Das Rückgrat verlässt jede Wende in einer Kurve, deren Krümmung gleichmäßig auf null abnimmt, und läuft als Gerade durch die Mitte. Die Gerade ist 5 Grad steiler als die flachste Lösung ohne Gerade (Neigung der Mitte im Versal-S: 14 Grad im ExtraLight, 18,5 Grad im Bold). Jede Hälfte hat nur eine Krümmungsrichtung; die Mitte ist in den fetten Schnitten bis 5 % kräftiger ausgezogen, weil der Stift quer schmaler ist.
 - Die 0 ist deutlich schmaler als das O (Dickte der Null 641, des O 796 im Regular; Tabellenziffern 632); die durchgestrichene Null kommt über `zero`.
 - Punkte sind leicht eckig gespannte Kreise, passend zum i-Punkt. Komma, Anführungszeichen und Apostroph sind schlichte, leicht schräge Striche: „ ‚ , ’ ” neigen sich wie /, “ und ‘ gespiegelt.
@@ -100,6 +103,22 @@ Entscheidungen:
 - Dickten, Vor- und Nachbreiten und Anker sind dieselben wie in Moritz Beat. Geneigte Stämme sind waagerecht gemessen rund 1 % breiter; der Umriss wird in die Dickte von Moritz Beat eingemittet.
 - Das Kerning ist das von Moritz Beat: Eine Neigung lässt die waagerechten Abstände zweier Zeichen in jeder Höhe gleich.
 - Namen: Die Kursive ist der Stil „Italic“ der Familie Moritz Beat („Moritz Beat Italic“, „Moritz Beat Bold Italic“, Dateien `MoritzBeat-Italic`, `MoritzBeat-BoldItalic` …). Der Stilname steht in `sources/config.py` (`CURSIVE_STIL`).
+
+## Moritz Code
+
+Die dicktengleiche Schrift für Code, Terminal, Kennungen und Tabellen. Sie baut auf Moritz Beat auf, soll aber dünner und technischer sein (Vorgabe von Moritz, 14.12.2026). Eigene Familie mit sechs Gewichten (variabel `wght` 200–700), ohne Kursive.
+
+- **Zelle**: Jedes Zeichen ist 600 Einheiten breit, auch alle Leerzeichen. Kombinierende Akzente und U+200B haben die Dickte null. Höhen und Zeilenmaße sind die von Moritz Beat.
+- **Stammstärke**: 34 / 60 / 106 bei 200 / 400 / 700. Regular entspricht damit Moritz Beat Light (59), Bold liegt zwischen Medium und SemiBold von Moritz Beat.
+- **Technischer Ton**: Die Bögen sind mit Griff-Faktor 0,66 eckiger gespannt als in Moritz Beat (0,60).
+- **Einpassen** (`sources/mono/bau.py`): Die ganze Schrift wird für Zugwerte von 0,44 bis 1,20 gebaut; je Glyphe gilt der Bau, dessen zusammengeschobene Dickte der Zelle am nächsten kommt. Der Rest verteilt sich gleichmäßig auf beide Seiten. Vor dem Zusammenschieben ist der Stift waagerecht um den Kehrwert breiter; rechnerisch ist das dasselbe, als würde das Skelett schmaler gezeichnet und mit dem normalen Stift ausgezogen. Die Strichstärken bleiben also erhalten.
+- **Züge**: Kleinbuchstaben liegen zwischen etwa 0,94 und 1,16, Versalien zwischen 0,74 und 1,06, m, M und W bei rund 0,65, æ, œ, Œ, ‰ und № bei 0,5 bis 0,6. Buchstaben und Ziffern dürfen bis 1,16 breiter gezogen werden, Satzzeichen und Symbole werden nur eingemittet.
+- **Leichtere Striche in dichten Zeichen**: Unter Zug 0,74 nimmt die Strichstärke ab, bis auf 76 % bei Zug 0,44. So bleiben die Innenräume von m, w, M, W, æ und œ offen.
+- **Eigene Formen** (`sources/mono/formen.py`): I mit Kopf- und Fußbalken; l mit Fahne links oben und Bogen nach rechts; 1 mit Fuß; i und j mit Fahne, i dazu mit Fuß; r mit Fahne und Fuß; f und t mit breiteren Armen, f mit Fuß. I, l, 1 und | sind damit eindeutig; die übrigen stünden sonst als einzelner Strich in der Zelle.
+- **Null**: immer durchgestrichen. O und 0 sind in der Zelle fast gleich breit und sonst kaum zu unterscheiden. Das Feature `zero` bleibt ohne sichtbare Wirkung erhalten.
+- **Akzentbuchstaben und zusammengesetzte Zeichen** sind als volle Umrisse gespeichert, nicht als Komponenten: Grundbuchstabe und Akzent werden gemeinsam eingepasst.
+- **Kein Kerning.** Akzentpositionierung (`mark`, `mkmk`) und alle übrigen Features sind vorhanden; `frac` setzt Zähler, Bruchstrich und Nenner in je eine Zelle.
+- **Kennzeichen**: `post.isFixedPitch` und Panose-Verhältnis 9, damit Terminals und Editoren die Schrift als dicktengleich anbieten.
 
 ## Zurichtung und Kerning
 
@@ -134,8 +153,11 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 
 ## Abweichungen vom Auftrag
 
-- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
-- **Mediävalziffern** gibt es nach Rücksprache in allen drei Schriften, nicht nur in der Display.
+- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je vier (200, 300, 400, 700), Moritz Code drei (200, 400, 700) statt der geforderten mindestens zwei.
+- **Mediävalziffern** gibt es nach Rücksprache in allen Schriften, nicht nur in der Display.
+- **Vierte Schrift**: Moritz Code steht nicht im Auftrag; Moritz hat sie am 14.12.2026 für Version 1.1 bestellt.
+- **Standard-Dateien und Pulse Medium**: Auf Wunsch von Moritz (14.12.2026) gibt es je Familie eine einzelne TTF ohne Stilnamen (`fonts/standard`): Moritz Beat und Moritz Code in Light, Moritz Pulse in Medium. Für Pulse kam dafür der Schnitt Medium 500 dazu. Die Dateien tragen den Familiennamen mit Stil Regular und die Gewichtsklasse 400; Umrisse und Hinting sind die des genannten Schnitts.
+- **Voreingestelltes Gewicht Light**: Auf Wunsch von Moritz (14.12.2026) ist Light 300 das voreingestellte Gewicht von Moritz Beat (`TEXT_STANDARD` in `sources/config.py`). Die Schnitte bleiben unverändert; die Standardlage des variablen Fonts liegt bei 300, dafür gibt es einen vierten Master.
 - **Kursive ohne eigene Formen, alles geneigt**: Der Auftrag verlangt eine Kursive mit eigenen Formen, in der nur Buchstaben und Ziffern neu gezeichnet sind und alles andere unverändert aus der Text-Schrift stammt. Auf Wunsch von Moritz (14.12.2026) ist die Kursive stattdessen Moritz Beat eins zu eins, nur geneigt, und zwar in jeder Glyphe.
 - **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
 - **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.

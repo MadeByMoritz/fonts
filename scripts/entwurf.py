@@ -14,13 +14,8 @@ from baukasten import zeichensatz                # noqa: E402
 
 
 def familie(name):
-    if name == "display":
-        from display import bau
-    elif name == "text":
-        from text import bau
-    else:
-        from cursive import bau
-    return bau
+    import importlib
+    return importlib.import_module(name + ".bau")
 
 
 _cache = {}
@@ -41,7 +36,7 @@ def kerning(fam, gewicht):
     if fam not in _kern:
         import importlib
         from baukasten import familie as F
-        mod = importlib.import_module(("cursive" if fam == "cursive" else fam) + ".formen")
+        mod = importlib.import_module(fam + ".formen")
         bau = familie(fam)
         if hasattr(bau, "kerning_von"):
             kf, gls, Ps = bau.kerning_von()

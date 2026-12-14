@@ -8,15 +8,17 @@ Automatisch erzeugt von `scripts/check.py`. Handgeschrieben sind nur die Erklär
 |---|---|
 | ok | Zeichensatz: alle 440 Codepunkte in jedem Schnitt, ohne Umriss nur die Leerzeichen |
 | ok | Kursive: jede Glyphe geneigt, Dickten und Höhen identisch mit Moritz Beat (3710 Vergleiche) |
-| ok | Master punktkompatibel, variable Fonts mit Achse wght und allen benannten Instanzen |
+| ok | Master punktkompatibel, variable Fonts mit Achse wght, allen benannten Instanzen und der vorgesehenen Standardlage |
 | ok | Vertikale Metriken in allen Fonts identisch ((950, -250, 0)) |
 | ok | Font-Metadaten aus config.py: Namen, Stilverknüpfung, usWeightClass, fsType 0, Vendor-ID |
-| ok | OpenType-Features vorhanden (kern, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display) |
+| ok | OpenType-Features vorhanden (kern außer Monospace, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display) |
 | ok | Features wirken (mit HarfBuzz gesetzt): Ziffernvarianten, Brüche, Hoch-/Tiefstellung, case, ordn, ccmp, ss01, Kerning, Akzente |
 | ok | Variable Fonts ergeben an allen benannten Instanzen dieselben Dickten und Zuordnungen wie die statischen Schnitte |
+| ok | Monospace: jede Glyphe 600 breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet |
 | ok | Webfonts: zu jeder TTF gibt es eine lesbare WOFF2 mit gleichem Inhalt |
 | ok | OTF: zu jeder statischen TTF gibt es eine gehintete OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen |
-| ok | Dateigrößen: alle 54 Font-Dateien unter 64 MB (größte: fonts/variable/MoritzPulse[wght].ttf mit 252 KB) |
+| ok | Standard-Dateien: Moritz Pulse in Medium, Moritz Code in Light, Moritz Beat in Light |
+| ok | Dateigrößen: alle 80 Font-Dateien unter 64 MB (größte: fonts/variable/MoritzPulse[wght].ttf mit 253 KB) |
 | ok | Unterscheidungspaare eindeutig (Maß ≥ 0,12 in jedem Schnitt) |
 | ok | Keine fremde Schriftdatei und kein OFL-Text im Repo oder in den Fonts |
 
@@ -28,20 +30,27 @@ Maß für die Verschiedenheit zweier Zeichen: der größte Wert aus Formabweichu
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Moritz Pulse ExtraLight | 0,87 | 0,90 | 0,96 | 0,27 | 0,90 | 0,68 | 0,56 | 0,74 | 0,48 | 0,73 | 0,54 | 0,35 | 0,48 | 0,77 |
 | Moritz Pulse Regular | 0,69 | 0,76 | 0,90 | 0,27 | 0,77 | 0,49 | 0,36 | 0,67 | 0,34 | 0,44 | 0,33 | 0,37 | 0,47 | 0,68 |
+| Moritz Pulse Medium | 0,63 | 0,71 | 0,87 | 0,27 | 0,73 | 0,43 | 0,28 | 0,62 | 0,35 | 0,39 | 0,31 | 0,33 | 0,48 | 0,65 |
 | Moritz Pulse Bold | 0,52 | 0,62 | 0,83 | 0,27 | 0,65 | 0,33 | 0,19 | 0,56 | 0,28 | 0,32 | 0,26 | 0,23 | 0,45 | 0,61 |
 | Moritz Pulse Black | 0,34 | 0,48 | 0,65 | 0,27 | 0,52 | 0,29 | 0,15 | 0,45 | 0,24 | 0,25 | 0,20 | 0,22 | 0,43 | 0,51 |
 | Moritz Beat ExtraLight | 0,71 | 0,87 | 0,95 | 0,27 | 0,77 | 0,24 | 0,61 | 0,50 | 0,56 | 0,52 | 0,62 | 0,94 | 0,63 | 0,82 |
-| Moritz Beat Light | 0,60 | 0,80 | 0,93 | 0,27 | 0,68 | 0,23 | 0,50 | 0,37 | 0,51 | 0,42 | 0,52 | 0,90 | 0,58 | 0,76 |
+| Moritz Beat Light | 0,60 | 0,80 | 0,93 | 0,28 | 0,68 | 0,23 | 0,50 | 0,37 | 0,51 | 0,43 | 0,52 | 0,91 | 0,58 | 0,76 |
 | Moritz Beat Regular | 0,50 | 0,73 | 0,89 | 0,27 | 0,61 | 0,23 | 0,45 | 0,30 | 0,46 | 0,32 | 0,42 | 0,87 | 0,55 | 0,72 |
 | Moritz Beat Medium | 0,45 | 0,67 | 0,87 | 0,27 | 0,55 | 0,23 | 0,39 | 0,25 | 0,41 | 0,28 | 0,36 | 0,83 | 0,51 | 0,70 |
 | Moritz Beat SemiBold | 0,40 | 0,61 | 0,85 | 0,27 | 0,51 | 0,23 | 0,34 | 0,22 | 0,36 | 0,24 | 0,31 | 0,78 | 0,50 | 0,66 |
 | Moritz Beat Bold | 0,35 | 0,56 | 0,77 | 0,27 | 0,48 | 0,23 | 0,31 | 0,19 | 0,32 | 0,22 | 0,28 | 0,73 | 0,50 | 0,63 |
 | Moritz Beat Italic ExtraLight | 0,43 | 0,92 | 0,92 | 0,27 | 0,48 | 0,32 | 0,58 | 0,53 | 0,59 | 0,50 | 0,68 | 0,93 | 0,74 | 0,79 |
-| Moritz Beat Italic Light | 0,34 | 0,85 | 0,86 | 0,27 | 0,39 | 0,24 | 0,46 | 0,38 | 0,46 | 0,35 | 0,54 | 0,88 | 0,63 | 0,74 |
+| Moritz Beat Italic Light | 0,34 | 0,85 | 0,86 | 0,27 | 0,39 | 0,25 | 0,47 | 0,37 | 0,46 | 0,36 | 0,54 | 0,88 | 0,64 | 0,74 |
 | Moritz Beat Italic Regular | 0,29 | 0,72 | 0,76 | 0,27 | 0,34 | 0,22 | 0,39 | 0,29 | 0,38 | 0,27 | 0,44 | 0,83 | 0,59 | 0,70 |
 | Moritz Beat Italic Medium | 0,26 | 0,60 | 0,65 | 0,27 | 0,30 | 0,22 | 0,33 | 0,25 | 0,33 | 0,24 | 0,36 | 0,78 | 0,55 | 0,68 |
 | Moritz Beat Italic SemiBold | 0,23 | 0,51 | 0,56 | 0,27 | 0,28 | 0,22 | 0,30 | 0,21 | 0,29 | 0,19 | 0,31 | 0,74 | 0,53 | 0,65 |
 | Moritz Beat Italic Bold | 0,21 | 0,42 | 0,48 | 0,27 | 0,26 | 0,22 | 0,26 | 0,18 | 0,26 | 0,17 | 0,27 | 0,69 | 0,51 | 0,62 |
+| Moritz Code ExtraLight | 0,82 | 0,83 | 0,88 | 0,94 | 0,94 | 0,28 | 0,57 | 0,47 | 0,61 | 0,51 | 0,66 | 0,93 | 0,92 | 0,82 |
+| Moritz Code Light | 0,69 | 0,80 | 0,88 | 0,93 | 0,91 | 0,21 | 0,48 | 0,38 | 0,55 | 0,41 | 0,60 | 0,90 | 0,89 | 0,77 |
+| Moritz Code Regular | 0,67 | 0,66 | 0,86 | 0,91 | 0,89 | 0,21 | 0,42 | 0,31 | 0,50 | 0,36 | 0,52 | 0,86 | 0,86 | 0,75 |
+| Moritz Code Medium | 0,60 | 0,60 | 0,84 | 0,89 | 0,87 | 0,20 | 0,37 | 0,26 | 0,44 | 0,30 | 0,44 | 0,82 | 0,84 | 0,72 |
+| Moritz Code SemiBold | 0,55 | 0,55 | 0,82 | 0,86 | 0,84 | 0,19 | 0,32 | 0,23 | 0,40 | 0,26 | 0,39 | 0,76 | 0,82 | 0,70 |
+| Moritz Code Bold | 0,53 | 0,49 | 0,71 | 0,84 | 0,82 | 0,19 | 0,29 | 0,20 | 0,36 | 0,21 | 0,36 | 0,71 | 0,79 | 0,67 |
 
 ## Hinting
 
@@ -73,12 +82,27 @@ Maß für die Verschiedenheit zweier Zeichen: der größte Wert aus Formabweichu
 | `MoritzBeat-SemiBoldItalic` | ttfautohint |
 | `MoritzBeat-SemiBoldItalic.otf` | otfautohint |
 | `MoritzBeat[wght]` | ungehintet (variabel) |
+| `MoritzCode-Bold` | ttfautohint |
+| `MoritzCode-Bold.otf` | otfautohint |
+| `MoritzCode-ExtraLight` | ttfautohint |
+| `MoritzCode-ExtraLight.otf` | otfautohint |
+| `MoritzCode-Light` | ttfautohint |
+| `MoritzCode-Light.otf` | otfautohint |
+| `MoritzCode-Medium` | ttfautohint |
+| `MoritzCode-Medium.otf` | otfautohint |
+| `MoritzCode-Regular` | ttfautohint |
+| `MoritzCode-Regular.otf` | otfautohint |
+| `MoritzCode-SemiBold` | ttfautohint |
+| `MoritzCode-SemiBold.otf` | otfautohint |
+| `MoritzCode[wght]` | ungehintet (variabel) |
 | `MoritzPulse-Black` | ttfautohint |
 | `MoritzPulse-Black.otf` | otfautohint |
 | `MoritzPulse-Bold` | ttfautohint |
 | `MoritzPulse-Bold.otf` | otfautohint |
 | `MoritzPulse-ExtraLight` | ttfautohint |
 | `MoritzPulse-ExtraLight.otf` | otfautohint |
+| `MoritzPulse-Medium` | ttfautohint |
+| `MoritzPulse-Medium.otf` | otfautohint |
 | `MoritzPulse-Regular` | ttfautohint |
 | `MoritzPulse-Regular.otf` | otfautohint |
 | `MoritzPulse[wght]` | ungehintet (variabel) |
@@ -89,10 +113,11 @@ TTF: ttfautohint (TrueType-Anweisungen). OTF: otfautohint aus dem AFDKO (Stamm-H
 
 | Ordner | Dateien | zusammen | größte Datei |
 |---|---:|---:|---|
-| `fonts/ttf` | 16 | 2110 KB | `MoritzPulse-Black.ttf` (138 KB) |
-| `fonts/otf` | 16 | 1836 KB | `MoritzPulse-Black.otf` (121 KB) |
-| `fonts/variable` | 3 | 687 KB | `MoritzPulse[wght].ttf` (252 KB) |
-| `fonts/webfonts` | 19 | 980 KB | `MoritzPulse[wght].woff2` (99 KB) |
+| `fonts/ttf` | 23 | 2878 KB | `MoritzPulse-Black.ttf` (138 KB) |
+| `fonts/otf` | 23 | 2249 KB | `MoritzPulse-Black.otf` (121 KB) |
+| `fonts/variable` | 4 | 926 KB | `MoritzPulse[wght].ttf` (253 KB) |
+| `fonts/webfonts` | 27 | 1297 KB | `MoritzBeat-Italic[wght].woff2` (104 KB) |
+| `fonts/standard` | 3 | 368 KB | `MoritzPulse.ttf` (137 KB) |
 
 Die Grenze von 64 MB je Datei wird in keinem Format auch nur annähernd erreicht. Platz gespart wird nur ohne Verlust an Form: TTF mit Komponenten für Akzentbuchstaben, OTF mit Unterprogrammen (cffsubr), WOFF2 mit Brotli.
 
@@ -100,29 +125,42 @@ Die Grenze von 64 MB je Datei wird in keinem Format auch nur annähernd erreicht
 
 Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab.
 
-Zusammenfassung: 0 (not finished), 105 INFO, 2599 PASS, 1284 SKIP, 74 WARN.
+Zusammenfassung: 0 (not finished), 6 ERROR, 150 INFO, 3674 PASS, 1846 SKIP, 132 WARN.
 
 Kein FATAL.
 
-Kein ERROR.
+### ERROR
+
+- **opentype/monospace** – 6 Datei(en): `MoritzCode-Bold.otf`, `MoritzCode-ExtraLight.otf`, `MoritzCode-Light.otf`, `MoritzCode-Medium.otf` …
+  - Meldung: Failed with KeyError: 'glyf' ``` File ".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py", line 223, in _run_check subresults = list(subresults) File ".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py
+  - Erklärung: Die Prüfung von fontbakery stürzt bei den OTF von Moritz Code ab: Sie liest die Tabelle glyf, die es in OTF mit CFF-Umrissen nicht gibt. Bei den TTF derselben Schnitte läuft sie ohne Befund durch. Dass jede Glyphe 600 breit ist und die Kennzeichen gesetzt sind, prüft check.py selbst.
 
 Kein FAIL.
 
 ### WARN
 
-- **contour_count** – 16 Datei(en): `MoritzBeat-Bold.ttf`, `MoritzBeat-BoldItalic.ttf`, `MoritzBeat-ExtraLight.ttf`, `MoritzBeat-ExtraLightItalic.ttf` …
+- **alt_caron** – 7 Datei(en): `MoritzCode-Bold.ttf`, `MoritzCode-ExtraLight.ttf`, `MoritzCode-Light.ttf`, `MoritzCode-Medium.ttf` …
+  - Meldung: dcaron is decomposed and therefore could not be checked. Please check manually.
+  - Erklärung: In Moritz Code sind Akzentbuchstaben als volle Umrisse gespeichert, weil Grundbuchstabe und Akzent gemeinsam in die Zelle eingepasst werden. fontbakery kann den Haken an ď, ľ und ť deshalb nicht automatisch prüfen; er ist dieselbe Form wie in Moritz Beat.
+- **contour_count** – 23 Datei(en): `MoritzBeat-Bold.ttf`, `MoritzBeat-BoldItalic.ttf`, `MoritzBeat-ExtraLight.ttf`, `MoritzBeat-ExtraLightItalic.ttf` …
   - Meldung: This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s
   - Erklärung: Die Prüfung vergleicht die Zahl der Konturen mit dem, was in einer Sammlung anderer Schriften üblich ist. Abweichungen sind hier Entwurf: zum Beispiel das @ aus eingesetztem a und einem Strich, der sich mit ihm überlagert, das ™ mit Unterstrich, ª und º mit Unterstrich, das konstruierte & der Display.
-- **mandatory_avar_table** – 3 Datei(en): `MoritzBeat-Italic[wght].ttf`, `MoritzBeat[wght].ttf`, `MoritzPulse[wght].ttf`
+- **mandatory_avar_table** – 4 Datei(en): `MoritzBeat-Italic[wght].ttf`, `MoritzBeat[wght].ttf`, `MoritzCode[wght].ttf`, `MoritzPulse[wght].ttf`
   - Meldung: This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates.
   - Erklärung: Die Gewichtsachse verläuft zwischen den Mastern linear; eine avar-Tabelle ist nicht nötig.
-- **overlapping_path_segments** – 4 Datei(en): `MoritzBeat-ExtraLight.ttf`, `MoritzBeat-Italic[wght].ttf`, `MoritzBeat-MediumItalic.ttf`, `MoritzBeat[wght].ttf`
+- **opentype/STAT/ital_axis** – 6 Datei(en): `(Familie: Moritz Code, OTF)`, `(Familie: Moritz Code, statisch)`, `(Familie: Moritz Code, variabel)`, `(Familie: Moritz Pulse, OTF)` …
+  - Meldung: fonts/otf/MoritzCode-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'
+  - Erklärung: Moritz Pulse und Moritz Code haben keine Kursive. Ihre STAT-Tabelle nennt deshalb keinen kursiven Partner; fontbakery erwartet den Verweis immer. Moritz Beat verweist auf Moritz Beat Italic.
+- **opentype/monospace** – 7 Datei(en): `MoritzCode-Bold.ttf`, `MoritzCode-ExtraLight.ttf`, `MoritzCode-Light.ttf`, `MoritzCode-Medium.ttf` …
+  - Meldung: The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t
+  - Erklärung: Die Prüfung von fontbakery stürzt bei den OTF von Moritz Code ab: Sie liest die Tabelle glyf, die es in OTF mit CFF-Umrissen nicht gibt. Bei den TTF derselben Schnitte läuft sie ohne Befund durch. Dass jede Glyphe 600 breit ist und die Kennzeichen gesetzt sind, prüft check.py selbst.
+- **overlapping_path_segments** – 5 Datei(en): `MoritzBeat-ExtraLight.ttf`, `MoritzBeat-Italic[wght].ttf`, `MoritzBeat-MediumItalic.ttf`, `MoritzBeat[wght].ttf` …
   - Meldung: The following glyphs have overlapping path segments: * eth (U+00F0): B<<573.0,256.0>-<573.0,256.0>-<573.0,256.0>> has the same coordinates as a previous segment.
   - Erklärung: Betrifft einzelne Zeichen, in denen zwei Striche mit deckungsgleichen Eckrundungen aufeinanderliegen (zum Beispiel Stamm und Arm am selben Eckpunkt) oder in denen nach dem Entfernen der Überlappungen ein doppelter Kurvenabschnitt stehen bleibt. Die Darstellung ist davon nicht betroffen.
-- **soft_hyphen** – 35 Datei(en): `MoritzBeat-Bold.otf`, `MoritzBeat-Bold.ttf`, `MoritzBeat-BoldItalic.otf`, `MoritzBeat-BoldItalic.ttf` …
+- **soft_hyphen** – 50 Datei(en): `MoritzBeat-Bold.otf`, `MoritzBeat-Bold.ttf`, `MoritzBeat-BoldItalic.otf`, `MoritzBeat-BoldItalic.ttf` …
   - Meldung: This font has a 'Soft Hyphen' character.
   - Erklärung: U+00AD gehört zum Pflicht-Zeichensatz des Auftrags.
-- **unreachable_glyphs** – 16 Datei(en): `MoritzBeat-Bold.otf`, `MoritzBeat-BoldItalic.otf`, `MoritzBeat-ExtraLight.otf`, `MoritzBeat-ExtraLightItalic.otf` …
+- **unreachable_glyphs** – 30 Datei(en): `MoritzBeat-Bold.otf`, `MoritzBeat-BoldItalic.otf`, `MoritzBeat-ExtraLight.otf`, `MoritzBeat-ExtraLightItalic.otf` …
   - Meldung: The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb
   - Erklärung: Betrifft nur die OTF: caroncomb.alt und commaturnedabovecomb sind die Akzentformen für ď, ľ, ť und ģ. In den TTF hängen sie als Komponenten an diesen Buchstaben; in den OTF sind die Buchstaben als volle Umrisse gespeichert, die beiden Akzentglyphen bleiben ohne Verweis stehen. Sie stören nicht und kosten wenige Byte.
 
@@ -131,7 +169,7 @@ Kein FAIL.
 Diese Punkte konnten in der Bau-Umgebung (Linux-Server ohne Bildschirm) nicht geprüft werden:
 
 - **Windows**: Installation, Stilverknüpfung in Office (Schaltflächen Fett und Kursiv), Ersetzen der Systemschrift über die Registrierung, ClearType-Darstellung des Hintings.
-- **macOS, iOS und iPadOS**: Installation und Darstellung. Das Konfigurationsprofil `install/apple/moritz-fonts.mobileconfig` wurde nur als gültige Plist mit 16 Schrift-Einträgen gelesen, nicht auf einem Gerät installiert.
+- **macOS, iOS und iPadOS**: Installation und Darstellung. Das Konfigurationsprofil `install/apple/moritz-fonts.mobileconfig` wurde nur als gültige Plist mit 23 Schrift-Einträgen gelesen, nicht auf einem Gerät installiert.
 - **Android**: Magisk-Modul und der Weg für Samsung ohne Root (kein Gerät vorhanden).
 - **Linux-Oberflächen**: Wirkung der fontconfig-Datei in GNOME und KDE. Geprüft ist nur, dass fontconfig die Dateien liest und die Namen richtig erkennt.
 - **Browser außer Chromium**: Firefox und Safari wurden nicht geprüft.
@@ -144,5 +182,5 @@ Geprüft wurde dagegen:
 
 - Bau aus einem frischen Klon, alle Punkte von `scripts/check.py`, fontbakery.
 - Darstellung der gehinteten Schnitte bei 12 bis 18 Pixeln mit FreeType.
-- Durchsicht aller Glyphen aller 16 Schnitte auf den Übersichts-Blättern.
-- Web in Chromium (headless): `beispiel/index.html` lädt über `css/fonts.css` alle drei variablen WOFF2, `font-style: italic` greift auf die Kursive, Tabellenziffern sind gleich breit, die Features `onum`, `zero`, `case` und `ss01` wirken; `specimen/schriftprobe.html` lädt ohne Fehler in heller, dunkler und schmaler Ansicht.
+- Durchsicht aller Glyphen aller 23 Schnitte auf den Übersichts-Blättern.
+- Web in Chromium (headless): `beispiel/index.html` lädt über `css/fonts.css` alle vier variablen WOFF2, `font-style: italic` greift auf die Kursive, Tabellenziffern sind gleich breit, die Features `onum`, `zero`, `case` und `ss01` wirken; `specimen/schriftprobe.html` lädt ohne Fehler in heller, dunkler und schmaler Ansicht.

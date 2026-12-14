@@ -1,6 +1,6 @@
 # Installation unter Linux
 
-Getestet in dieser Umgebung: Die Schriften werden von fontconfig erkannt (`fc-scan`), siehe `docs/PRUEFUNG.md`. Die Wirkung als Schrift der Oberfläche in GNOME/KDE ist ungeprüft.
+Getestet in dieser Umgebung: Die Schriften werden von fontconfig erkannt (`fc-scan`), siehe `docs/PRUEFUNG.md`. Mit der Datei `60-moritz-fonts.conf` liefert `fc-match` für `sans-serif`, `system-ui` und „Moritz Beat“ ohne Gewichtsangabe Moritz Beat Light, für fett Moritz Beat Bold und für `monospace` Moritz Code. Die Wirkung als Schrift der Oberfläche in GNOME/KDE ist ungeprüft.
 
 ## Schriften installieren
 
@@ -25,7 +25,7 @@ Statt der statischen Dateien können die variablen aus `fonts/variable` kopiert 
 
 ## Als Standardschrift setzen
 
-Die Datei `60-moritz-fonts.conf` macht Moritz Beat zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`:
+Die Datei `60-moritz-fonts.conf` macht Moritz Beat zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`, Moritz Code zur bevorzugten dicktengleichen Schrift (`monospace`):
 
 ```sh
 mkdir -p ~/.config/fontconfig/conf.d

@@ -76,7 +76,12 @@ def _gasp_ungehintet(font):
 
 def _stat(font, art, werte):
     ist_kursiv = art == "cursive"
-    ital = [dict(value=1, name=config.CURSIVE_STIL)] if ist_kursiv else [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]
+    if ist_kursiv:
+        ital = [dict(value=1, name=config.CURSIVE_STIL)]
+    elif art == "text":
+        ital = [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]      # hat eine Kursive
+    else:
+        ital = [dict(value=0, name="Roman", flags=0x2)]
     if "STAT" in font:
         del font["STAT"]
     buildStatTable(font, [dict(tag="wght", name="Weight", values=werte), dict(tag="ital", name="Italic", values=ital)],
@@ -160,15 +165,17 @@ def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
 
 def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
     font = TTFont(quelle)
-    reg = [d for d in schn if d["stil"] == "Regular"][0]
+    # Der variable Font trägt die Namen des Schnitts an seiner Standardlage (Moritz Beat: Light)
+    standard = int(round(font["fvar"].axes[0].defaultValue))
+    reg = [d for d in schn if d["gewicht"] == standard][0]
     _gemeinsam(font, reg["ps"])
     for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
         _name_weg(font, nid)
     for nid, text in namen.namenstabelle(reg).items():
         _name(font, nid, text)
-    praefix = reg["ps"].split("-Regular")[0] if reg["ps"].endswith("-Regular") else reg["ps"]
-    _name(font, 25, "".join(c for c in praefix if c.isalnum()))
+    _name(font, 25, "".join(c for c in namen.dateistamm(config, art) if c.isalnum()))
     _stilbits(font, reg["kursiv"], False)
+    font["OS/2"].usWeightClass = reg["gewicht"]
     # fvar-Instanzen benennen
     nach_gewicht = {d["gewicht"]: d for d in schn}
     belegt = max(n.nameID for n in font["name"].names)
@@ -200,6 +207,33 @@ def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
     f2.save(ziel_woff2)
 
 
+def standard_datei(art, schn):
+    """Schreibt fonts/standard/<Familie>.ttf: der voreingestellte Schnitt der Familie als einzelne
+    Datei ohne Stilnamen. Umrisse und Hinting sind die des Schnitts; die Namen lauten auf die
+    Familie mit Stil Regular, damit die Datei allein als „die“ Schrift erscheint."""
+    stil = getattr(config, "STANDARD_SCHNITT", {}).get(art)
+    ordner = os.path.join(WURZEL, "fonts", "standard")
+    stamm = "".join(c for c in namen.dateistamm(config, art) if c.isalnum())
+    ziel = os.path.join(ordner, stamm + ".ttf")
+    if not stil:
+        return None
+    d = [x for x in schn if x["stil"] == stil][0]
+    os.makedirs(ordner, exist_ok=True)
+    font = TTFont(os.path.join(WURZEL, "fonts", "ttf", d["datei"] + ".ttf"))
+    familie = namen.anzeigename(config, art)
+    _gemeinsam(font, stamm)
+    for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
+        _name_weg(font, nid)
+    for nid, text in {1: familie, 2: "Regular", 4: familie, 6: stamm}.items():
+        _name(font, nid, text)
+    _name(font, 10, "%s %s als einzelne Standard-Datei." % (familie, stil))
+    _stilbits(font, False, False)
+    font["OS/2"].usWeightClass = 400
+    _stat(font, art, [dict(value=400, name="Regular", flags=0x2)])
+    font.save(ziel)
+    return ziel
+
+
 def alles(art, aus, hinting=True):
     formen = importlib.import_module(art + ".formen")
     schn = namen.schnitte(config, art, formen.INSTANZEN)
@@ -228,6 +262,7 @@ def alles(art, aus, hinting=True):
              os.path.join(WURZEL, "fonts", "variable", vf + ".ttf"),
              os.path.join(WURZEL, "fonts", "webfonts", vf + ".woff2"))
     bericht.append("%s\tungehintet (variabel)" % vf)
+    standard_datei(art, schn)
     os.makedirs(os.path.dirname(HINTING_BERICHT), exist_ok=True)
     alt_zeilen = []
     if os.path.exists(HINTING_BERICHT):

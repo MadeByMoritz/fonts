@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <designspace format="5.0">
   <axes>
-    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="400">
+    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="300">
       <labels>
         <label uservalue="200" name="ExtraLight"/>
         <label uservalue="300" name="Light"/>
@@ -18,11 +18,16 @@
         <dimension name="Weight" xvalue="200"/>
       </location>
     </source>
-    <source filename="masters/MoritzBeat-Italic-400.ufo" name="Moritz Beat Master 400" familyname="Moritz Beat" stylename="Master 400">
+    <source filename="masters/MoritzBeat-Italic-300.ufo" name="Moritz Beat Master 300" familyname="Moritz Beat" stylename="Master 300">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
       <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzBeat-Italic-400.ufo" name="Moritz Beat Master 400" familyname="Moritz Beat" stylename="Master 400">
       <location>
         <dimension name="Weight" xvalue="400"/>
       </location>

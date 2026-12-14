@@ -5,16 +5,21 @@
 # weich gerundete Strichenden, ausgedünnte Anschlüsse der Bögen an die Stämme.
 import math
 
-from baukasten.geometrie import Pfad, Stift, Kappe, KREIS, ellipse, ellpunkt
+import config
+
+from baukasten.geometrie import Pfad, Stift, Kappe, KREIS, ellipse, ellpunkt, vieleck
 from baukasten.glyphe import Glyphe, WAAGERECHT, SENKRECHT
 from baukasten.rezept import Rezepte, interp, halbbreite
 
 R = Rezepte()
 z = R.z
 
-MASTER = [200, 400, 700]
+# Master bei 300: Dort liegt die Standardlage des variablen Fonts (Light ist das voreingestellte
+# Gewicht, siehe config.TEXT_STANDARD); die Standardlage braucht einen eigenen Master.
 INSTANZEN = [("ExtraLight", 200), ("Light", 300), ("Regular", 400), ("Medium", 500),
              ("SemiBold", 600), ("Bold", 700)]
+STANDARD = dict(INSTANZEN)[config.TEXT_STANDARD]
+MASTER = sorted(set([200, 400, 700, STANDARD]))
 
 
 class Param:
@@ -265,7 +270,9 @@ def _a(P):
     ybm = (ybt + yb) / 2.0 - P.xh * 0.01
     xbm = (xl + xr) / 2.0 - W * 0.03
     sb = Stift(st.hx, st.hy * 0.94)
-    q = Pfad(xr, ybt, s=P.jt).h(xr - (xr - xl) * 0.34, s=1.0).bogen(xl, ybm, "h", P.k)
+    # Der Bauch läuft oben als gerader Balken in voller Stärke in den Stamm: Ober- und Unterkante
+    # bleiben waagerecht, ohne Verjüngung und ohne Knick.
+    q = Pfad(xr, ybt).h(xr - (xr - xl) * 0.34).bogen(xl, ybm, "h", P.k)
     q.bogen(xbm, yb, "v", P.k).bogen(xr, P.xh * 0.27, "h", P.k, s=P.jt)
     g.strich(q, sb)
     return g.fertig(P.sr * 0.95, W, P.sg)
@@ -577,15 +584,33 @@ def _y(P):
     return g.fertig(P.sd, W, P.sd)
 
 
+def deckstueck(g, x0, y0, x1, y1):
+    """Rechteck, das eine Schräge im Inneren eines Balkens fortsetzt. So überlappen Schräge und
+    Balken, ohne dass die Schräge über das Balkenende hinausragt."""
+    g.flaeche(vieleck([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]))
+
+
+def buendige_schraege(g, sd, p0, p1):
+    """Schräge mit waagerechten Schnitten und ohne Eckrundung: Sie endet genau an der Kante
+    des Balkens, an den sie stößt, und schließt seitlich mit dem Balkenende ab."""
+    g.strich(Pfad(*p0).linie(*p1), sd, a=WAAGERECHT, e=WAAGERECHT, rho=0.0)
+
+
 def z_form(g, P, W, H, st):
+    """Zwei Balken und die Schräge dazwischen. Die Schräge endet an den Innenkanten der Balken;
+    ihre rechte Kante trifft oben das Balkenende, ihre linke Kante unten. Kein Balken steht über."""
     sd = st.mal(P.diag)
     sb = Stift(st.hx, st.hy * 0.96)
-    g.strich(Pfad(P.w(16), H - sb.hy).h(W - P.w(6)), sb)
+    xr = W - P.w(6)
+    g.strich(Pfad(P.w(16), H - sb.hy).h(xr), sb)
     g.strich(Pfad(0, sb.hy).h(W), sb)
+    yt, yb = H - 2 * sb.hy, 2 * sb.hy                 # Innenkanten der Balken
     h = st.hx
     for _ in range(3):
-        h = hbd(sd, (W - P.w(6) - h, H), (h, 0))
-    schraege(g, sd, (W - P.w(6) - h, H), (h, 0))
+        h = hbd(sd, (xr - h, yt), (h, yb))
+    buendige_schraege(g, sd, (xr - h, yt), (h, yb))
+    deckstueck(g, xr - 2 * h, yt, xr, yt + sb.hy)
+    deckstueck(g, 0, yb - sb.hy, 2 * h, yb)
 
 
 @z("z")
@@ -913,11 +938,17 @@ def _two(P, y0=0.0, H=None):
     p = Pfad(*ellpunkt(xm, yc, rxl, ry, 158)).ell(xm, yc, rxl, ry, 158, 90, P.kf)
     p.bogen(xr, yc, "h", P.k)
     # Schwung in die Schräge zur linken unteren Ecke
+    # Sie endet an der Oberkante des Fußbalkens; ihre linke Kante trifft dort das Balkenende.
     sb = Stift(st.hx, st.hy * 0.97)
-    ex, ey = st.hx * 1.45, y0
-    p.kurve((xr, yc - ry * 0.75), (ex + (xr - ex) * 0.58, ey + (yc - ey) * 0.56), (ex, ey))
-    g.strich(p, st, e=WAAGERECHT)
+    ey = y0 + 2 * sb.hy
+    ex = st.hx * 1.3
+    for _ in range(3):
+        c2 = (ex + (xr - ex) * 0.58, ey + (yc - ey) * 0.56)
+        ex = hbd(st, c2, (ex, ey))
+    p.kurve((xr, yc - ry * 0.75), c2, (ex, ey))
+    g.strich(p, st, e=Kappe(WAAGERECHT, 0.0))
     g.strich(Pfad(0, y0 + sb.hy).h(W), sb)
+    deckstueck(g, 0, ey - sb.hy, 2 * ex, ey)
     return g.fertig(P.sr, W, P.so)
 
 
@@ -948,10 +979,13 @@ def _four(P, y0=0.0, H=None):
     g.strich(Pfad(xs, y0).v(y0 + H), st)
     sb = Stift(st.hx, st.hy * 0.96)
     g.strich(Pfad(0, yb).h(W), sb)
+    # Die Schräge endet an der Oberkante des Querbalkens; ihre linke Kante trifft das Balkenende.
+    yo = yb + sb.hy
     h = st.hx
     for _ in range(3):
-        h = hbd(sd, (h, yb - sb.hy), (xs + st.hx - h, y0 + H))
-    schraege(g, sd, (h, yb - sb.hy), (xs + st.hx - h, y0 + H))
+        h = hbd(sd, (h, yo), (xs + st.hx - h, y0 + H))
+    g.strich(Pfad(h, yo).linie(xs + st.hx - h, y0 + H), sd, a=Kappe(WAAGERECHT, 0.0), e=WAAGERECHT)
+    deckstueck(g, 0, yb, 2 * h, yo)
     return g.fertig(P.sd * 1.5, W, P.so)
 
 
@@ -1010,10 +1044,13 @@ def _nine(P, y0=0.0, H=None):
 def _seven(P, y0=0.0, H=None):
     g = G(P); st = P.stift_v; W = P.w(ZB - 30); H = H or P.cap; sd = st.mal(P.diag)
     g.strich(Pfad(0, y0 + H - st.hy).h(W), st)
+    # Die Schräge endet an der Unterkante des Kopfbalkens; ihre rechte Kante trifft das Balkenende.
+    yu = y0 + H - 2 * st.hy
     h = st.hx
     for _ in range(3):
-        h = hbd(sd, (W - h, y0 + H), (W * 0.30, y0))
-    schraege(g, sd, (W - h, y0 + H), (W * 0.30, y0))
+        h = hbd(sd, (W - h, yu), (W * 0.30, y0))
+    g.strich(Pfad(W - h, yu).linie(W * 0.30, y0), sd, a=Kappe(WAAGERECHT, 0.0), e=WAAGERECHT)
+    deckstueck(g, W - 2 * h, yu, W, yu + st.hy)
     return g.fertig(P.so, W, P.sd)
 
 
