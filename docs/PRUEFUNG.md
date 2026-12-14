@@ -66,20 +66,6 @@ Maß für die Verschiedenheit zweier Zeichen: der größte Wert aus Formabweichu
 | `MoritzPulse-ExtraLight` | ttfautohint |
 | `MoritzPulse-Regular` | ttfautohint |
 | `MoritzPulse[wght]` | ungehintet (variabel) |
-| `MoritzSans-Bold` | ttfautohint |
-| `MoritzSans-Cursive` | ttfautohint |
-| `MoritzSans-CursiveBold` | ttfautohint |
-| `MoritzSans-CursiveExtraLight` | ttfautohint |
-| `MoritzSans-CursiveLight` | ttfautohint |
-| `MoritzSans-CursiveMedium` | ttfautohint |
-| `MoritzSans-CursiveSemiBold` | ttfautohint |
-| `MoritzSans-Cursive[wght]` | ungehintet (variabel) |
-| `MoritzSans-ExtraLight` | ttfautohint |
-| `MoritzSans-Light` | ttfautohint |
-| `MoritzSans-Medium` | ttfautohint |
-| `MoritzSans-Regular` | ttfautohint |
-| `MoritzSans-SemiBold` | ttfautohint |
-| `MoritzSans[wght]` | ungehintet (variabel) |
 
 Die OTF in `fonts/otf` tragen Ausrichtungszonen und Standardstämme (CFF), aber keine Stamm-Hints je Glyphe. Für kleine Schrift auf Windows sind die gehinteten TTF die bessere Wahl.
 

@@ -324,6 +324,8 @@ def main():
             ordner = os.path.join(WURZEL, "fonts", unter)
             if os.path.exists(ordner):
                 shutil.rmtree(ordner)
+        if os.path.exists(nachbearbeitung.HINTING_BERICHT):
+            os.remove(nachbearbeitung.HINTING_BERICHT)      # sonst bleiben Zeilen alter Dateinamen stehen
     for art in arten:
         ds, glyphen, kerndaten = quellen(art)
         aus = baue_fonts(art, ds)
