@@ -1,6 +1,6 @@
 # Herkunft (Clean-Room-Nachweis)
 
-Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat und Moritz Beat-Cursive entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
+Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat und Moritz Beat Italic entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
 
 ## Erklärung
 
@@ -27,7 +27,7 @@ Quelle der Wahrheit ist Code. Jede Form ist als Skelett aus Geraden und Bögen b
 | Glyphen-Behälter | `sources/baukasten/glyphe.py` | sammelt Striche, Flächen, Komponenten, Anker; neigt das Skelett für die Kursive |
 | Buchstaben und Ziffern, Display | `sources/display/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen auf dem 20er-Raster der Wortmarke |
 | Buchstaben und Ziffern, Text | `sources/text/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen (Superellipsen-Bögen, weiche Enden) |
-| Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py`, `sources/cursive/uebernahme.py` | Neigung des Skeletts, Übernahme-Liste für alles andere |
+| Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py` | Neigung aller Glyphen von Moritz Beat: geneigtes Skelett, wo das Rezept es verträgt, sonst geneigter Umriss |
 | Satzzeichen, Symbole, Pfeile | `sources/baukasten/zeichen.py` | gemeinsamer Bauplan; jede Familie zeichnet mit eigenem Stift, eigener Punktform, eigenen Maßen |
 | Akzente und Akzentbuchstaben | `sources/baukasten/akzente.py` | kombinierende Zeichen mit Ankern; Akzentbuchstaben als Komponenten |
 | Abgeleitete Zeichen | `sources/baukasten/familie.py` | Tabellen- und Mediävalziffern, Hoch-/Tiefstellungen, Brüche, Versal-Satzzeichen |
@@ -42,14 +42,14 @@ Die UFO-Master in `sources/*/masters` und die Dateien `features.fea` werden bei 
 - **A–Z, a–z, 0–9 und Sonderbuchstaben** (ß, ẞ, Æ, Œ, Ø, Ð, Þ, ŋ, ð, þ, ſ, ĸ, ƒ, &, ?): je ein Rezept in `display/formen.py` bzw. `text/formen.py`. Die Rezepte nennen nur Maße des Schnitts (Versalhöhe, x-Höhe, Stiftstärke, Radien, Breiten) und Punkte des Skeletts.
 - **Akzentbuchstaben**: Komponenten aus Grundbuchstabe und Akzent. Welcher Buchstabe aus welchen Teilen besteht, stammt aus den Unicode-Daten der Python-Standardbibliothek (`unicodedata.decomposition`), nicht aus einer Schrift. Die Lage der Akzente ergibt sich aus selbst gesetzten Ankern.
 - **Satzzeichen, Rechenzeichen, Währung, Pfeile, Oberflächen-Symbole**: Rezepte in `baukasten/zeichen.py`. Währungs- und Kreiszeichen setzen sich aus den eigenen Buchstaben der jeweiligen Familie zusammen (zum Beispiel $ aus S und zwei Strichen, @ aus Ring und kleinem a).
-- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Beat mit um 10 Grad geneigtem Skelett (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Beat; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
+- **Kursive**: Jede Glyphe ist die entsprechende Glyphe von Moritz Beat, um 10 Grad geneigt (`cursive/bau.py`). Wo das Rezept es verträgt, wird das Skelett geneigt und dann ausgezogen; bei 28 Zeichen (Klammern, Pfeile, <, >, ×, @, ©, ®, ª, º, %, ‰, ™, № und einige Symbole; Liste in `docs/ZEICHEN.md`) wird der fertige Umriss von Moritz Beat geneigt. `scripts/check.py` vergleicht Dickten und Höhen in den fertigen Fonts.
 - **.notdef**: eigenes Kästchen mit Diagonale (`baukasten/zeichen.py`).
 
 ### Was keine Schriftdaten sind
 
 - **Glyphennamen**: Die Zuordnung Codepunkt → Name nach der Adobe Glyph List kommt aus `fontTools.agl`. Das ist eine Namensliste, keine Form.
 - **Unicode-Zerlegung**: siehe oben, aus `unicodedata`.
-- **Hinting**: ttfautohint berechnet die Anweisungen aus den eigenen Umrissen; es wird kein Hinting einer anderen Schrift übernommen.
+- **Hinting**: ttfautohint (TTF) und otfautohint (OTF) berechnen die Angaben aus den eigenen Umrissen; es wird kein Hinting einer anderen Schrift übernommen.
 - **Magisk-Installationsskript**: selbst geschrieben, ruft nur die von Magisk bereitgestellte Funktion `install_module` auf.
 
 ## Werkzeuge
@@ -68,6 +68,7 @@ Alle Werkzeuge sind Open Source und liefern keine Buchstabenformen. Die Versione
 | booleanOperations | 0.10.0 | Abhängigkeit von fontmake, im Bau nicht benutzt |
 | brotli | 1.2.1 | WOFF2-Kompression |
 | ttfautohint (ttfautohint-py) | 0.6.1 | Hinting der statischen TTF |
+| AFDKO (afdko), daraus `otfautohint` | 5.0.1 | Hinting der statischen OTF |
 | uharfbuzz | 0.57.0 | Textsatz für die Vorschauen (Kerning, Features) |
 | resvg (resvg_py) | 0.5.0 | PNG-Fassungen der Vorschau-Blätter |
 | fontbakery | 1.1.0 | Prüfung, Profil „universal“ |
@@ -79,7 +80,7 @@ Die Schriften wurden im Dezember 2026 im Auftrag von Moritz von Claude (Anthropi
 
 ## Namensgleichheiten
 
-Die Text-Schrift hieß bis zum 13.12.2026 „Moritz Sans“. Weil es bereits eine Grotesk dieses Namens gibt (Moritz Zimmer, 2015–2016), hat Moritz sie am 14.12.2026 in „Moritz Beat“ umbenannt; die Kursive heißt entsprechend „Moritz Beat-Cursive“. An den Formen hat sich dabei nichts geändert. Die Schrift von Moritz Zimmer wurde nie geöffnet oder angesehen.
+Die Text-Schrift hieß bis zum 13.12.2026 „Moritz Sans“. Weil es bereits eine Grotesk dieses Namens gibt (Moritz Zimmer, 2015–2016), hat Moritz sie am 14.12.2026 in „Moritz Beat“ umbenannt; die Kursive hieß zunächst „Moritz Beat-Cursive“ und heißt seit dem 14.12.2026 „Moritz Beat Italic“, weil „Italic“ der Stilname ist, den Betriebssysteme und Programme kennen. An den Formen hat sich durch die Umbenennungen nichts geändert. Die Schrift von Moritz Zimmer wurde nie geöffnet oder angesehen.
 
 Websuche am 13. und 14.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien oder Schriftbilder geöffnet):
 
@@ -87,7 +88,7 @@ Websuche am 13. und 14.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien 
 |---|---|
 | Moritz Pulse | keine Schrift dieses Namens gefunden |
 | Moritz Beat | keine Schrift dieses Namens gefunden |
-| Moritz Beat-Cursive | keine Schrift dieses Namens gefunden |
+| Moritz Beat-Cursive (früherer Name der Kursiven) | keine Schrift dieses Namens gefunden |
 | Moritz | eine Schrift namens „Moritz“ bei Solotype (Dan X. Solo) |
 | Pulse | mehrere Schriften: „Pulse“ und „Pulse Rounded“ (Cappello Designs), „Pulse JP“ (jpFonts), eine „Pulse“ bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface“ (HipFonts), „PulseDemo“ |
 | Beat | mehrere Schriften: „Beat“ (MADType), „EF Beat“ (Elsner+Flake), „Square Beat“ (Hanoded) |

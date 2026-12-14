@@ -71,8 +71,9 @@ def quellen(art):
         for w, gl in zip(formen.MASTER[1:], glyphen[1:]):
             if name not in gl or gl[name].struktur() != s0:
                 raise SystemExit("Master nicht kompatibel: %s %s bei Gewicht %s" % (art, name, w))
-    soll = bau.soll(formen.MASTER) if hasattr(bau, "soll") else None
-    gruppen, kern, werte, vertreter = familie.kerning_berechnen(formen, glyphen, params, soll)
+    # Die Kursive übernimmt das Kerning der aufrechten Schrift (siehe cursive/bau.py)
+    kf, kg, kp = bau.kerning_von() if hasattr(bau, "kerning_von") else (formen, glyphen, params)
+    gruppen, kern, werte, vertreter = familie.kerning_berechnen(kf, kg, kp)
     fea = features.erzeuge(glyphen[0], zeitmarke=info["zeitmarke"])
     with open(os.path.join(ziel, "features.fea"), "w") as f:
         f.write(fea)
@@ -147,7 +148,7 @@ def baue_fonts(art, ds):
     # (Akzentbuchstaben als volle Umrisse) und die TTF fast doppelt so groß
     t = time.time()
     fontmake(["-m", ds_bau, "-o", "otf", "-i", "--output-dir", os.path.join(aus, "otf"),
-              "--no-production-names", "--overlaps-backend", "pathops"])
+              "--no-production-names", "--overlaps-backend", "pathops", "--optimize-cff", "0"])
     log("%s: statische OTF gebaut (%.0f s)" % (art, time.time() - t))
     return aus
 

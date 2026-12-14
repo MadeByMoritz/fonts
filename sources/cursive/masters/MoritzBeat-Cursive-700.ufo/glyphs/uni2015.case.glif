@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<glyph name="uni2015.case" format="2">
-  <advance width="880"/>
-  <outline>
-    <component base="uni2015" yOffset="90"/>
-  </outline>
-</glyph>

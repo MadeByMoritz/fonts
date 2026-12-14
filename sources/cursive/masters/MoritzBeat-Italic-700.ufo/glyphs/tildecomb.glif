@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildecomb" format="2">
+  <unicode hex="0303"/>
+  <anchor x="46" y="520" name="_top"/>
+  <anchor x="83" y="728" name="top"/>
+  <outline>
+    <contour>
+      <point x="-105" y="643" type="curve"/>
+      <point x="-94" y="661"/>
+      <point x="-68" y="680"/>
+      <point x="-33" y="680" type="curve" smooth="yes"/>
+      <point x="33" y="680"/>
+      <point x="113" y="582"/>
+      <point x="179" y="582" type="curve" smooth="yes"/>
+      <point x="255" y="582"/>
+      <point x="323" y="625"/>
+      <point x="344" y="697" type="curve"/>
+      <point x="346" y="707"/>
+      <point x="340" y="715"/>
+      <point x="331" y="715" type="curve" smooth="yes"/>
+      <point x="272" y="715" type="line" smooth="yes"/>
+      <point x="262" y="715"/>
+      <point x="253" y="710"/>
+      <point x="250" y="704" type="curve" smooth="yes"/>
+      <point x="240" y="686"/>
+      <point x="213" y="667"/>
+      <point x="179" y="667" type="curve" smooth="yes"/>
+      <point x="113" y="667"/>
+      <point x="33" y="765"/>
+      <point x="-33" y="765" type="curve" smooth="yes"/>
+      <point x="-110" y="765"/>
+      <point x="-177" y="722"/>
+      <point x="-198" y="649" type="curve"/>
+      <point x="-200" y="640"/>
+      <point x="-194" y="632"/>
+      <point x="-185" y="632" type="curve" smooth="yes"/>
+      <point x="-126" y="632" type="line" smooth="yes"/>
+      <point x="-116" y="632"/>
+      <point x="-107" y="637"/>
+    </contour>
+  </outline>
+</glyph>

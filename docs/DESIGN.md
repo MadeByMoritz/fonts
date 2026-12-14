@@ -4,7 +4,7 @@ Entwurfsentscheidungen, Maße und Abweichungen vom Auftrag. Alle Zahlen in Einhe
 
 ## Gemeinsame Metriken
 
-| Maß | Moritz Pulse | Moritz Beat | Moritz Beat-Cursive |
+| Maß | Moritz Pulse | Moritz Beat | Moritz Beat Italic |
 |---|---:|---:|---:|
 | Versalhöhe | 700 | 700 | 700 |
 | x-Höhe | 525 | 520 | 520 |
@@ -87,17 +87,19 @@ Entscheidungen:
 - S, s und $: Das Rückgrat verlässt jede Wende in einer Kurve, deren Krümmung gleichmäßig auf null abnimmt, und läuft als Gerade durch die Mitte. Die Gerade ist 5 Grad steiler als die flachste Lösung ohne Gerade (Neigung der Mitte im Versal-S: 14 Grad im ExtraLight, 18,5 Grad im Bold). Jede Hälfte hat nur eine Krümmungsrichtung; die Mitte ist in den fetten Schnitten bis 5 % kräftiger ausgezogen, weil der Stift quer schmaler ist.
 - Die 0 ist deutlich schmaler als das O (Dickte der Null 641, des O 796 im Regular; Tabellenziffern 632); die durchgestrichene Null kommt über `zero`.
 - Punkte sind leicht eckig gespannte Kreise, passend zum i-Punkt. Komma, Anführungszeichen und Apostroph sind schlichte, leicht schräge Striche: „ ‚ , ’ ” neigen sich wie /, “ und ‘ gespiegelt.
-- @: geschlossener Ring mit dem kleinen zweistöckigen a; das a ist auf 64 % verkleinert und hat fast die Strichstärke des Rings.
+- @: das kleine a der Familie (auf 64 % verkleinert); sein Stamm läuft unten nach rechts heraus, steigt rechts in den Bogen und zieht außen herum. Der Bogen bleibt rechts unten offen. Bis zum 14.12.2026 war das @ ein geschlossener Ring mit eingestelltem a; Moritz wollte ein richtiges At-Zeichen.
 - ™: T und M auf 40 % verkleinert, darunter ein Unterstrich. ª, º und № tragen denselben Unterstrich.
 
-## Moritz Beat-Cursive
+## Moritz Beat Italic (Kursive)
 
-- Neigung 10 Grad. Geneigt wird das Skelett um die halbe x-Höhe; der Stift zieht danach aus. Die Strichstärken in den Rundungen bleiben dadurch gleichmäßig.
-- Die Kursive ist Moritz Beat eins zu eins, nur geneigt: dieselben Rezepte für alle Buchstaben und Ziffern, keine eigenen kursiven Formen. So entschieden von Moritz am 14.12.2026, nachdem die erste Fassung (einstöckiges a, Ein- und Ausläufe an den Stämmen) neben Moritz Beat zu verschieden aussah.
-- Die Ziffern haben exakt dieselben Dickten wie in Moritz Beat; Tabellen bleiben beim Wechsel zwischen aufrecht und kursiv stehen.
-- Laufweite: Vor- und Nachbreiten und damit alle Dickten sind dieselben wie in Moritz Beat. Das Kerning wird aus den geneigten Umrissen mit den Sollwerten von Moritz Beat berechnet.
-- Geneigt neu ausgezogen sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Beat (`sources/cursive/uebernahme.py`).
-- Die Akzente sind die aufrechten Akzente von Moritz Beat; ihre Lage folgt den geneigten Ankern der kursiven Grundbuchstaben.
+- Die Kursive ist Moritz Beat eins zu eins, nur um 10 Grad geneigt: jede Glyphe, auch Satzzeichen, Symbole, Währung, Pfeile und Akzente. Keine eigenen kursiven Formen. So entschieden von Moritz am 14.12.2026, nachdem die erste Fassung (einstöckiges a, Ein- und Ausläufe an den Stämmen) neben Moritz Beat zu verschieden aussah.
+- Geneigt wird um die halbe x-Höhe. Zwei Wege führen zum selben Ort (`sources/cursive/bau.py`):
+  - Skelett geneigt: Die Mittellinie der Striche wird geneigt, dann zieht der Stift aus. Die Strichstärken in den Rundungen bleiben gleichmäßig. Das gilt für alle Buchstaben und Ziffern und die meisten übrigen Zeichen.
+  - Umriss geneigt: Der fertige Umriss von Moritz Beat wird geneigt. Das gilt für 28 Zeichen (Klammern, Pfeile, <, >, ×, @, ©, ®, ª, º, %, ‰, ™, № und einige Symbole; Liste in `docs/ZEICHEN.md`), deren Rezepte spiegeln, drehen oder verkleinerte Buchstaben einsetzen. Hier werden schräge Striche und Bögen auf einer Seite bis rund 9 % kräftiger, auf der anderen ebenso viel dünner.
+  - Welcher Weg gilt, entscheidet der Bau: Das geneigte Skelett gilt nur, wenn sein Umriss in allen drei Mastern höchstens 11 % der Stammstärke vom geneigten Umriss entfernt liegt und Ober- und Unterkante auf 2,5 Einheiten stimmen.
+- Dickten, Vor- und Nachbreiten und Anker sind dieselben wie in Moritz Beat. Geneigte Stämme sind waagerecht gemessen rund 1 % breiter; der Umriss wird in die Dickte von Moritz Beat eingemittet.
+- Das Kerning ist das von Moritz Beat: Eine Neigung lässt die waagerechten Abstände zweier Zeichen in jeder Höhe gleich.
+- Namen: Die Kursive ist der Stil „Italic“ der Familie Moritz Beat („Moritz Beat Italic“, „Moritz Beat Bold Italic“, Dateien `MoritzBeat-Italic`, `MoritzBeat-BoldItalic` …). Der Stilname steht in `sources/config.py` (`CURSIVE_STIL`).
 
 ## Zurichtung und Kerning
 
@@ -134,12 +136,12 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 
 - **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
 - **Mediävalziffern** gibt es nach Rücksprache in allen drei Schriften, nicht nur in der Display.
-- **Kursive ohne eigene Formen**: Der Auftrag verlangt eine Kursive mit eigenen Formen. Auf Wunsch von Moritz (14.12.2026) ist Moritz Beat-Cursive stattdessen Moritz Beat eins zu eins, nur geneigt. Geneigt wird weiterhin das Skelett und nicht der fertige Umriss, damit die Strichstärken in den Rundungen gleichmäßig bleiben.
+- **Kursive ohne eigene Formen, alles geneigt**: Der Auftrag verlangt eine Kursive mit eigenen Formen, in der nur Buchstaben und Ziffern neu gezeichnet sind und alles andere unverändert aus der Text-Schrift stammt. Auf Wunsch von Moritz (14.12.2026) ist die Kursive stattdessen Moritz Beat eins zu eins, nur geneigt, und zwar in jeder Glyphe.
 - **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
 - **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
-- **Zusätzliche Formate**: OTF (CFF) für alle statischen Schnitte und `css/fonts-eingebettet.css`, auf Wunsch von Moritz (14.12.2026). Die OTF haben Ausrichtungszonen und Standardstämme, aber keine Stamm-Hints je Glyphe; dafür wäre ein weiteres Werkzeug nötig.
-- **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Beat-Cursive“ (mit Gewicht „Moritz Beat-Cursive Bold“). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic“ bzw. „Bold Italic“ (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive“, „Bold Cursive“, „Light Cursive“ und so weiter.
+- **Zusätzliche Formate**: OTF (CFF) für alle statischen Schnitte und `css/fonts-eingebettet.css`, auf Wunsch von Moritz (14.12.2026). Die OTF sind mit otfautohint (AFDKO) gehintet.
+- **Namen der Kursiven**: Der Auftrag nennt „Moritz Beat-Cursive“. Moritz hat am 14.12.2026 entschieden, den üblichen Stilnamen „Italic“ zu nehmen: Die Kursive ist „Moritz Beat Italic“, mit Gewicht „Moritz Beat Bold Italic“. Programme erkennen die Stilverknüpfung damit ohne Sonderbehandlung.
 - **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/release.py` (Pakete einer Veröffentlichung), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
 - **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters; derselbe Text liegt als `MOL1.0.txt` bei (von Moritz geliefert).
 - **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).

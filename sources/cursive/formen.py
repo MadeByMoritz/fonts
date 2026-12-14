@@ -1,11 +1,7 @@
 # Author: Moritz
-# Moritz Beat-Cursive: die kursive Begleitschrift zu Moritz Beat.
+# Moritz Beat Italic: die Kursive, der kursive Stil von Moritz Beat.
 # Die Kursive ist Moritz Beat eins zu eins, nur geneigt: dieselben Rezepte, dieselben
-# Vor- und Nachbreiten, dieselben Dickten. Geneigt wird das Skelett, erst danach zieht
-# der Stift aus – so bleiben die Strichstärken in den Rundungen gleichmäßig, anders als
-# bei einem nachträglich schräggestellten Umriss.
-# Neu gezeichnet (geneigt) werden nur Buchstaben und Ziffern; alles andere wird
-# unverändert aus Moritz Beat übernommen (siehe uebernahme.py).
+# Vor- und Nachbreiten, dieselben Dickten. Geneigt wird jede Glyphe; wie, steht in bau.py.
 import math
 
 from baukasten.rezept import Rezepte

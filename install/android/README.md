@@ -17,7 +17,7 @@ Was das Modul ersetzt:
 | `Roboto-Regular.ttf` | Moritz Beat, variabel (Achse `wght`) – ab Android 12 die eine Roboto-Datei für alle Gewichte |
 | `RobotoStatic-Regular.ttf` | Moritz Beat Regular |
 | `Roboto-Thin.ttf`, `Roboto-Light.ttf`, `Roboto-Medium.ttf`, `Roboto-Bold.ttf`, `Roboto-Black.ttf` | Moritz Beat ExtraLight, Light, Medium, Bold, Bold (ältere Android-Versionen) |
-| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Beat-Cursive in den passenden Gewichten |
+| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Beat Italic in den passenden Gewichten |
 
 Bekannte Grenzen:
 

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Acircumflex" format="2">
+  <advance width="665"/>
+  <unicode hex="00C2"/>
+  <anchor x="287" y="0" name="bottom"/>
+  <anchor x="552" y="0" name="ogonek"/>
+  <anchor x="437" y="853" name="top"/>
+  <outline>
+    <component base="A"/>
+    <component base="uni0302.case" xOffset="333"/>
+  </outline>
+</glyph>

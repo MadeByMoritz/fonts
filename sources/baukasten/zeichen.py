@@ -178,6 +178,8 @@ def _bar(P):
 # --------------------------------------------------------------- At-Zeichen und Trademark
 @z("at")
 def _at(P, R_familie=None):
+    """At-Zeichen: das kleine a der Familie; sein Stamm läuft unten nach rechts heraus, steigt
+    rechts in den Bogen und zieht außen herum bis unter den Fuß. Der Bogen bleibt rechts unten offen."""
     g = G(P)
     w = P.gewicht
     fr = interp(w, {200: 0.95, 400: 0.74, 700: 0.60, 900: 0.52})
@@ -186,15 +188,28 @@ def _at(P, R_familie=None):
     yb = -140.0 * P.m
     k = 0.575 if P.familie == "text" else KREIS
     r = D / 2.0
-    cy = yb + r
-    g.strich(Pfad(D - sr.hx, cy).bogen(r, yb + D - sr.hy, "v", k).bogen(sr.hx, cy, "h", k)
-             .bogen(r, yb + sr.hy, "v", k).bogen(D - sr.hx, cy, "h", k).schliesse(), sr)
-    # kleines a der Familie in der Mitte, Strichstärke an den Ring angeglichen
+    cx, cy = r, yb + r
+    # kleines a der Familie, Strichstärke an den Bogen angeglichen; etwas links der Mitte,
+    # damit rechts Platz für den Übergang bleibt
     m = interp(w, {200: 0.66, 400: 0.64, 700: 0.61, 900: 0.58})
     Pk = P.klein(m, fr * interp(w, {200: 0.97, 400: 0.92, 700: 0.84, 900: 0.80}))
     a = R_familie["a"](Pk)
     x0, x1 = a.koerper
-    g.einfuegen(a, r - (x0 + x1) / 2.0, cy - Pk.xh / 2.0)
+    ax = cx - (x0 + x1) / 2.0 - D * interp(w, {200: 0.035, 400: 0.04, 700: 0.05, 900: 0.055})
+    ay = cy - Pk.xh / 2.0 + D * 0.012
+    g.einfuegen(a, ax, ay)
+    # Skelett des Bogens: Ostpunkt, Nordpunkt, Westpunkt, Südpunkt
+    xe, yn, xw, ys = cx + r - sr.hx, cy + r - sr.hy, cx - r + sr.hx, cy - r + sr.hy
+    xs = ax + x1 - Pk.stift.hx                    # Mitte des a-Stamms
+    s0 = Pk.stift.hx / sr.hx
+    xu = xs + (xe - xs) * 0.52                    # tiefster Punkt des Übergangs
+    yu = ay - (ay - ys) * interp(w, {200: 0.40, 400: 0.38, 700: 0.34, 900: 0.32})
+    ende = interp(w, {200: 303, 400: 300, 700: 296, 900: 294})
+    # gerade bis zur Grundlinie des a (deckt den Stammfuß ohne Stufe), dann nach rechts heraus
+    p = Pfad(xs, ay + Pk.xh * 0.30, s=s0).v(ay, s=s0).bogen(xu, yu, "v", k).bogen(xe, cy, "h", k)
+    p.bogen(cx, yn, "v", k).bogen(xw, cy, "h", k).bogen(cx, ys, "v", k)
+    p.ell(cx, cy, xe - cx, cy - ys, 270, ende, k / KREIS)
+    g.strich(p, sr)
     return g.fertig(P.sg * 1.05, D, P.sg * 1.05)
 
 
