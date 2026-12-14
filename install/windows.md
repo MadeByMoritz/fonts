@@ -6,7 +6,7 @@ Stand: ungeprüft auf einem echten Windows-Rechner (siehe `docs/PRUEFUNG.md`). D
 
 1. Den Ordner `fonts/ttf` öffnen (statische Schnitte, mit Hinting für die Bildschirmdarstellung).
 2. Alle `.ttf`-Dateien markieren, Rechtsklick, „Für alle Benutzer installieren“. Ohne Administratorrechte genügt „Installieren“; die Schriften gelten dann nur für das eigene Konto.
-3. Programme neu starten. In der Schriftliste erscheinen „Moritz Pulse“ und „Moritz Beat“. Die Kursive liegt als kursiver Stil in „Moritz Beat“ (Schaltfläche „Kursiv“ oder Strg+K/Strg+I), ihr voller Name ist „Moritz Beat Italic“.
+3. Programme neu starten. In der Schriftliste erscheinen „Moritz Pulse“, „Moritz Beat“ und „Moritz Code“ (für Terminal und Editor). Die Kursive liegt als kursiver Stil in „Moritz Beat“ (Schaltfläche „Kursiv“ oder Strg+K/Strg+I), ihr voller Name ist „Moritz Beat Italic“.
 
 Die variablen Fonts aus `fonts/variable` lassen sich ebenfalls installieren (Windows 10 ab Version 1709). Bitte entweder die statischen oder die variablen Dateien einer Familie installieren, nicht beide zugleich; sonst zeigt Windows doppelte Einträge.
 

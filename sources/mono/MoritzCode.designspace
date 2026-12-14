@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="400">
+      <labels>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/MoritzCode-200.ufo" name="Moritz Code Master 200" familyname="Moritz Code" stylename="Master 200">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzCode-400.ufo" name="Moritz Code Master 400" familyname="Moritz Code" stylename="Master 400">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzCode-700.ufo" name="Moritz Code Master 700" familyname="Moritz Code" stylename="Master 700">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Moritz Code ExtraLight" familyname="Moritz Code" stylename="ExtraLight" filename="instances/MoritzCode-ExtraLight.ufo" postscriptfontname="MoritzCode-ExtraLight" stylemapfamilyname="Moritz Code ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="Moritz Code Light" familyname="Moritz Code" stylename="Light" filename="instances/MoritzCode-Light.ufo" postscriptfontname="MoritzCode-Light" stylemapfamilyname="Moritz Code Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="Moritz Code Regular" familyname="Moritz Code" stylename="Regular" filename="instances/MoritzCode-Regular.ufo" postscriptfontname="MoritzCode-Regular" stylemapfamilyname="Moritz Code" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Code Medium" familyname="Moritz Code" stylename="Medium" filename="instances/MoritzCode-Medium.ufo" postscriptfontname="MoritzCode-Medium" stylemapfamilyname="Moritz Code Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Moritz Code SemiBold" familyname="Moritz Code" stylename="SemiBold" filename="instances/MoritzCode-SemiBold.ufo" postscriptfontname="MoritzCode-SemiBold" stylemapfamilyname="Moritz Code SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="Moritz Code Bold" familyname="Moritz Code" stylename="Bold" filename="instances/MoritzCode-Bold.ufo" postscriptfontname="MoritzCode-Bold" stylemapfamilyname="Moritz Code" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

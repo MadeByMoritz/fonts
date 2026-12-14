@@ -35,7 +35,7 @@
     <key>openTypeNameManufacturer</key>
     <string>Made by Moritz</string>
     <key>openTypeNameVersion</key>
-    <string>Version 1.000</string>
+    <string>Version 1.200</string>
     <key>openTypeOS2Selection</key>
     <array>
       <integer>7</integer>
@@ -97,7 +97,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>0</integer>
+    <integer>200</integer>
     <key>xHeight</key>
     <integer>520</integer>
   </dict>

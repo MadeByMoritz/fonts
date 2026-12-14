@@ -1,6 +1,6 @@
 # Herkunft (Clean-Room-Nachweis)
 
-Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat und Moritz Beat Italic entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
+Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat, Moritz Beat Italic und Moritz Code entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
 
 ## Erklärung
 
@@ -28,6 +28,7 @@ Quelle der Wahrheit ist Code. Jede Form ist als Skelett aus Geraden und Bögen b
 | Buchstaben und Ziffern, Display | `sources/display/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen auf dem 20er-Raster der Wortmarke |
 | Buchstaben und Ziffern, Text | `sources/text/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen (Superellipsen-Bögen, weiche Enden) |
 | Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py` | Neigung aller Glyphen von Moritz Beat: geneigtes Skelett, wo das Rezept es verträgt, sonst geneigter Umriss |
+| Moritz Code | `sources/mono/formen.py`, `sources/mono/bau.py` | Einpassen aller Glyphen von Moritz Beat in eine Zelle, eigene Formen für i, j, l, I, 1, r, f, t |
 | Satzzeichen, Symbole, Pfeile | `sources/baukasten/zeichen.py` | gemeinsamer Bauplan; jede Familie zeichnet mit eigenem Stift, eigener Punktform, eigenen Maßen |
 | Akzente und Akzentbuchstaben | `sources/baukasten/akzente.py` | kombinierende Zeichen mit Ankern; Akzentbuchstaben als Komponenten |
 | Abgeleitete Zeichen | `sources/baukasten/familie.py` | Tabellen- und Mediävalziffern, Hoch-/Tiefstellungen, Brüche, Versal-Satzzeichen |
@@ -43,6 +44,7 @@ Die UFO-Master in `sources/*/masters` und die Dateien `features.fea` werden bei 
 - **Akzentbuchstaben**: Komponenten aus Grundbuchstabe und Akzent. Welcher Buchstabe aus welchen Teilen besteht, stammt aus den Unicode-Daten der Python-Standardbibliothek (`unicodedata.decomposition`), nicht aus einer Schrift. Die Lage der Akzente ergibt sich aus selbst gesetzten Ankern.
 - **Satzzeichen, Rechenzeichen, Währung, Pfeile, Oberflächen-Symbole**: Rezepte in `baukasten/zeichen.py`. Währungs- und Kreiszeichen setzen sich aus den eigenen Buchstaben der jeweiligen Familie zusammen (zum Beispiel $ aus S und zwei Strichen, @ aus Ring und kleinem a).
 - **Kursive**: Jede Glyphe ist die entsprechende Glyphe von Moritz Beat, um 10 Grad geneigt (`cursive/bau.py`). Wo das Rezept es verträgt, wird das Skelett geneigt und dann ausgezogen; bei 28 Zeichen (Klammern, Pfeile, <, >, ×, @, ©, ®, ª, º, %, ‰, ™, № und einige Symbole; Liste in `docs/ZEICHEN.md`) wird der fertige Umriss von Moritz Beat geneigt. `scripts/check.py` vergleicht Dickten und Höhen in den fertigen Fonts.
+- **Moritz Code**: Jede Glyphe entsteht aus dem Rezept von Moritz Beat, waagerecht in die Zelle von 600 Einheiten eingepasst (`mono/bau.py`); acht Zeichen haben ein eigenes Rezept (`mono/formen.py`). Es wurde keine dicktengleiche Schrift als Vorlage geöffnet, vermessen oder angesehen; Zellbreite, Füße und Fahnen sind eigene Festlegungen.
 - **.notdef**: eigenes Kästchen mit Diagonale (`baukasten/zeichen.py`).
 
 ### Was keine Schriftdaten sind
@@ -89,6 +91,7 @@ Websuche am 13. und 14.12.2026 (nur Trefferlisten gelesen, keine Schriftdateien 
 | Moritz Pulse | keine Schrift dieses Namens gefunden |
 | Moritz Beat | keine Schrift dieses Namens gefunden |
 | Moritz Beat-Cursive (früherer Name der Kursiven) | keine Schrift dieses Namens gefunden |
+| Moritz Code | nicht gesucht (Name von Moritz am 14.12.2026 festgelegt; eine Websuche nach diesem Namen hat nicht stattgefunden) |
 | Moritz | eine Schrift namens „Moritz“ bei Solotype (Dan X. Solo) |
 | Pulse | mehrere Schriften: „Pulse“ und „Pulse Rounded“ (Cappello Designs), „Pulse JP“ (jpFonts), eine „Pulse“ bei TypeType, eine bei YouWorkForThem, „Pulse – Bold Racing Typeface“ (HipFonts), „PulseDemo“ |
 | Beat | mehrere Schriften: „Beat“ (MADType), „EF Beat“ (Elsner+Flake), „Square Beat“ (Hanoded) |

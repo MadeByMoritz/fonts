@@ -14,10 +14,11 @@ Was das Modul ersetzt:
 
 | Datei in `/system/fonts` | Inhalt |
 |---|---|
-| `Roboto-Regular.ttf` | Moritz Beat, variabel (Achse `wght`) – ab Android 12 die eine Roboto-Datei für alle Gewichte |
-| `RobotoStatic-Regular.ttf` | Moritz Beat Regular |
-| `Roboto-Thin.ttf`, `Roboto-Light.ttf`, `Roboto-Medium.ttf`, `Roboto-Bold.ttf`, `Roboto-Black.ttf` | Moritz Beat ExtraLight, Light, Medium, Bold, Bold (ältere Android-Versionen) |
-| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Beat Italic in den passenden Gewichten |
+| `Roboto-Regular.ttf` | Moritz Beat, variabel (Achse `wght`) – ab Android 12 die eine Roboto-Datei für alle Gewichte. Das normale Gewicht (400) zeigt Light, das voreingestellte Gewicht von Moritz Beat; 700 bleibt Bold |
+| `RobotoStatic-Regular.ttf` | Moritz Beat Light – das voreingestellte Gewicht |
+| `Roboto-Thin.ttf`, `Roboto-Light.ttf`, `Roboto-Medium.ttf`, `Roboto-Bold.ttf`, `Roboto-Black.ttf` | Moritz Beat ExtraLight, ExtraLight, Regular, Bold, Bold – jeweils eine Stufe leichter, weil Light das voreingestellte Gewicht ist (ältere Android-Versionen) |
+| `Roboto-Italic.ttf`, `Roboto-LightItalic.ttf`, `Roboto-MediumItalic.ttf`, `Roboto-BoldItalic.ttf`, `Roboto-ThinItalic.ttf`, `Roboto-BlackItalic.ttf` | Moritz Beat Italic, ebenso eine Stufe leichter |
+| `DroidSansMono.ttf` | Moritz Code Regular – die dicktengleiche Systemschrift |
 
 Bekannte Grenzen:
 

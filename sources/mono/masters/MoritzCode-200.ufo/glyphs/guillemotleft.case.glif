@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="guillemotleft.case" format="2">
+  <advance width="600"/>
+  <outline>
+    <contour>
+      <point x="265" y="513" type="curve"/>
+      <point x="123" y="345" type="line"/>
+      <point x="265" y="177" type="line"/>
+      <point x="266" y="175"/>
+      <point x="270" y="173"/>
+      <point x="272" y="173" type="curve" smooth="yes"/>
+      <point x="304" y="173" type="line" smooth="yes"/>
+      <point x="307" y="173"/>
+      <point x="307" y="175"/>
+      <point x="306" y="177" type="curve"/>
+      <point x="164" y="345" type="line"/>
+      <point x="306" y="513" type="line"/>
+      <point x="307" y="515"/>
+      <point x="307" y="516"/>
+      <point x="304" y="516" type="curve" smooth="yes"/>
+      <point x="272" y="516" type="line" smooth="yes"/>
+      <point x="270" y="516"/>
+      <point x="266" y="515"/>
+    </contour>
+    <contour>
+      <point x="435" y="513" type="curve"/>
+      <point x="293" y="345" type="line"/>
+      <point x="435" y="177" type="line"/>
+      <point x="436" y="175"/>
+      <point x="440" y="173"/>
+      <point x="442" y="173" type="curve" smooth="yes"/>
+      <point x="474" y="173" type="line" smooth="yes"/>
+      <point x="477" y="173"/>
+      <point x="477" y="175"/>
+      <point x="476" y="177" type="curve"/>
+      <point x="334" y="345" type="line"/>
+      <point x="476" y="513" type="line"/>
+      <point x="477" y="515"/>
+      <point x="477" y="516"/>
+      <point x="474" y="516" type="curve" smooth="yes"/>
+      <point x="442" y="516" type="line" smooth="yes"/>
+      <point x="440" y="516"/>
+      <point x="436" y="515"/>
+    </contour>
+  </outline>
+</glyph>

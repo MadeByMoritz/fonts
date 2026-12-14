@@ -407,7 +407,6 @@
       <string>Nacute</string>
       <string>uni0145</string>
       <string>Ncaron</string>
-      <string>Eng</string>
       <string>Racute</string>
       <string>uni0156</string>
       <string>Rcaron</string>
@@ -522,7 +521,6 @@
       <string>aacute</string>
       <string>adieresis</string>
       <string>aring</string>
-      <string>ae</string>
       <string>amacron</string>
       <string>abreve</string>
       <string>aogonek</string>
@@ -638,7 +636,6 @@
       <string>r</string>
       <string>dotlessi</string>
       <string>kgreenlandic</string>
-      <string>eng</string>
       <string>racute</string>
     </array>
     <key>public.kern2.n</key>

@@ -24,7 +24,7 @@ from fontTools.pens.boundsPen import BoundsPen                   # noqa: E402
 import config                                                    # noqa: E402
 from baukasten import zeichensatz, namen                         # noqa: E402
 
-ARTEN = ("display", "text", "cursive")
+ARTEN = ("display", "text", "cursive", "mono")
 TTF = os.path.join(WURZEL, "fonts", "ttf")
 VAR = os.path.join(WURZEL, "fonts", "variable")
 VF_DATEI = {art: namen.variabel_datei(config, art) for art in ARTEN}
@@ -235,12 +235,16 @@ def pruefe(bericht):
             fehler.append("%s: variabler Font ohne fvar/gvar" % art)
         else:
             achse = f["fvar"].axes[0]
-            soll = {"display": (200, 900), "text": (200, 700), "cursive": (200, 700)}[art]
+            soll = {"display": (200, 900)}.get(art, (200, 700))
             if (achse.axisTag, achse.minValue, achse.maxValue) != ("wght",) + soll:
                 fehler.append("%s: Achse %s %s–%s" % (art, achse.axisTag, achse.minValue, achse.maxValue))
             if len(f["fvar"].instances) != len(schn[art]):
                 fehler.append("%s: %d benannte Instanzen" % (art, len(f["fvar"].instances)))
-    bericht.punkt("Master punktkompatibel, variable Fonts mit Achse wght und allen benannten Instanzen", not fehler, fehler)
+            soll_std = importlib.import_module(art + ".formen")
+            soll_std = getattr(soll_std, "STANDARD", 400)
+            if achse.defaultValue != soll_std or f["OS/2"].usWeightClass != soll_std:
+                fehler.append("%s: Standardlage %s, usWeightClass %s statt %s" % (art, achse.defaultValue, f["OS/2"].usWeightClass, soll_std))
+    bericht.punkt("Master punktkompatibel, variable Fonts mit Achse wght, allen benannten Instanzen und der vorgesehenen Standardlage", not fehler, fehler)
 
     # 4. Vertikale Metriken identisch, Zeilenabstand 0, USE_TYPO_METRICS, Umrisse innerhalb
     fehler = []
@@ -300,14 +304,16 @@ def pruefe(bericht):
     for (art, stil), f in fonts.items():
         gsub = set(r.FeatureTag for r in f["GSUB"].table.FeatureList.FeatureRecord)
         gpos = set(r.FeatureTag for r in f["GPOS"].table.FeatureList.FeatureRecord)
-        fehlt = (soll_gsub - gsub) | ({"kern", "mark", "mkmk"} - gpos)
+        fehlt = (soll_gsub - gsub) | (({"mark", "mkmk"} if art == "mono" else {"kern", "mark", "mkmk"}) - gpos)
+        if art == "mono" and "kern" in gpos:
+            fehler.append("%s %s: Kerning in der dicktengleichen Schrift" % (art, stil))
         if art == "display" and "ss01" not in gsub:
             fehlt.add("ss01")
         if art != "display" and "ss01" in gsub:
             fehler.append("%s %s: ss01 gehört nur in die Display" % (art, stil))
         if fehlt:
             fehler.append("%s %s: Features fehlen: %s" % (art, stil, " ".join(sorted(fehlt))))
-    bericht.punkt("OpenType-Features vorhanden (kern, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display)",
+    bericht.punkt("OpenType-Features vorhanden (kern außer Monospace, mark, mkmk, ccmp, case, lnum/onum, pnum/tnum, zero, frac, sups, subs, ordn; ss01 nur Display)",
                   not fehler, fehler)
 
     # 6b. Features wirken: mit HarfBuzz gesetzt, Ergebnis geprüft
@@ -361,7 +367,7 @@ def pruefe(bericht):
             fehler.append("%s: Tabellenziffern sind nicht gleich breit" % wer)
         # Kerning: Paare, die in jeder der drei Schriften ausgeglichen sein müssen.
         # (AV gehört nicht dazu: Die Schrägen stehen schon über ihre Vor- und Nachbreiten eng.)
-        for paar in ("To", "T.", "r,"):
+        for paar in (() if art == "mono" else ("To", "T.", "r,")):
             _, pos = setze(pfad, paar)
             ohne = sum(f["hmtx"][cmap[ord(c)]][0] for c in paar)
             if sum(p_.x_advance for p_ in pos) >= ohne:
@@ -390,6 +396,32 @@ def pruefe(bericht):
             if inst.getBestCmap() != st.getBestCmap():
                 fehler.append("%s: Zeichenzuordnung weicht ab" % d["datei"])
     bericht.punkt("Variable Fonts ergeben an allen benannten Instanzen dieselben Dickten und Zuordnungen wie die statischen Schnitte",
+                  not fehler, fehler)
+
+    # 6c2. Monospace: eine Dickte für alles, Kennzeichen gesetzt
+    fehler = []
+    from mono import formen as monoformen
+    zelle = int(monoformen.DICKTE)
+    for (art, stil), f in fonts.items():
+        if art != "mono":
+            continue
+        breiten = set(b for b, _ in f["hmtx"].metrics.values())
+        if not breiten <= {0, zelle}:
+            fehler.append("mono %s: Dickten %s" % (stil, sorted(breiten)))
+        nullbreit = [g for g in f.getGlyphOrder() if f["hmtx"][g][0] == 0]
+        erlaubt = set(n for n in nullbreit if n == "uni200B" or "comb" in n or n.startswith(("uni03", "caron")))
+        if set(nullbreit) - erlaubt:
+            fehler.append("mono %s: Dickte null bei %s" % (stil, ", ".join(sorted(set(nullbreit) - erlaubt)[:8])))
+        if not f["post"].isFixedPitch:
+            fehler.append("mono %s: post.isFixedPitch nicht gesetzt" % stil)
+        if f["OS/2"].panose.bProportion != 9:
+            fehler.append("mono %s: Panose-Verhältnis %d statt 9" % (stil, f["OS/2"].panose.bProportion))
+        if f["hhea"].advanceWidthMax != zelle:
+            fehler.append("mono %s: größte Dickte %d" % (stil, f["hhea"].advanceWidthMax))
+    for (art, stil), f in fonts.items():
+        if art != "mono" and f["post"].isFixedPitch:
+            fehler.append("%s %s: fälschlich als dicktengleich gekennzeichnet" % (art, stil))
+    bericht.punkt("Monospace: jede Glyphe %d breit (kombinierende Akzente und U+200B: 0), als dicktengleich gekennzeichnet" % zelle,
                   not fehler, fehler)
 
     # 6d. Webfonts: jede WOFF2-Datei lässt sich lesen und entspricht ihrer TTF
@@ -457,10 +489,33 @@ def pruefe(bericht):
     bericht.punkt("OTF: zu jeder statischen TTF gibt es eine gehintete OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen",
                   not fehler, fehler)
 
+    # 6e2. Standard-Dateien: je Familie der voreingestellte Schnitt als Datei ohne Stilnamen
+    fehler = []
+    for art, stil in sorted(getattr(config, "STANDARD_SCHNITT", {}).items()):
+        stamm = "".join(c for c in namen.dateistamm(config, art) if c.isalnum())
+        ps = os.path.join(WURZEL, "fonts", "standard", stamm + ".ttf")
+        if not os.path.exists(ps):
+            fehler.append("%s.ttf fehlt" % stamm)
+            continue
+        s_, q = TTFont(ps), fonts[(art, stil)]
+        n = s_["name"]
+        if (n.getDebugName(1), n.getDebugName(2), n.getDebugName(4), n.getDebugName(6)) != (anzeigename(art), "Regular", anzeigename(art), stamm):
+            fehler.append("%s.ttf: Namen %s" % (stamm, [n.getDebugName(i) for i in (1, 2, 4, 6)]))
+        if n.getDebugName(16) or n.getDebugName(17):
+            fehler.append("%s.ttf: trägt noch einen Stilnamen" % stamm)
+        if s_.getGlyphOrder() != q.getGlyphOrder() or s_["hmtx"].metrics != q["hmtx"].metrics:
+            fehler.append("%s.ttf: Glyphen oder Dickten weichen von %s ab" % (stamm, stil))
+        elif any(s_["glyf"][g] != q["glyf"][g] for g in q.getGlyphOrder()):
+            fehler.append("%s.ttf: Umrisse weichen von %s ab" % (stamm, stil))
+        if s_["OS/2"].fsSelection & 0x21 or not s_["OS/2"].fsSelection & 0x40:
+            fehler.append("%s.ttf: Stil-Bits" % stamm)
+    bericht.punkt("Standard-Dateien: %s" % ", ".join(
+        "%s in %s" % (anzeigename(a), st_) for a, st_ in sorted(getattr(config, "STANDARD_SCHNITT", {}).items())), not fehler, fehler)
+
     # 6f. Dateigrößen: jede Font-Datei bleibt weit unter 64 MB
     fehler = []
     groessen = []
-    for unter in ("ttf", "otf", "variable", "webfonts"):
+    for unter in ("ttf", "otf", "variable", "webfonts", "standard"):
         ordner = os.path.join(WURZEL, "fonts", unter)
         for datei in sorted(os.listdir(ordner)) if os.path.isdir(ordner) else []:
             n = os.path.getsize(os.path.join(ordner, datei))
@@ -552,11 +607,11 @@ def zeichen_md(fonts, schn):
     z.append("")
     z.append("## Codepunkte je Familie und Schnitt")
     z.append("")
-    z.append("Spalten: P = %s, S = %s, C = %s; dahinter das Gewicht. `x` = vorhanden, `–` = fehlt."
-             % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME))
+    z.append("Spalten: P = %s, S = %s, C = %s, M = %s; dahinter das Gewicht. `x` = vorhanden, `–` = fehlt."
+             % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME))
     z.append("")
     spalten = []
-    for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C")):
+    for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C"), ("mono", "M")):
         for d in schn[art]:
             spalten.append((art, d["stil"], "%s%d" % (kz, d["gewicht"])))
     z.append("| Codepunkt | Zeichen | Glyphe | " + " | ".join(s[2] for s in spalten) + " |")
@@ -606,14 +661,16 @@ def fontbakery_gruppen():
     schn = schnitte()
     st = lambda art: [os.path.join(TTF, d["datei"] + ".ttf") for d in schn[art]]
     va = lambda art: [os.path.join(VAR, VF_DATEI[art] + ".ttf")]
-    D, T, C = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME
+    D, T, C, M = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME
     gruppen = [("%s, statisch" % D, st("display")), ("%s, variabel" % D, va("display"))]
     gruppen += [("%s mit %s, statisch" % (T, config.CURSIVE_STIL), sorted(st("text") + st("cursive")))]
     gruppen += [("%s mit %s, variabel" % (T, config.CURSIVE_STIL), va("text") + va("cursive"))]
+    gruppen += [("%s, statisch" % M, st("mono")), ("%s, variabel" % M, va("mono"))]
     # OTF: dieselben statischen Schnitte mit CFF-Umrissen
     otf = lambda art: [os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf") for d in schn[art]]
     gruppen.append(("%s, OTF" % D, otf("display")))
     gruppen.append(("%s mit %s, OTF" % (T, config.CURSIVE_STIL), sorted(otf("text") + otf("cursive"))))
+    gruppen.append(("%s, OTF" % M, otf("mono")))
     return gruppen
 
 
@@ -738,7 +795,7 @@ def pruefung_md(bericht):
     z.append("| Ordner | Dateien | zusammen | größte Datei |")
     z.append("|---|---:|---:|---|")
     kb = lambda n: ("%d KB" % round(n / 1024.0))
-    for unter in ("ttf", "otf", "variable", "webfonts"):
+    for unter in ("ttf", "otf", "variable", "webfonts", "standard"):
         teil = [(n, p) for n, p in getattr(bericht, "groessen", []) if p.startswith("fonts/%s/" % unter)]
         if teil:
             z.append("| `fonts/%s` | %d | %s | `%s` (%s) |" % (unter, len(teil), kb(sum(n for n, _ in teil)),

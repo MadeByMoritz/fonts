@@ -1,6 +1,73 @@
 {
  "funde": {
+  "ERROR": [
+   [
+    "opentype/monospace",
+    "MoritzCode-Bold.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-ExtraLight.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Light.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Medium.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Regular.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-SemiBold.otf",
+    "Failed with KeyError: 'glyf' ``` File \".venv/lib/python3.13/site-packages/fontbakery/checkrunner.py\", line 223, in _run_check subresults = list(subresults) File \".venv/lib/python3.13/site-packages/fontbakery/checks/opentype/monospace.py"
+   ]
+  ],
   "WARN": [
+   [
+    "alt_caron",
+    "MoritzCode-Bold.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode-ExtraLight.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode-Light.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode-Medium.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode-Regular.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode-SemiBold.ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
+   [
+    "alt_caron",
+    "MoritzCode[wght].ttf",
+    "dcaron is decomposed and therefore could not be checked. Please check manually."
+   ],
    [
     "contour_count",
     "MoritzBeat-Bold.ttf",
@@ -63,6 +130,36 @@
    ],
    [
     "contour_count",
+    "MoritzCode-Bold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzCode-ExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzCode-Light.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzCode-Medium.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzCode-Regular.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzCode-SemiBold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
     "MoritzPulse-Black.ttf",
     "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
    ],
@@ -74,6 +171,11 @@
    [
     "contour_count",
     "MoritzPulse-ExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzPulse-Medium.ttf",
     "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
    ],
    [
@@ -93,8 +195,78 @@
    ],
    [
     "mandatory_avar_table",
+    "MoritzCode[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "mandatory_avar_table",
     "MoritzPulse[wght].ttf",
     "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Code, OTF)",
+    "fonts/otf/MoritzCode-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Code, statisch)",
+    "fonts/ttf/MoritzCode-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Code, variabel)",
+    "fonts/variable/MoritzCode[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Pulse, OTF)",
+    "fonts/otf/MoritzPulse-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Pulse, statisch)",
+    "fonts/ttf/MoritzPulse-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/STAT/ital_axis",
+    "(Familie: Moritz Pulse, variabel)",
+    "fonts/variable/MoritzPulse[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Bold.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-ExtraLight.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Light.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Medium.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-Regular.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode-SemiBold.ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
+   ],
+   [
+    "opentype/monospace",
+    "MoritzCode[wght].ttf",
+    "The OpenType spec recommends at https://learn.microsoft.com/en-us/typography/opentype/spec/recom#hhea-table that hhea.numberOfHMetrics be set to 3 but this font has 519 instead. Please read https://github.com/fonttools/fonttools/issues/3014 to decide whether t"
    ],
    [
     "overlapping_path_segments",
@@ -104,7 +276,7 @@
    [
     "overlapping_path_segments",
     "MoritzBeat-Italic[wght].ttf",
-    "The following glyphs have overlapping path segments: * five (U+0035): B<<133.0,689.0>-<135.0,700.0>-<146.0,700.0>> has the same coordinates as a previous segment. * B (U+0042): B<<100.0,331.0>-<96.0,331.0>-<93.0,334.5>> has the same coordinates as a previous s"
+    "The following glyphs have overlapping path segments: * B (U+0042): B<<106.0,340.0>-<102.0,340.0>-<100.0,342.5>> has the same coordinates as a previous segment. * B (U+0042): B<<100.0,342.5>-<98.0,345.0>-<99.0,348.0>> has the same coordinates as a previous segm"
    ],
    [
     "overlapping_path_segments",
@@ -114,7 +286,12 @@
    [
     "overlapping_path_segments",
     "MoritzBeat[wght].ttf",
-    "The following glyphs have overlapping path segments: * five (U+0035): B<<58.0,689.0>-<58.0,694.0>-<61.5,697.0>> has the same coordinates as a previous segment. * five (U+0035): B<<61.5,697.0>-<65.0,700.0>-<69.0,700.0>> has the same coordinates as a previous se"
+    "The following glyphs have overlapping path segments: * two (U+0032): L<<31.0,56.0>--<116.0,56.0>> has the same coordinates as a previous segment. * four (U+0034): L<<8.0,199.0>--<84.0,199.0>> has the same coordinates as a previous segment. * five (U+0035): B<<"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzCode[wght].ttf",
+    "The following glyphs have overlapping path segments: * two (U+0032): L<<41.0,55.0>--<128.0,55.0>> has the same coordinates as a previous segment. * four (U+0034): L<<19.0,199.0>--<95.0,199.0>> has the same coordinates as a previous segment. * five (U+0035): B<"
    ],
    [
     "soft_hyphen",
@@ -248,6 +425,71 @@
    ],
    [
     "soft_hyphen",
+    "MoritzCode-Bold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Bold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-ExtraLight.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Light.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Light.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Medium.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Medium.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Regular.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-Regular.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-SemiBold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode-SemiBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzCode[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
     "MoritzPulse-Black.otf",
     "This font has a 'Soft Hyphen' character."
    ],
@@ -274,6 +516,16 @@
    [
     "soft_hyphen",
     "MoritzPulse-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Medium.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzPulse-Medium.ttf",
     "This font has a 'Soft Hyphen' character."
    ],
    [
@@ -353,6 +605,71 @@
    ],
    [
     "unreachable_glyphs",
+    "MoritzCode-Bold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Bold.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-ExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-ExtraLight.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Light.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Light.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Medium.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Medium.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Regular.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-Regular.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-SemiBold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode-SemiBold.ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzCode[wght].ttf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
     "MoritzPulse-Black.otf",
     "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
    ],
@@ -364,6 +681,11 @@
    [
     "unreachable_glyphs",
     "MoritzPulse-ExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzPulse-Medium.otf",
     "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
    ],
    [
@@ -375,9 +697,10 @@
  },
  "zusammenfassung": {
   "(not finished)": 0,
-  "INFO": 105,
-  "PASS": 2599,
-  "SKIP": 1284,
-  "WARN": 74
+  "ERROR": 6,
+  "INFO": 150,
+  "PASS": 3674,
+  "SKIP": 1846,
+  "WARN": 132
  }
 }

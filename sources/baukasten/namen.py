@@ -9,7 +9,7 @@ def _ohne_leer(s):
 
 def anzeigename(cfg, art):
     """Name der Schrift, wie er in sources/config.py steht."""
-    return {"display": cfg.DISPLAY_NAME, "text": cfg.TEXT_NAME, "cursive": cfg.CURSIVE_NAME}[art]
+    return {"display": cfg.DISPLAY_NAME, "text": cfg.TEXT_NAME, "cursive": cfg.CURSIVE_NAME, "mono": cfg.MONO_NAME}[art]
 
 
 def dateistamm(cfg, art):
@@ -27,10 +27,10 @@ def variabel_datei(cfg, art):
 
 def schnitte(cfg, art, instanzen):
     """Liefert je Instanz ein dict mit allen Namen.
-    art: 'display', 'text' oder 'cursive'. instanzen: Liste (Stilname, Gewicht)."""
+    art: 'display', 'text', 'cursive' oder 'mono'. instanzen: Liste (Stilname, Gewicht)."""
     out = []
     kursiv = art == "cursive"
-    fam = cfg.DISPLAY_NAME if art == "display" else cfg.TEXT_NAME
+    fam = {"display": cfg.DISPLAY_NAME, "mono": cfg.MONO_NAME}.get(art, cfg.TEXT_NAME)
     for stil, gew in instanzen:
         ribbi = stil in ("Regular", "Bold")
         d = dict(gewicht=gew, achsname=stil, kursiv=kursiv, fett=(stil == "Bold"))

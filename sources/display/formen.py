@@ -11,7 +11,7 @@ R = Rezepte()
 z = R.z
 
 MASTER = [200, 400, 700, 900]
-INSTANZEN = [("ExtraLight", 200), ("Regular", 400), ("Bold", 700), ("Black", 900)]
+INSTANZEN = [("ExtraLight", 200), ("Regular", 400), ("Medium", 500), ("Bold", 700), ("Black", 900)]
 
 
 class Param:

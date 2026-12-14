@@ -1,5 +1,19 @@
 # Änderungen
 
+## 1.200 – Moritz Code, Light als Voreinstellung, Standard-Dateien (2026-12-14)
+
+- Neu: **Standard-Dateien** in `fonts/standard`, je Familie eine einzelne TTF ohne Stilnamen: `MoritzBeat.ttf` (Light), `MoritzCode.ttf` (Light), `MoritzPulse.ttf` (Medium). Im Release liegen sie als einzelne Dateien neben den Paketen.
+- Neu: **Moritz Pulse Medium 500**, zwischen Regular und Bold interpoliert.
+- Neu: **Moritz Code**, die dicktengleiche Schrift für Code, Terminal, Kennungen und Tabellen. Sie baut auf Moritz Beat auf, ist aber dünner (Regular wie Moritz Beat Light) und technischer (eckiger gespannte Rundungen). Sechs Gewichte, variabel `wght` 200–700, als TTF, OTF und WOFF2. Jedes Zeichen ist 600 Einheiten breit; I, l, 1, i, j, r, f, t haben eigene Formen mit Fahne und Fuß; die Null ist immer durchgestrichen; kein Kerning.
+- **Light 300 ist das voreingestellte Gewicht von Moritz Beat.** Die sechs Schnitte bleiben unverändert. Neu ist: Der variable Font (auch der kursive) steht in seiner Standardlage auf Light und hat dafür einen Master bei 300; `css/fonts.css` setzt `--font-weight-text: 300`; das Android-Modul und die fontconfig-Datei liefern Light, wo das System das normale Gewicht anfordert.
+- Moritz Beat und Kursive: Bei z, Z, 2, 4 und 7 stehen die Balkenenden nicht mehr über die Schräge hinaus. Die Schräge endet an der Innenkante des Balkens und schließt mit seinem Ende ab.
+- Moritz Beat und Kursive: Im a läuft der Bauch oben als gerader Balken in den Stamm. Vorher verjüngte er sich dort, und beide Kanten knickten zum Stamm hin ab.
+- `css/fonts.css` bindet Moritz Code ein und setzt `--font-mono`.
+- Das Magisk-Modul ersetzt zusätzlich die dicktengleiche Systemschrift (`DroidSansMono.ttf`), die fontconfig-Datei setzt `monospace`, das Apple-Profil enthält 23 Schnitte.
+- `scripts/check.py` prüft Moritz Code (eine Dickte für alle Zeichen, Kennzeichen als dicktengleich, kein Kerning) und die Standardlage der variablen Fonts.
+- Die Schriftprobe zeigt je Zeichen vier Zeilen.
+- Version 1.200 in allen Font-Dateien. Eine Version 1.1 ist nicht erschienen.
+
 ## 1.000 – Erste Veröffentlichung (2026-12-14)
 
 - Die Kursive heißt jetzt **Moritz Beat Italic** (vorher Moritz Beat-Cursive). „Italic“ ist der Stilname, den Betriebssysteme und Programme kennen; die Dateien heißen `MoritzBeat-Italic`, `MoritzBeat-BoldItalic` und so weiter.

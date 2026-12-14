@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ogonek" format="2">
+  <advance width="600"/>
+  <unicode hex="02DB"/>
+  <outline>
+    <contour>
+      <point x="333" y="36" type="curve"/>
+      <point x="276" y="-7"/>
+      <point x="218" y="-48"/>
+      <point x="218" y="-105" type="curve" smooth="yes"/>
+      <point x="218" y="-153"/>
+      <point x="269" y="-181"/>
+      <point x="322" y="-181" type="curve" smooth="yes"/>
+      <point x="373" y="-181" type="line" smooth="yes"/>
+      <point x="378" y="-181"/>
+      <point x="382" y="-177"/>
+      <point x="382" y="-172" type="curve" smooth="yes"/>
+      <point x="382" y="-148" type="line" smooth="yes"/>
+      <point x="382" y="-143"/>
+      <point x="378" y="-139"/>
+      <point x="373" y="-139" type="curve" smooth="yes"/>
+      <point x="322" y="-139" type="line" smooth="yes"/>
+      <point x="282" y="-139"/>
+      <point x="265" y="-121"/>
+      <point x="265" y="-105" type="curve" smooth="yes"/>
+      <point x="265" y="-72"/>
+      <point x="299" y="-43"/>
+      <point x="357" y="0" type="curve" smooth="yes"/>
+      <point x="362" y="4"/>
+      <point x="364" y="10"/>
+      <point x="362" y="14" type="curve"/>
+      <point x="346" y="35" type="line" smooth="yes"/>
+      <point x="343" y="39"/>
+      <point x="337" y="40"/>
+    </contour>
+  </outline>
+</glyph>

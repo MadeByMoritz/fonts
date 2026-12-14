@@ -34,8 +34,8 @@
       <point x="198" y="598"/>
     </contour>
     <contour>
-      <point x="342" y="579" type="curve"/>
-      <point x="280" y="594" type="line"/>
+      <point x="345" y="594" type="curve" smooth="yes"/>
+      <point x="280" y="594" type="line" smooth="yes"/>
       <point x="180" y="594"/>
       <point x="79" y="555"/>
       <point x="65" y="476" type="curve" smooth="yes"/>
@@ -60,14 +60,14 @@
       <point x="156" y="476" type="curve" smooth="yes"/>
       <point x="160" y="497"/>
       <point x="189" y="524"/>
-      <point x="267" y="524" type="curve"/>
-      <point x="335" y="538" type="line"/>
-      <point x="341" y="538"/>
-      <point x="347" y="543"/>
-      <point x="348" y="550" type="curve"/>
-      <point x="352" y="568" type="line"/>
-      <point x="353" y="574"/>
-      <point x="349" y="579"/>
+      <point x="267" y="524" type="curve" smooth="yes"/>
+      <point x="333" y="524" type="line" smooth="yes"/>
+      <point x="339" y="524"/>
+      <point x="345" y="529"/>
+      <point x="346" y="535" type="curve" smooth="yes"/>
+      <point x="354" y="583" type="line" smooth="yes"/>
+      <point x="355" y="589"/>
+      <point x="351" y="594"/>
     </contour>
     <contour>
       <point x="43" y="255" type="curve" smooth="yes"/>

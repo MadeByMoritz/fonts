@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Author: Moritz
-# Baut alle drei Schriften vollständig aus den Quellen:
+# Baut alle vier Schriften vollständig aus den Quellen:
 #   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
 #   2. variable TTF (fontmake), statische TTF und OTF je Schnitt (Interpolation, Überlappungen entfernt)
 #   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
@@ -9,7 +9,7 @@
 #   5. Vorschauen (specimen.py) und Prüfung (check.py)
 #
 #   python3 scripts/build.py                 alles
-#   python3 scripts/build.py --nur text      nur eine Familie (display, text, cursive)
+#   python3 scripts/build.py --nur text      nur eine Familie (display, text, cursive, mono)
 #   python3 scripts/build.py --ohne-vorschau --ohne-pruefung
 import argparse
 import importlib
@@ -30,8 +30,9 @@ FAMILIEN = {
     "display": dict(datei=namen.dateistamm(config, "display"), achse=(200, 900), zeitmarke=True),
     "text": dict(datei=namen.dateistamm(config, "text"), achse=(200, 700), zeitmarke=False),
     "cursive": dict(datei=namen.dateistamm(config, "cursive"), achse=(200, 700), zeitmarke=False),
+    "mono": dict(datei=namen.dateistamm(config, "mono"), achse=(200, 700), zeitmarke=False),
 }
-REIHENFOLGE = ["display", "text", "cursive"]
+REIHENFOLGE = ["display", "text", "cursive", "mono"]
 BAU = os.path.join(WURZEL, "build")
 # Fester Zeitstempel: Derselbe Quellstand ergibt Byte für Byte dieselben Dateien.
 ZEITSTEMPEL = "1797120000"          # 2026-12-13 00:00:00 UTC
@@ -72,8 +73,12 @@ def quellen(art):
             if name not in gl or gl[name].struktur() != s0:
                 raise SystemExit("Master nicht kompatibel: %s %s bei Gewicht %s" % (art, name, w))
     # Die Kursive übernimmt das Kerning der aufrechten Schrift (siehe cursive/bau.py)
-    kf, kg, kp = bau.kerning_von() if hasattr(bau, "kerning_von") else (formen, glyphen, params)
-    gruppen, kern, werte, vertreter = familie.kerning_berechnen(kf, kg, kp)
+    if getattr(formen, "DICKTE", None):
+        # dicktengleich: kein Kerning
+        gruppen, kern, werte, vertreter = {}, [{} for _ in formen.MASTER], [{} for _ in formen.MASTER], {}
+    else:
+        kf, kg, kp = bau.kerning_von() if hasattr(bau, "kerning_von") else (formen, glyphen, params)
+        gruppen, kern, werte, vertreter = familie.kerning_berechnen(kf, kg, kp)
     fea = features.erzeuge(glyphen[0], zeitmarke=info["zeitmarke"])
     with open(os.path.join(ziel, "features.fea"), "w") as f:
         f.write(fea)
@@ -92,7 +97,7 @@ def quellen(art):
     std_fam = schn[0]["typo_familie"]
     for i, (w, gl, P) in enumerate(zip(formen.MASTER, glyphen, params)):
         stil = "Master %d" % w
-        inf = ufo.grundinfo(config, std_fam, stil, w, P, winkel(art))
+        inf = ufo.grundinfo(config, std_fam, stil, w, P, winkel(art), dicktengleich=bool(getattr(formen, "DICKTE", None)))
         datei = "%s-%d.ufo" % (info["datei"], w)
         ufo.schreibe_ufo(os.path.join(master_dir, datei), gl, folge, inf, kern[i], gruppen, fea, kat)
         qu.append((w, "masters/" + datei, stil))
@@ -102,7 +107,7 @@ def quellen(art):
         inst.append(dict(achsname=d["achsname"], gewicht=d["gewicht"], familie=d["typo_familie"],
                          stil=d["typo_stil"], sm_familie=d["sm_familie"], sm_stil=d["sm_stil"],
                          datei=d["datei"], ps=d["ps"]))
-    ufo.schreibe_designspace(ds, std_fam, info["achse"], qu, inst, 400)
+    ufo.schreibe_designspace(ds, std_fam, info["achse"], qu, inst, getattr(formen, "STANDARD", 400))
     log("%s: %d Glyphen, %d Master, %d Kerning-Paare, %.1f s" % (art, len(folge), len(qu), len(kern[0]), time.time() - t))
     return ds, glyphen, (formen.MASTER, werte, vertreter)
 
@@ -154,6 +159,21 @@ def baue_fonts(art, ds):
 
 
 # ------------------------------------------------------------------ 3. Pakete
+def _system_variabel(pfad):
+    """Der variable Font als Systemschrift für Android. Das System fordert für normalen Text das
+    Gewicht 400 an; hier wird die Achse so beschriftet, dass 400 auf die Standardlage des Fonts
+    fällt (das voreingestellte Gewicht). 200 und 700 bleiben ExtraLight und Bold."""
+    import io
+    from fontTools.ttLib import TTFont
+    if not os.path.exists(pfad):
+        return pfad
+    f = TTFont(pfad, recalcTimestamp=False)
+    f["fvar"].axes[0].defaultValue = 400.0
+    b = io.BytesIO()
+    f.save(b)
+    return b.getvalue()
+
+
 def magisk_paket():
     """Packt das Magisk-Modul für Android aus den fertigen Fonts (install/android)."""
     import zipfile
@@ -162,22 +182,33 @@ def magisk_paket():
     formen_t, _ = modul("text")
     t = {d["stil"]: os.path.join(ttf, d["datei"] + ".ttf") for d in namen.schnitte(config, "text", formen_t.INSTANZEN)}
     c = {d["stil"]: os.path.join(ttf, d["datei"] + ".ttf") for d in namen.schnitte(config, "cursive", formen_t.INSTANZEN)}
+    # Voreingestelltes Gewicht (config.TEXT_STANDARD): Android fordert für normalen Text das Gewicht 400
+    # an. Damit dort der voreingestellte Schnitt erscheint, rücken die Dateien um diese Stufen nach.
+    stufen = [st for st, _ in formen_t.INSTANZEN]
+    versatz = stufen.index(config.TEXT_STANDARD) - stufen.index("Regular")
+    nach = lambda stil: stufen[max(0, min(len(stufen) - 1, stufen.index(stil) + versatz))]
     inhalt = {
-        "Roboto-Regular.ttf": os.path.join(var, namen.variabel_datei(config, "text") + ".ttf"),
-        "RobotoStatic-Regular.ttf": t["Regular"],
+        "Roboto-Regular.ttf": _system_variabel(os.path.join(var, namen.variabel_datei(config, "text") + ".ttf")),
+        "RobotoStatic-Regular.ttf": t[nach("Regular")],
         "Roboto-Thin.ttf": t["ExtraLight"],
-        "Roboto-Light.ttf": t["Light"],
-        "Roboto-Medium.ttf": t["Medium"],
+        "Roboto-Light.ttf": t[nach("Light")],
+        "Roboto-Medium.ttf": t[nach("Medium")],
         "Roboto-Bold.ttf": t["Bold"],
         "Roboto-Black.ttf": t["Bold"],
-        "Roboto-Italic.ttf": c["Regular"],
+        "Roboto-Italic.ttf": c[nach("Regular")],
         "Roboto-ThinItalic.ttf": c["ExtraLight"],
-        "Roboto-LightItalic.ttf": c["Light"],
-        "Roboto-MediumItalic.ttf": c["Medium"],
+        "Roboto-LightItalic.ttf": c[nach("Light")],
+        "Roboto-MediumItalic.ttf": c[nach("Medium")],
         "Roboto-BoldItalic.ttf": c["Bold"],
         "Roboto-BlackItalic.ttf": c["Bold"],
     }
-    if not all(os.path.exists(p) for p in inhalt.values()):
+    try:
+        formen_m, _ = modul("mono")
+        m = {d["stil"]: os.path.join(ttf, d["datei"] + ".ttf") for d in namen.schnitte(config, "mono", formen_m.INSTANZEN)}
+        inhalt["DroidSansMono.ttf"] = m["Regular"]      # die dicktengleiche Systemschrift von Android
+    except ImportError:
+        pass
+    if not all(isinstance(p, bytes) or os.path.exists(p) for p in inhalt.values()):
         log("Magisk-Modul übersprungen (es fehlen Fonts)")
         return
     version = config.VERSION
@@ -203,6 +234,9 @@ def magisk_paket():
         eintrag(z, "META-INF/com/google/android/updater-script", "#MAGISK\n")
         eintrag(z, "module.prop", prop)
         for name in sorted(inhalt):
+            if isinstance(inhalt[name], bytes):
+                eintrag(z, "system/fonts/" + name, inhalt[name])
+                continue
             with open(inhalt[name], "rb") as f:
                 eintrag(z, "system/fonts/" + name, f.read())
     log("Magisk-Modul gepackt: install/android/moritz-fonts-magisk.zip")
@@ -239,9 +273,9 @@ def apple_profil():
         "PayloadVersion": 1,
         "PayloadIdentifier": kennung,
         "PayloadUUID": str(uuid.uuid5(uuid.NAMESPACE_URL, kennung)).upper(),
-        "PayloadDisplayName": "%s, %s, %s" % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME),
-        "PayloadDescription": "Installiert die Schriften %s, %s und %s (Version %s)."
-                              % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.VERSION),
+        "PayloadDisplayName": "%s, %s, %s, %s" % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME),
+        "PayloadDescription": "Installiert die Schriften %s, %s, %s und %s (Version %s)."
+                              % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME, config.VERSION),
         "PayloadOrganization": config.DESIGNER,
         "PayloadContent": nutzlast,
     }
@@ -255,7 +289,7 @@ def apple_profil():
 def css_schreiben():
     """Schreibt css/fonts.css mit den Namen und Dateinamen aus sources/config.py."""
     from urllib.parse import quote
-    D, T, C = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME
+    D, T, C, M = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME
     url = lambda art: "../fonts/webfonts/" + quote(namen.variabel_datei(config, art) + ".woff2")
 
     def face(familie, art, gewicht, stil):
@@ -263,18 +297,23 @@ def css_schreiben():
                 '  font-style: %s;\n  font-display: swap;\n}\n' % (familie, url(art), gewicht, stil))
 
     z = []
-    z.append("/* %s, %s und %s – Einbindung im Web.\n   Automatisch erzeugt von scripts/build.py aus sources/config.py.\n"
+    z.append("/* %s, %s, %s und %s – Einbindung im Web.\n   Automatisch erzeugt von scripts/build.py aus sources/config.py.\n"
              "   Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.\n"
-             "   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */\n" % (D, T, C))
+             "   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */\n" % (D, T, C, M))
     z.append(face(D, "display", "200 900", "normal"))
     z.append(face(T, "text", "200 700", "normal"))
     z.append('/* Die Kursive ist doppelt erreichbar: als font-style: italic der Familie "%s" … */' % T)
     z.append(face(T, "cursive", "200 700", "italic"))
     z.append("/* … und unter ihrem eigenen Namen. */")
     z.append(face(C, "cursive", "200 700", "normal"))
+    z.append("/* Dicktengleich, für Code, Kennungen und Tabellen. */")
+    z.append(face(M, "mono", "200 700", "normal"))
     z.append(':root {\n  --font-display: "%s", "%s", system-ui, sans-serif;\n'
              '  --font-text: "%s", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;\n'
-             '  --font-cursive: "%s", "%s", system-ui, sans-serif;\n}\n' % (D, T, T, C, T))
+             '  --font-cursive: "%s", "%s", system-ui, sans-serif;\n'
+             '  --font-mono: "%s", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;\n'
+             '  --font-weight-text: %d;   /* voreingestelltes Gewicht für Fließtext: %s */\n}\n'
+             % (D, T, T, C, T, M, dict(modul("text")[0].INSTANZEN)[config.TEXT_STANDARD], config.TEXT_STANDARD))
     z.append("/* Hilfsklassen für die OpenType-Features */\n"
              ".mediaevalziffern { font-variant-numeric: oldstyle-nums; }\n"
              ".tabellenziffern  { font-variant-numeric: tabular-nums; }\n"
@@ -309,7 +348,8 @@ def css_schreiben():
 
 # ------------------------------------------------------------------ 4. Ablauf
 def main():
-    ap = argparse.ArgumentParser(description="Baut %s, %s und %s." % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME))
+    ap = argparse.ArgumentParser(description="Baut %s, %s, %s und %s."
+                                 % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME))
     ap.add_argument("--nur", choices=REIHENFOLGE, action="append")
     ap.add_argument("--ohne-vorschau", action="store_true")
     ap.add_argument("--ohne-pruefung", action="store_true")
@@ -321,7 +361,7 @@ def main():
     t0 = time.time()
     if not a.nur:
         # Vollbau: alte Font-Dateien entfernen (zum Beispiel nach einer Umbenennung)
-        for unter in ("ttf", "otf", "variable", "webfonts"):
+        for unter in ("ttf", "otf", "variable", "webfonts", "standard"):
             ordner = os.path.join(WURZEL, "fonts", unter)
             if os.path.exists(ordner):
                 shutil.rmtree(ordner)

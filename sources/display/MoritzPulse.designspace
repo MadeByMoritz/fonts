@@ -5,6 +5,7 @@
       <labels>
         <label uservalue="200" name="ExtraLight"/>
         <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
         <label uservalue="700" name="Bold"/>
         <label uservalue="900" name="Black"/>
       </labels>
@@ -45,6 +46,11 @@
     <instance name="Moritz Pulse Regular" familyname="Moritz Pulse" stylename="Regular" filename="instances/MoritzPulse-Regular.ufo" postscriptfontname="MoritzPulse-Regular" stylemapfamilyname="Moritz Pulse" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Pulse Medium" familyname="Moritz Pulse" stylename="Medium" filename="instances/MoritzPulse-Medium.ufo" postscriptfontname="MoritzPulse-Medium" stylemapfamilyname="Moritz Pulse Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
       </location>
     </instance>
     <instance name="Moritz Pulse Bold" familyname="Moritz Pulse" stylename="Bold" filename="instances/MoritzPulse-Bold.ufo" postscriptfontname="MoritzPulse-Bold" stylemapfamilyname="Moritz Pulse" stylemapstylename="bold">

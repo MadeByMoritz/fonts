@@ -4,8 +4,8 @@
 #   svg/<familie>/<Schnitt>/uniXXXX.svg     ein SVG je Zeichen (Grundlinie bei y=0, Breite = Dickte)
 #   specimen/...                            Übersichtsblätter als SVG und PNG, dunkel und hell
 #   specimen/uebersicht-*.png               alle Glyphen aller Schnitte nebeneinander (je Familie und gesamt)
-#   specimen/schriftprobe.html              anklickbare Schriftprobe: je Zeichen drei Zeilen, alle Schnitte
-#   specimen/kopf-*.svg                     die drei Namen, jeder in seiner Schrift (Kopf des README)
+#   specimen/schriftprobe.html              anklickbare Schriftprobe: je Zeichen vier Zeilen, alle Schnitte
+#   specimen/kopf-*.svg                     die vier Namen, jeder in seiner Schrift (Kopf des README)
 # Alle SVGs enthalten nur Pfade, keinen Text. Gesetzt wird mit HarfBuzz (Kerning, Features).
 #
 #   python3 scripts/specimen.py             alles
@@ -129,11 +129,14 @@ def schrift(datei):
     return _schriften[datei]
 
 
+ALLE_ARTEN = ("display", "text", "cursive", "mono")
+
+
 def familien():
     """Art -> Liste (Stilname, Gewicht, Dateiname)."""
     import importlib
     out = {}
-    for art in ("display", "text", "cursive"):
+    for art in ALLE_ARTEN:
         formen = importlib.import_module(art + ".formen")
         out[art] = [(d["stil"], d["gewicht"], d["datei"]) for d in namen.schnitte(config, art, formen.INSTANZEN)]
     return out
@@ -334,7 +337,7 @@ def blatt_zeichensatz(art, stil, datei, thema):
 def blatt_gewichte(art, schnitte, thema):
     b = Blatt(2000, thema)
     b.titel("%s – Gewichte" % anzeigename(art))
-    text = "Zwölf Boxkämpfer jagen Viktor" if art == "display" else "Zwölf Boxkämpfer jagen Viktor quer über den Deich"
+    text = "Zwölf Boxkämpfer jagen Viktor" if art in ("display", "mono") else "Zwölf Boxkämpfer jagen Viktor quer über den Deich"
     klein = schrift(dn("text", "Regular"))
     for stil, gew, datei in schnitte:
         b.y += 34
@@ -474,7 +477,7 @@ def blatt_vorschau(art, thema, fam):
         b.zeile(schrift(dn("display", "Bold")), "Titel, Überschriften, große Schrift", 70)
         b.zeile(schrift(dn("display", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 60)
         b.zeile(schrift(dn("display", "Regular")), "abcdefghijklmnopqrstuvwxyz 0123456789", 60)
-        b.zeile(schrift(dn("display", "ExtraLight")), "ExtraLight Regular Bold Black", 78)
+        b.zeile(schrift(dn("display", "ExtraLight")), "ExtraLight Regular Medium Bold Black", 64)
     elif art == "text":
         b.y += 30
         b.zeile(schrift(dn("text", "Bold")), config.TEXT_NAME, 150)
@@ -491,13 +494,22 @@ def blatt_vorschau(art, thema, fam):
             b.y -= 60 * 0.98
             x += schrift(datei).breite(t) * 0.06
         b.y += 60 * 1.28
+    elif art == "mono":
+        b.y += 30
+        b.zeile(schrift(dn("mono", "Bold")), config.MONO_NAME, 112)
+        b.zeile(schrift(dn("mono", "Regular")), "Dicktengleich: Code, Kennungen, Tabellen", 54)
+        b.zeile(schrift(dn("mono", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789", 54)
+        b.zeile(schrift(dn("mono", "Regular")), "abcdefghijklmnopqrstuvwxyz äöüß Il1| O0", 54)
+        b.zeile(schrift(dn("mono", "Light")), "if (x == 0) { return a[i] + \"b\"; } // ok", 54)
+        b.zeile(schrift(dn("mono", "ExtraLight")), "ExtraLight Light Regular", 54)
+        b.zeile(schrift(dn("mono", "SemiBold")), "Medium SemiBold Bold", 54)
     else:
         b.y += 30
         b.zeile(schrift(dn("cursive", "Bold")), config.CURSIVE_NAME, 130)
         b.zeile(schrift(dn("cursive", "Regular")), "Hervorhebungen im Fließtext, dieselben Formen geneigt", 54)
         b.zeile(schrift(dn("cursive", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
         b.zeile(schrift(dn("cursive", "Light")), "0123456789 – Dickten wie in der aufrechten Schrift", 46)
-        b.zeile(schrift(dn("cursive", "ExtraLight")), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ stammen aus " + config.TEXT_NAME, 46)
+        b.zeile(schrift(dn("cursive", "ExtraLight")), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ neigen sich mit", 46)
     return b
 
 
@@ -547,7 +559,7 @@ def blatt_kernzeichen(fam, thema):
     b = Blatt(2200, thema)
     klein = schrift(dn("text", "Regular"))
     zeilen = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ", "abcdefghijklmnopqrstuvwxyz äöüß", "0123456789 . , : ; ! ? „Zwölf“ – ™ @"]
-    for art in ("display", "text", "cursive"):
+    for art in ALLE_ARTEN:
         b.titel("%s – Kernzeichen" % anzeigename(art))
         for stil, gew, datei in fam[art]:
             b.y += 30
@@ -558,9 +570,9 @@ def blatt_kernzeichen(fam, thema):
 
 
 def blatt_kopf(thema):
-    """Die drei Namen, jeder in seiner Schrift, ohne Hintergrund (Kopf des README)."""
+    """Die vier Namen, jeder in seiner Schrift, ohne Hintergrund (Kopf des README)."""
     zeilen = [(dn("display", "Bold"), config.DISPLAY_NAME, 104), (dn("text", "Bold"), config.TEXT_NAME, 104),
-              (dn("cursive", "Bold"), config.CURSIVE_NAME, 104)]
+              (dn("cursive", "Bold"), config.CURSIVE_NAME, 104), (dn("mono", "Bold"), config.MONO_NAME, 84)]
     breite = max(schrift(d).breite(t) * gr / 1000.0 for d, t, gr in zeilen) + 8
     b = Blatt(int(breite) + 1, dict(thema, hg=None))
     for datei, text, gr in zeilen:
@@ -572,7 +584,7 @@ def blatt_kopf(thema):
 
 
 def schriftprobe(artifact=False):
-    """Anklickbare Schriftprobe als HTML: je Zeichen ein Block mit drei Zeilen (eine je Schrift),
+    """Anklickbare Schriftprobe als HTML: je Zeichen ein Block mit vier Zeilen (eine je Schrift),
     jede Zeile zeigt alle Schnitte. Die variablen Webfonts sind eingebettet, die Seite braucht
     keine weiteren Dateien. artifact=True liefert nur den Seiteninhalt ohne HTML-Gerüst."""
     import base64
@@ -581,11 +593,11 @@ def schriftprobe(artifact=False):
     from baukasten.familie import ZIFFERN, VERSAL
     web = os.path.join(WURZEL, "fonts", "webfonts")
     fam = familien()
-    achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700"}
-    kurz = {"display": "d", "text": "t", "cursive": "c"}
-    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Italic"}
+    achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700", "mono": "200 700"}
+    kurz = {"display": "d", "text": "t", "cursive": "c", "mono": "m"}
+    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Italic", "mono": "SP Mono"}
     faces = []
-    for art in ("display", "text", "cursive"):
+    for art in ALLE_ARTEN:
         with open(os.path.join(web, namen.variabel_datei(config, art) + ".woff2"), "rb") as f:
             b64 = base64.b64encode(f.read()).decode("ascii")
         faces.append('@font-face { font-family: "%s"; src: url("data:font/woff2;base64,%s") format("woff2"); '
@@ -623,7 +635,7 @@ def schriftprobe(artifact=False):
     gruppen.append(dict(name="Varianten über OpenType-Features", zeichen=var))
     daten = dict(
         familien=[dict(kurz=kurz[a], name=anzeigename(a), schnitte=[[st, gw] for st, gw, _ in fam[a]])
-                  for a in ("display", "text", "cursive")],
+                  for a in ALLE_ARTEN],
         gruppen=gruppen)
     with open(os.path.join(HIER, "schriftprobe_vorlage.html"), encoding="utf-8") as f:
         vorlage = f.read()
@@ -640,7 +652,7 @@ def schriftprobe(artifact=False):
 # ------------------------------------------------------------------ Ablauf
 def main(arten=None):
     fam = familien()
-    arten = arten or ["display", "text", "cursive"]
+    arten = arten or list(ALLE_ARTEN)
     # Beschriftungen sind in der Text-Schrift gesetzt; alte Blätter der Familie vorher entfernen
     schrift(dn("text", "Regular"))
     for art in arten:
@@ -662,7 +674,7 @@ def main(arten=None):
             if art == "cursive":
                 speichere(blatt_kursiv(thema, fam), os.path.join(SPEC, art, "kursiv-" + thema["name"]))
         log("%s: Blätter geschrieben" % art)
-    alle = ("display", "text", "cursive")
+    alle = ALLE_ARTEN
     if all(os.path.exists(os.path.join(TTF, d + ".ttf")) for a in alle for s_, g_, d in fam[a]):
         for thema in THEMEN:
             speichere(blatt_marken(thema), os.path.join(SPEC, "marken-" + thema["name"]))
@@ -680,4 +692,4 @@ def main(arten=None):
 
 
 if __name__ == "__main__":
-    main([a for a in sys.argv[1:] if a in ("display", "text", "cursive")] or None)
+    main([a for a in sys.argv[1:] if a in ALLE_ARTEN] or None)
