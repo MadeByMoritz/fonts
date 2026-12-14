@@ -383,10 +383,10 @@ def blatt_kursiv(thema, fam):
             b.zeile(schrift(datei), t, 46)
             b.zeile(schrift(kdatei), t, 46)
     b.titel("Fließtext mit kursiven Wörtern")
-    kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Kursive", "unverändert", "gleich", "ruhig"}
+    kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Kursive", "geneigt", "gleich", "ruhig"}
     absatz = ("Im Fließtext stehen kursive Hervorhebungen mitten in der Zeile und dürfen nicht herausfallen. "
-              "Die Kursive neigt nur Buchstaben und Ziffern; Satzzeichen wie „ “ , . : ; ! ? ( ) "
-              "stammen unverändert aus " + config.TEXT_NAME + ". Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
+              "Die Kursive ist " + config.TEXT_NAME + " eins zu eins, nur geneigt – auch Satzzeichen wie „ “ , . : ; ! ? ( ). "
+              "Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
               "Zeile ruhig bleibt – auch bei 2026 oder 12,50 €.")
     for datei, kdatei, gr in ((dn("text", "Regular"), dn("cursive", "Regular"), 30), (dn("text", "Bold"), dn("cursive", "Bold"), 30),
                               (dn("text", "Light"), dn("cursive", "Light"), 20), (dn("text", "Regular"), dn("cursive", "Regular"), 16)):
@@ -583,7 +583,7 @@ def schriftprobe(artifact=False):
     fam = familien()
     achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700"}
     kurz = {"display": "d", "text": "t", "cursive": "c"}
-    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Cursive"}
+    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Italic"}
     faces = []
     for art in ("display", "text", "cursive"):
         with open(os.path.join(web, namen.variabel_datei(config, art) + ".woff2"), "rb") as f:

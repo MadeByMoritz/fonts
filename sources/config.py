@@ -5,8 +5,8 @@
 
 DISPLAY_NAME  = "Moritz Pulse"     # von Moritz festgelegt
 TEXT_NAME     = "Moritz Beat"      # von Moritz festgelegt (bis 13.12.2026: "Moritz Sans")
-CURSIVE_NAME  = "Moritz Beat-Cursive"   # folgt dem Namen der Text-Schrift
-CURSIVE_EIGENE_FAMILIE = False     # False: als kursiver Stil mit der Text-Schrift verknüpft
+CURSIVE_STIL  = "Italic"           # Stilname der Kursiven; "Italic" ist der Name, den Programme kennen
+CURSIVE_NAME  = TEXT_NAME + " " + CURSIVE_STIL    # Anzeigename der Kursiven: kursiver Stil der Text-Schrift
 COPYRIGHT     = "Copyright 2026 Moritz Eckhard Nickel (Made by Moritz)"
 LICENSE_NAME  = "Moritz Open License (MOL) 1.0"
 LICENSE_URL   = "https://legal.madebymoritz.de/lizenzen"

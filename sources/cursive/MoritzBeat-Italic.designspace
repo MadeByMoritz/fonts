@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="400">
+      <labels>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/MoritzBeat-Italic-200.ufo" name="Moritz Beat Master 200" familyname="Moritz Beat" stylename="Master 200">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzBeat-Italic-400.ufo" name="Moritz Beat Master 400" familyname="Moritz Beat" stylename="Master 400">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzBeat-Italic-700.ufo" name="Moritz Beat Master 700" familyname="Moritz Beat" stylename="Master 700">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Moritz Beat ExtraLight Italic" familyname="Moritz Beat" stylename="ExtraLight Italic" filename="instances/MoritzBeat-ExtraLightItalic.ufo" postscriptfontname="MoritzBeat-ExtraLightItalic" stylemapfamilyname="Moritz Beat ExtraLight" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Light Italic" familyname="Moritz Beat" stylename="Light Italic" filename="instances/MoritzBeat-LightItalic.ufo" postscriptfontname="MoritzBeat-LightItalic" stylemapfamilyname="Moritz Beat Light" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Italic" familyname="Moritz Beat" stylename="Italic" filename="instances/MoritzBeat-Italic.ufo" postscriptfontname="MoritzBeat-Italic" stylemapfamilyname="Moritz Beat" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Medium Italic" familyname="Moritz Beat" stylename="Medium Italic" filename="instances/MoritzBeat-MediumItalic.ufo" postscriptfontname="MoritzBeat-MediumItalic" stylemapfamilyname="Moritz Beat Medium" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat SemiBold Italic" familyname="Moritz Beat" stylename="SemiBold Italic" filename="instances/MoritzBeat-SemiBoldItalic.ufo" postscriptfontname="MoritzBeat-SemiBoldItalic" stylemapfamilyname="Moritz Beat SemiBold" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="Moritz Beat Bold Italic" familyname="Moritz Beat" stylename="Bold Italic" filename="instances/MoritzBeat-BoldItalic.ufo" postscriptfontname="MoritzBeat-BoldItalic" stylemapfamilyname="Moritz Beat" stylemapstylename="bold italic">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

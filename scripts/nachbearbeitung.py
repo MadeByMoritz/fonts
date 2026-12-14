@@ -75,12 +75,12 @@ def _gasp_ungehintet(font):
 
 
 def _stat(font, art, werte):
-    ist_kursiv = art == "cursive" and not config.CURSIVE_EIGENE_FAMILIE
-    ital = [dict(value=1, name="Cursive")] if ist_kursiv else [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]
+    ist_kursiv = art == "cursive"
+    ital = [dict(value=1, name=config.CURSIVE_STIL)] if ist_kursiv else [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]
     if "STAT" in font:
         del font["STAT"]
     buildStatTable(font, [dict(tag="wght", name="Weight", values=werte), dict(tag="ital", name="Italic", values=ital)],
-                   elidedFallbackName="Cursive" if ist_kursiv else "Regular", macNames=False)
+                   elidedFallbackName="Regular", macNames=False)
 
 
 def _stat_wert(d):
@@ -103,10 +103,23 @@ def _statisch_tabellen(font, art, d):
     _stat(font, art, [_stat_wert(d)])
 
 
-def statisch_otf(art, quelle, d, ziel_otf):
-    """OTF (CFF): dieselben Tabellen wie die TTF. Die Umrisse bleiben kubisch wie in den Quellen;
-    Zonen und Standardstämme stehen im Font, Stamm-Hints je Glyphe gibt es nicht."""
+def statisch_otf(art, quelle, d, ziel_otf, hinting=True):
+    """OTF (CFF): dieselben Tabellen wie die TTF. Die Umrisse bleiben kubisch wie in den Quellen.
+    Hinting: otfautohint (AFDKO) setzt aus den eigenen Umrissen, Zonen und Standardstämmen die
+    Stamm-Hints je Glyphe; danach werden die Umrisse wieder zu Unterprogrammen verdichtet."""
+    gehintet = False
+    if hinting:
+        zw = quelle[:-4] + "-gehintet.otf"
+        try:
+            from afdko.otfautohint.__main__ import main as otfautohint
+            otfautohint([quelle, "-o", zw, "-p", "1"])
+            quelle, gehintet = zw, True
+        except (Exception, SystemExit) as e:   # Hinting ist nicht bauentscheidend
+            log("OTF-Hinting fehlgeschlagen für %s: %s" % (d["ps"], e))
     font = TTFont(quelle)
+    if gehintet:
+        import cffsubr
+        cffsubr.subroutinize(font)
     _statisch_tabellen(font, art, d)
     cff = font["CFF "].cff
     top = cff.topDictIndex[0]
@@ -116,6 +129,7 @@ def statisch_otf(art, quelle, d, ziel_otf):
     top.Copyright = config.COPYRIGHT
     top.version = config.VERSION
     font.save(ziel_otf)
+    return gehintet
 
 
 def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
@@ -206,8 +220,9 @@ def alles(art, aus, hinting=True):
                       os.path.join(WURZEL, "fonts", "ttf", d["datei"] + ".ttf"),
                       os.path.join(WURZEL, "fonts", "webfonts", d["datei"] + ".woff2"), hinting)
         bericht.append("%s\t%s" % (d["datei"], "ttfautohint" if ok else "ungehintet"))
-        statisch_otf(art, os.path.join(aus, "otf", d["ps"] + ".otf"), d,
-                     os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf"))
+        ok = statisch_otf(art, os.path.join(aus, "otf", d["ps"] + ".otf"), d,
+                          os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf"), hinting)
+        bericht.append("%s.otf\t%s" % (d["datei"], "otfautohint" if ok else "ungehintet"))
     vf = stamm + "[wght]"
     variabel(art, os.path.join(aus, stamm + "-VF.ttf"), schn,
              os.path.join(WURZEL, "fonts", "variable", vf + ".ttf"),

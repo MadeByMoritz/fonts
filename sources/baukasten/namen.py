@@ -13,7 +13,10 @@ def anzeigename(cfg, art):
 
 
 def dateistamm(cfg, art):
-    """Stamm aller Dateinamen einer Schrift: der Name ohne Leerzeichen."""
+    """Stamm aller Dateinamen einer Schrift: der Name ohne Leerzeichen. Die Kursive ist ein
+    Stil der Text-Schrift und hängt ihren Stilnamen mit Bindestrich an (MoritzBeat-Italic)."""
+    if art == "cursive":
+        return "%s-%s" % (_ohne_leer(cfg.TEXT_NAME), _ohne_leer(cfg.CURSIVE_STIL))
     return _ohne_leer(anzeigename(cfg, art))
 
 
@@ -27,37 +30,21 @@ def schnitte(cfg, art, instanzen):
     art: 'display', 'text' oder 'cursive'. instanzen: Liste (Stilname, Gewicht)."""
     out = []
     kursiv = art == "cursive"
-    eigene = bool(cfg.CURSIVE_EIGENE_FAMILIE)
-    if art == "display":
-        fam = cfg.DISPLAY_NAME
-    elif art == "text" or (kursiv and not eigene):
-        fam = cfg.TEXT_NAME
-    else:
-        fam = cfg.CURSIVE_NAME
+    fam = cfg.DISPLAY_NAME if art == "display" else cfg.TEXT_NAME
     for stil, gew in instanzen:
         ribbi = stil in ("Regular", "Bold")
-        d = dict(gewicht=gew, achsname=stil, kursiv=kursiv and not eigene, fett=(stil == "Bold"))
-        if not kursiv:
-            d["typo_familie"], d["typo_stil"] = fam, stil
-            d["voll"] = "%s %s" % (fam, stil)
-            d["ps"] = "%s-%s" % (_ohne_leer(fam), stil)
-            d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
-            d["sm_stil"] = "bold" if stil == "Bold" else "regular"
-        elif not eigene:
-            # kursiver Stil der Familie Moritz Beat, mit Regular und Bold stilverknüpft
-            d["typo_familie"] = fam
-            d["typo_stil"] = "Cursive" if stil == "Regular" else "%s Cursive" % stil
-            d["voll"] = cfg.CURSIVE_NAME if stil == "Regular" else "%s %s" % (cfg.CURSIVE_NAME, stil)
-            d["ps"] = _ohne_leer(cfg.CURSIVE_NAME) + ("" if stil == "Regular" else stil)
-            d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
-            d["sm_stil"] = "bold italic" if stil == "Bold" else "italic"
+        d = dict(gewicht=gew, achsname=stil, kursiv=kursiv, fett=(stil == "Bold"))
+        # Stilname: "Bold" aufrecht, "Bold Italic" kursiv; der normale kursive Schnitt heißt nur "Italic"
+        if kursiv:
+            typo = cfg.CURSIVE_STIL if stil == "Regular" else "%s %s" % (stil, cfg.CURSIVE_STIL)
         else:
-            # eigene Familie Moritz Beat-Cursive ohne Stilverknüpfung zu Moritz Beat
-            d["typo_familie"], d["typo_stil"] = fam, stil
-            d["voll"] = fam if stil == "Regular" else "%s %s" % (fam, stil)
-            d["ps"] = _ohne_leer(fam) + ("" if stil == "Regular" else stil)
-            d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
-            d["sm_stil"] = "bold" if stil == "Bold" else "regular"
+            typo = stil
+        d["typo_familie"], d["typo_stil"] = fam, typo
+        d["voll"] = "%s %s" % (fam, typo)
+        d["ps"] = "%s-%s" % (_ohne_leer(fam), _ohne_leer(typo))
+        # Stilverknüpfung in Vierergruppen: Regular, Italic, Bold, Bold Italic je Gewichtsfamilie
+        d["sm_familie"] = fam if ribbi else "%s %s" % (fam, stil)
+        d["sm_stil"] = ("bold italic" if kursiv else "bold") if stil == "Bold" else ("italic" if kursiv else "regular")
         d["datei"] = d["ps"]
         d["stil"] = stil
         out.append(d)

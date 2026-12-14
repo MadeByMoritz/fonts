@@ -42,11 +42,12 @@ def kerning(fam, gewicht):
         import importlib
         from baukasten import familie as F
         mod = importlib.import_module(("cursive" if fam == "cursive" else fam) + ".formen")
-        gls = [glyphen(fam, w) for w in mod.MASTER]
-        Ps = [mod.Param(w) for w in mod.MASTER]
         bau = familie(fam)
-        soll = bau.soll(mod.MASTER) if hasattr(bau, "soll") else None
-        gruppen, kern, werte, vertreter = F.kerning_berechnen(mod, gls, Ps, soll)
+        if hasattr(bau, "kerning_von"):
+            kf, gls, Ps = bau.kerning_von()
+        else:
+            kf, gls, Ps = mod, [glyphen(fam, w) for w in mod.MASTER], [mod.Param(w) for w in mod.MASTER]
+        gruppen, kern, werte, vertreter = F.kerning_berechnen(kf, gls, Ps)
         _kern[fam] = (mod.MASTER, werte, vertreter)
     master, werte, vertreter = _kern[fam]
     if gewicht not in master:

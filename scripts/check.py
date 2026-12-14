@@ -179,31 +179,38 @@ def pruefe(bericht):
     bericht.punkt("Zeichensatz: alle %d Codepunkte in jedem Schnitt, ohne Umriss nur die Leerzeichen" % len(zeichensatz.ALLE),
                   not fehler, fehler)
 
-    # 2. Kursive: alles außer Buchstaben und Ziffern identisch mit der Text-Schrift
+    # 2. Kursive: jede Glyphe hat die Dickte der Text-Schrift und ist geneigt
     fehler = []
     gezaehlt = 0
-    for d in schn["cursive"]:
-        fc, ft = fonts[("cursive", d["stil"])], fonts[("text", d["stil"])]
-        cc, ct = fc.getBestCmap(), ft.getBestCmap()
+
+    def grenzen(gs, name):
+        bp = BoundsPen(gs)
+        gs[name].draw(bp)
+        return bp.bounds
+
+    paare = [(d["stil"], fonts[("cursive", d["stil"])], fonts[("text", d["stil"])]) for d in schn["cursive"]]
+    paare.append(("variabel", fonts[("cursive", "variabel")], fonts[("text", "variabel")]))
+    for stil, fc, ft in paare:
         gc, gt = fc.getGlyphSet(), ft.getGlyphSet()
-        for cp in zeichensatz.ALLE:
-            if zeichensatz.ist_buchstabe_oder_ziffer(cp):
+        if fc.getBestCmap() != ft.getBestCmap():
+            fehler.append("%s: Zeichenzuordnung weicht von %s ab" % (stil, config.TEXT_NAME))
+        for name in ft.getGlyphOrder():
+            if name not in gc:
+                fehler.append("%s: %s fehlt" % (stil, name))
                 continue
             gezaehlt += 1
-            if fc["hmtx"][cc[cp]][0] != ft["hmtx"][ct[cp]][0]:
-                fehler.append("%s U+%04X: Dickte %d statt %d" % (d["stil"], cp, fc["hmtx"][cc[cp]][0], ft["hmtx"][ct[cp]][0]))
-            elif umriss(fc, gc, cc[cp]) != umriss(ft, gt, ct[cp]):
-                fehler.append("%s U+%04X: Umriss weicht ab" % (d["stil"], cp))
-    # variable Fonts: Standardlage vergleichen
-    fc, ft = fonts[("cursive", "variabel")], fonts[("text", "variabel")]
-    cc, ct = fc.getBestCmap(), ft.getBestCmap()
-    gc, gt = fc.getGlyphSet(), ft.getGlyphSet()
-    for cp in zeichensatz.ALLE:
-        if not zeichensatz.ist_buchstabe_oder_ziffer(cp):
-            if fc["hmtx"][cc[cp]][0] != ft["hmtx"][ct[cp]][0] or umriss(fc, gc, cc[cp]) != umriss(ft, gt, ct[cp]):
-                fehler.append("variabel U+%04X weicht ab" % cp)
-    bericht.punkt("Kursive: Satzzeichen und Symbole in Umriss und Dickte identisch mit %s (%d Vergleiche)" % (config.TEXT_NAME, gezaehlt),
-                  not fehler, fehler)
+            if fc["hmtx"][name][0] != ft["hmtx"][name][0]:
+                fehler.append("%s %s: Dickte %d statt %d" % (stil, name, fc["hmtx"][name][0], ft["hmtx"][name][0]))
+            bc, bt = grenzen(gc, name), grenzen(gt, name)
+            if (bc is None) != (bt is None):
+                fehler.append("%s %s: Umriss fehlt oder ist überzählig" % (stil, name))
+            elif bc is not None:
+                if abs(bc[1] - bt[1]) > 4 or abs(bc[3] - bt[3]) > 4:
+                    fehler.append("%s %s: Höhe weicht ab" % (stil, name))
+                if stil != "variabel" and umriss(fc, gc, name) == umriss(ft, gt, name):
+                    fehler.append("%s %s: nicht geneigt" % (stil, name))
+    bericht.punkt("Kursive: jede Glyphe geneigt, Dickten und Höhen identisch mit %s (%d Vergleiche)" % (config.TEXT_NAME, gezaehlt),
+                  not fehler, fehler[:40])
 
     # 3. Master kompatibel, variable Fonts gebaut
     fehler = []
@@ -413,6 +420,18 @@ def pruefe(bericht):
             o = TTFont(po)
             if "CFF " not in o:
                 fehler.append("%s.otf: keine CFF-Umrisse" % d["datei"])
+                continue
+            flach = TTFont(po)
+            flach["CFF "].cff.desubroutinize()               # Hints können in Unterprogrammen stehen
+            cs = flach["CFF "].cff.topDictIndex[0].CharStrings
+            ohne = []
+            for g in ("H", "n", "o", "zero"):
+                c = cs[g]
+                c.decompile()
+                if not any(isinstance(x, str) and ("stem" in x) for x in c.program):
+                    ohne.append(g)
+            if ohne:
+                fehler.append("%s.otf: keine Stamm-Hints in %s" % (d["datei"], ", ".join(ohne)))
             if o.getBestCmap() != t.getBestCmap() or o.getGlyphOrder() != t.getGlyphOrder():
                 fehler.append("%s.otf: Zeichenzuordnung weicht von der TTF ab" % d["datei"])
                 continue
@@ -435,7 +454,7 @@ def pruefe(bericht):
                 if (bo.bounds is None) != (bt.bounds is None) or (bo.bounds and max(abs(a - b) for a, b in zip(bo.bounds, bt.bounds)) > 3):
                     fehler.append("%s.otf: Umriss von %s weicht von der TTF ab" % (d["datei"], g))
                     break
-    bericht.punkt("OTF: zu jeder statischen TTF gibt es eine OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen",
+    bericht.punkt("OTF: zu jeder statischen TTF gibt es eine gehintete OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen",
                   not fehler, fehler)
 
     # 6f. Dateigrößen: jede Font-Datei bleibt weit unter 64 MB
@@ -501,7 +520,8 @@ def pruefe(bericht):
 
 # ------------------------------------------------------------------ docs/ZEICHEN.md
 def zeichen_md(fonts, schn):
-    from cursive import uebernahme
+    from cursive import bau as kursivbau
+    weg = kursivbau.wege()
     z = []
     z.append("# Zeichentabelle")
     z.append("")
@@ -509,26 +529,31 @@ def zeichen_md(fonts, schn):
     z.append("")
     z.append("## Übersicht")
     z.append("")
-    z.append("| Datei | Codepunkte | Glyphen | neu gezeichnet | aus %s übernommen |" % config.TEXT_NAME)
-    z.append("|---|---:|---:|---:|---:|")
+    z.append("| Datei | Codepunkte | Glyphen | Skelett geneigt | Umriss geneigt | Komponenten |")
+    z.append("|---|---:|---:|---:|---:|---:|")
+    text400 = kursivbau._paar(400)[0]
+    geschert = set(n for n, g in text400.items() if g.konturen and not weg.get(n))
     for art in ARTEN:
         eintraege = [(d["datei"], fonts[(art, d["stil"])]) for d in schn[art]] + [(VF_DATEI[art], fonts[(art, "variabel")])]
         for datei, f in eintraege:
             cmap = f.getBestCmap()
             folge = [g for g in f.getGlyphOrder()]
             if art == "cursive":
-                neu = sum(1 for g in folge if uebernahme.neu_gezeichnet(g))
-                z.append("| `%s.ttf` | %d | %d | %d | %d |" % (datei, len(cmap), len(folge), neu, len(folge) - neu))
+                ske = sum(1 for g in folge if weg.get(g))
+                umr = sum(1 for g in folge if g in geschert)
+                z.append("| `%s.ttf` | %d | %d | %d | %d | %d |" % (datei, len(cmap), len(folge), ske, umr, len(folge) - ske - umr))
             else:
-                z.append("| `%s.ttf` | %d | %d | %d | – |" % (datei, len(cmap), len(folge), len(folge)))
+                z.append("| `%s.ttf` | %d | %d | – | – | – |" % (datei, len(cmap), len(folge)))
     z.append("")
-    z.append("In der Kursiven sind geneigt neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und "
-             "Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von %s." % config.TEXT_NAME)
+    z.append("Die Kursive (%s) ist %s eins zu eins, nur geneigt; jede Glyphe hat dieselbe Dickte. „Skelett geneigt“: "
+             "Die Mittellinie der Striche wird geneigt, dann zieht der Stift aus. „Umriss geneigt“: Der fertige Umriss von %s "
+             "wird geneigt (%s). „Komponenten“: zusammengesetzt aus anderen Glyphen oder leer."
+             % (config.CURSIVE_NAME, config.TEXT_NAME, config.TEXT_NAME, ", ".join("`%s`" % n for n in sorted(geschert))))
     z.append("")
     z.append("## Codepunkte je Familie und Schnitt")
     z.append("")
-    z.append("Spalten: P = %s, S = %s, C = %s; dahinter das Gewicht. `x` = vorhanden, `n` = in der Kursiven neu gezeichnet, "
-             "`ü` = in der Kursiven aus %s übernommen, `–` = fehlt." % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.TEXT_NAME))
+    z.append("Spalten: P = %s, S = %s, C = %s; dahinter das Gewicht. `x` = vorhanden, `–` = fehlt."
+             % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME))
     z.append("")
     spalten = []
     for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C")):
@@ -549,10 +574,7 @@ def zeichen_md(fonts, schn):
                 cmap = fonts[(art, stil)].getBestCmap()
                 if cp in cmap:
                     name = cmap[cp]
-                    if art == "cursive":
-                        zellen.append("n" if uebernahme.neu_gezeichnet(cmap[cp]) else "ü")
-                    else:
-                        zellen.append("x")
+                    zellen.append("x")
                 else:
                     zellen.append("–")
             ch = chr(cp)
@@ -586,18 +608,12 @@ def fontbakery_gruppen():
     va = lambda art: [os.path.join(VAR, VF_DATEI[art] + ".ttf")]
     D, T, C = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME
     gruppen = [("%s, statisch" % D, st("display")), ("%s, variabel" % D, va("display"))]
-    if config.CURSIVE_EIGENE_FAMILIE:
-        gruppen += [("%s, statisch" % T, st("text")), ("%s, statisch" % C, st("cursive"))]
-    else:
-        gruppen += [("%s mit Cursive, statisch" % T, sorted(st("text") + st("cursive")))]
-    gruppen += [("%s, variabel" % T, va("text")), ("%s, variabel" % C, va("cursive"))]
+    gruppen += [("%s mit %s, statisch" % (T, config.CURSIVE_STIL), sorted(st("text") + st("cursive")))]
+    gruppen += [("%s mit %s, variabel" % (T, config.CURSIVE_STIL), va("text") + va("cursive"))]
     # OTF: dieselben statischen Schnitte mit CFF-Umrissen
     otf = lambda art: [os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf") for d in schn[art]]
     gruppen.append(("%s, OTF" % D, otf("display")))
-    if config.CURSIVE_EIGENE_FAMILIE:
-        gruppen += [("%s, OTF" % T, otf("text")), ("%s, OTF" % C, otf("cursive"))]
-    else:
-        gruppen.append(("%s mit Cursive, OTF" % T, sorted(otf("text") + otf("cursive"))))
+    gruppen.append(("%s mit %s, OTF" % (T, config.CURSIVE_STIL), sorted(otf("text") + otf("cursive"))))
     return gruppen
 
 
@@ -608,7 +624,10 @@ def fontbakery():
         ziel = FB_JSON[:-5] + "-%d.json" % i
         if os.path.exists(ziel):
             os.remove(ziel)
-        cmd = [sys.executable, "-m", "fontbakery", "check-universal", "--json", ziel, "-l", "WARN", "--no-progress", "-q"] + dateien
+        # fontdata_namecheck fragt den Schriftnamen bei einem Online-Dienst ab: ausgeschlossen,
+        # damit der Lauf nichts nach außen schickt und ohne Netz dasselbe Ergebnis liefert
+        cmd = [sys.executable, "-m", "fontbakery", "check-universal", "--json", ziel, "-l", "WARN", "--no-progress", "-q",
+               "-x", "fontdata_namecheck"] + dateien
         print("[check] fontbakery: %s (%d Dateien) …" % (titel, len(dateien)), flush=True)
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if os.path.exists(ziel):
@@ -711,8 +730,8 @@ def pruefung_md(bericht):
     else:
         z.append("Kein Hinting-Bericht vorhanden (build.py noch nicht gelaufen).")
     z.append("")
-    z.append("Die OTF in `fonts/otf` tragen Ausrichtungszonen und Standardstämme (CFF), aber keine Stamm-Hints je Glyphe. "
-             "Für kleine Schrift auf Windows sind die gehinteten TTF die bessere Wahl.")
+    z.append("TTF: ttfautohint (TrueType-Anweisungen). OTF: otfautohint aus dem AFDKO (Stamm-Hints je Glyphe, dazu "
+             "Ausrichtungszonen und Standardstämme im Font). Beide rechnen nur aus den eigenen Umrissen.")
     z.append("")
     z.append("## Dateigrößen")
     z.append("")
@@ -729,6 +748,8 @@ def pruefung_md(bericht):
              "ohne Verlust an Form: TTF mit Komponenten für Akzentbuchstaben, OTF mit Unterprogrammen (cffsubr), WOFF2 mit Brotli.")
     z.append("")
     z.append("## fontbakery (Profil universal)")
+    z.append("")
+    z.append("Ohne die Prüfung `fontdata_namecheck`: Sie fragt den Schriftnamen bei einem Online-Dienst ab.")
     z.append("")
     erkl = {}
     if os.path.exists(ERKLAERUNGEN_DATEI):

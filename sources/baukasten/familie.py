@@ -56,7 +56,9 @@ def rezepte(formen):
     return rez
 
 
-def baue(formen, gewicht, schraeg=0.0):
+def baue(formen, gewicht, schraeg=0.0, zurichtung=None):
+    """zurichtung: Korrekturen der Vor- und Nachbreiten aus einem anderen Bau (Name -> (links, rechts)).
+    Damit übernimmt die geneigte Schrift exakt die Zurichtung der aufrechten."""
     P = formen.Param(gewicht)
     P.schraeg = schraeg
     P.schraeg_y0 = P.xh / 2.0
@@ -64,9 +66,14 @@ def baue(formen, gewicht, schraeg=0.0):
     gl = {}
     for name, f in rez.items():
         gl[name] = _rufe(f, P, rez)
-    regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
-    gl["__zurichtung__"] = kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl))
-    bericht = gl.pop("__zurichtung__")
+    if zurichtung is None:
+        regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
+        bericht = kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl))
+    else:
+        bericht = dict(zurichtung)
+        for name, (dl, dr) in bericht.items():
+            if name in gl:
+                kerning.anwenden(gl[name], dl, dr)
     ergaenze(gl, P, rez, formen)
     baue.bericht = bericht
     return gl
@@ -116,7 +123,8 @@ def ergaenze(gl, P, rez, formen):
 
     # --- kleine Ziffern: Nenner (gezeichnet), Zähler, Hoch- und Tiefstellung (Verweise)
     Pk = zeichen.klein_param(P)
-    Pk.schraeg = 0.0
+    Pk.schraeg = getattr(P, "schraeg", 0.0)                 # kleine Ziffern neigen sich mit
+    Pk.schraeg_y0 = getattr(P, "schraeg_y0", 0.0)
     for i, zn in enumerate(ZIFFERN):
         gl[zn + ".dnom"] = _rufe(rez[zn], Pk, rez)
         gl[zn + ".numr"] = _verweis(P, gl, zn + ".dnom", 0, P.cap - Pk.cap)
