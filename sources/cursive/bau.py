@@ -22,17 +22,10 @@ def baue(gewicht):
     for name, f in rez.items():
         if uebernahme.neu_gezeichnet(name) and "." not in name:
             gl[name] = _rufe(f, P, rez)
-    # Zurichtung: wie in Moritz Beat (gleiche Dickten, auch der Ziffern); nur die eigenen
-    # kursiven Formen werden neu gegen ihre Umgebung abgeglichen
-    regeln = getattr(formen, "KERNREGELN", None) or kerning.Regeln()
+    # Zurichtung: exakt wie in Moritz Beat (gleiche Vor- und Nachbreiten, gleiche Dickten)
     for name, (dl, dr) in text_bericht.items():
-        if name in gl and name not in formen.EIGENE_FORMEN:
+        if name in gl:
             kerning.anwenden(gl[name], dl, dr)
-    # Sollwerte stammen aus Moritz Beat; Bezug sind Buchstaben, die deren Zurichtung tragen
-    # (q und b mit geradem Stamm, o als Rundung)
-    kerning.zurichten(gl, P, regeln, kerning.glyphenart(gl), nur=list(formen.EIGENE_FORMEN),
-                      soll=kerning.sollwerte(text, textformen.Param(gewicht), regeln),
-                      links=("q", "o"), rechts=("b", "o"))
     # Ziffern: exakt die Dickten von Moritz Beat
     for zn in ZIFFERN:
         d = text[zn].breite - gl[zn].breite

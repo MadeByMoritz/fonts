@@ -385,7 +385,7 @@ def blatt_kursiv(thema, fam):
     b.titel("Fließtext mit kursiven Wörtern")
     kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Kursive", "unverändert", "gleich", "ruhig"}
     absatz = ("Im Fließtext stehen kursive Hervorhebungen mitten in der Zeile und dürfen nicht herausfallen. "
-              "Die Kursive zeichnet nur Buchstaben und Ziffern neu; Satzzeichen wie „ “ , . : ; ! ? ( ) "
+              "Die Kursive neigt nur Buchstaben und Ziffern; Satzzeichen wie „ “ , . : ; ! ? ( ) "
               "stammen unverändert aus " + config.TEXT_NAME + ". Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
               "Zeile ruhig bleibt – auch bei 2026 oder 12,50 €.")
     for datei, kdatei, gr in ((dn("text", "Regular"), dn("cursive", "Regular"), 30), (dn("text", "Bold"), dn("cursive", "Bold"), 30),
@@ -494,9 +494,9 @@ def blatt_vorschau(art, thema, fam):
     else:
         b.y += 30
         b.zeile(schrift(dn("cursive", "Bold")), config.CURSIVE_NAME, 130)
-        b.zeile(schrift(dn("cursive", "Regular")), "Hervorhebungen im Fließtext, eine echte Kursive", 54)
+        b.zeile(schrift(dn("cursive", "Regular")), "Hervorhebungen im Fließtext, dieselben Formen geneigt", 54)
         b.zeile(schrift(dn("cursive", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
-        b.zeile(schrift(dn("cursive", "Light")), "0123456789 – einstöckiges a, weiche Ein- und Ausläufe", 46)
+        b.zeile(schrift(dn("cursive", "Light")), "0123456789 – Dickten wie in der aufrechten Schrift", 46)
         b.zeile(schrift(dn("cursive", "ExtraLight")), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ stammen aus " + config.TEXT_NAME, 46)
     return b
 

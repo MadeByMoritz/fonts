@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="jcircumflex" format="2">
-  <advance width="240"/>
+  <advance width="247"/>
   <unicode hex="0135"/>
   <anchor x="-12" y="0" name="bottom"/>
   <anchor x="184" y="719" name="top"/>

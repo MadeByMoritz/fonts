@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.000 – Erste Veröffentlichung (2026-12-14)
+
+- Version 1.000 in allen Font-Dateien, im Magisk-Modul und im Apple-Profil.
+- Neu: `scripts/release.py` packt die Pakete einer Veröffentlichung nach `dist/` (alles zusammen, je Familie, nur Web, alle SVG, Quellen mit Herkunftsnachweis, dazu Magisk-Modul, Apple-Profil, eingebettete CSS und Schriftprobe als Einzeldateien).
+- Der Lizenztext liegt zusätzlich als `MOL1.0.txt` im Repo und in jedem Paket.
+- Neu: OTF (CFF) für alle 16 statischen Schnitte in `fonts/otf`, mit Ausrichtungszonen und Standardstämmen.
+- Neu: `css/fonts-eingebettet.css` mit den drei variablen Fonts als Daten in der Datei, für Seiten ohne weitere Dateien.
+- `scripts/check.py` prüft zusätzlich, dass jede OTF ihrer TTF entspricht und dass jede Font-Datei unter 64 MB bleibt.
+- Moritz Beat und Kursive: S, s, $ und alle Akzentbuchstaben mit S haben ein neues Rückgrat. Vorher schlug der Strich zwischen Wende und Mitte leicht aus (jede Hälfte wechselte die Krümmungsrichtung); jetzt läuft er in einer gleichmäßig auslaufenden Kurve in eine gerade Mitte.
+- Moritz Beat-Cursive ist jetzt Moritz Beat eins zu eins, nur um 10 Grad geneigt: dieselben Formen, dieselben Dickten. Die eigenen kursiven Formen (einstöckiges a, Ein- und Ausläufe an den Stämmen) entfallen, weil die beiden Schriften nebeneinander zu verschieden aussahen.
+
 ## 0.100 – Lizenz, Schriftprobe, weitere Plattformen (2026-12-14)
 
 - Lizenz: Moritz Open License (MOL) 1.0. Der Text steht in `LICENSE.md`, Name und URL stehen in den Font-Dateien.

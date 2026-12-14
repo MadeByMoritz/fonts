@@ -91,8 +91,8 @@ def _stat_wert(d):
     return w
 
 
-def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
-    font = TTFont(quelle)
+def _statisch_tabellen(font, art, d):
+    """Namen, Stilbits, Gewicht und STAT eines statischen Schnitts (TTF und OTF gleich)."""
     _gemeinsam(font, d["ps"])
     for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
         _name_weg(font, nid)
@@ -100,8 +100,28 @@ def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
         _name(font, nid, text)
     _stilbits(font, d["kursiv"], d["fett"])
     font["OS/2"].usWeightClass = d["gewicht"]
-    _gasp_ungehintet(font)
     _stat(font, art, [_stat_wert(d)])
+
+
+def statisch_otf(art, quelle, d, ziel_otf):
+    """OTF (CFF): dieselben Tabellen wie die TTF. Die Umrisse bleiben kubisch wie in den Quellen;
+    Zonen und Standardstämme stehen im Font, Stamm-Hints je Glyphe gibt es nicht."""
+    font = TTFont(quelle)
+    _statisch_tabellen(font, art, d)
+    cff = font["CFF "].cff
+    top = cff.topDictIndex[0]
+    cff.fontNames = [d["ps"]]
+    top.FullName = d["voll"]
+    top.FamilyName = d["typo_familie"]
+    top.Copyright = config.COPYRIGHT
+    top.version = config.VERSION
+    font.save(ziel_otf)
+
+
+def statisch(art, quelle, d, ziel_ttf, ziel_woff2, hinting=True):
+    font = TTFont(quelle)
+    _statisch_tabellen(font, art, d)
+    _gasp_ungehintet(font)
     zw = quelle[:-4] + "-fertig.ttf"
     font.save(zw)
     gehintet = False
@@ -169,12 +189,12 @@ def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
 def alles(art, aus, hinting=True):
     formen = importlib.import_module(art + ".formen")
     schn = namen.schnitte(config, art, formen.INSTANZEN)
-    for unter in ("ttf", "variable", "webfonts"):
+    for unter in ("ttf", "otf", "variable", "webfonts"):
         os.makedirs(os.path.join(WURZEL, "fonts", unter), exist_ok=True)
     # alte Dateien dieser Familie entfernen
     stamm = namen.dateistamm(config, art)
     alt = set(d["datei"] for d in schn) | {stamm + "[wght]"}
-    for unter in ("ttf", "variable", "webfonts"):
+    for unter in ("ttf", "otf", "variable", "webfonts"):
         ordner = os.path.join(WURZEL, "fonts", unter)
         for f in os.listdir(ordner):
             if os.path.splitext(f)[0] in alt:
@@ -186,6 +206,8 @@ def alles(art, aus, hinting=True):
                       os.path.join(WURZEL, "fonts", "ttf", d["datei"] + ".ttf"),
                       os.path.join(WURZEL, "fonts", "webfonts", d["datei"] + ".woff2"), hinting)
         bericht.append("%s\t%s" % (d["datei"], "ttfautohint" if ok else "ungehintet"))
+        statisch_otf(art, os.path.join(aus, "otf", d["ps"] + ".otf"), d,
+                     os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf"))
     vf = stamm + "[wght]"
     variabel(art, os.path.join(aus, stamm + "-VF.ttf"), schn,
              os.path.join(WURZEL, "fonts", "variable", vf + ".ttf"),

@@ -97,6 +97,14 @@ def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0):
         postscriptUnderlinePosition=-110, postscriptUnderlineThickness=64,
         openTypeOS2StrikeoutPosition=290, openTypeOS2StrikeoutSize=64,
     )
+    # Ausrichtungszonen und Standardstämme für die OTF (CFF): Grundlinie, x-Höhe, Versalhöhe,
+    # Oberlänge jeweils mit dem Überhang der Rundungen; darunter die Unterlänge
+    ueber = max(int(round(getattr(P, "os", 0.0))), 8)
+    info["postscriptBlueValues"] = [-ueber, 0, int(P.xh), int(P.xh) + ueber, int(P.cap), int(P.cap) + ueber,
+                                    int(P.asc), int(P.asc) + ueber]
+    info["postscriptOtherBlues"] = [int(P.desc) - ueber, int(P.desc)]
+    info["postscriptStemSnapH"] = [int(round(2 * P.hy))]
+    info["postscriptStemSnapV"] = [int(round(2 * P.hx))]
     if cfg.LICENSE_URL:
         info["openTypeNameLicenseURL"] = cfg.LICENSE_URL
     if kursivwinkel:

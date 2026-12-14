@@ -2,9 +2,10 @@
 # Author: Moritz
 # Baut alle drei Schriften vollständig aus den Quellen:
 #   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
-#   2. variable TTF (fontmake), statische TTF je Schnitt (Interpolation, Überlappungen entfernt)
+#   2. variable TTF (fontmake), statische TTF und OTF je Schnitt (Interpolation, Überlappungen entfernt)
 #   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
-#   4. WOFF2, das Magisk-Modul für Android, das Profil für Apple-Geräte, css/fonts.css
+#   4. WOFF2, das Magisk-Modul für Android, das Profil für Apple-Geräte, css/fonts.css und
+#      css/fonts-eingebettet.css (Fonts als Daten in der CSS-Datei, zum Einbetten in eine HTML-Seite)
 #   5. Vorschauen (specimen.py) und Prüfung (check.py)
 #
 #   python3 scripts/build.py                 alles
@@ -142,6 +143,12 @@ def baue_fonts(art, ds):
     fontmake(["-m", ds_bau, "-o", "ttf", "-i", "--output-dir", os.path.join(aus, "ttf"),
               "--no-production-names", "--overlaps-backend", "pathops", "--flatten-components"])
     log("%s: statische TTF gebaut (%.0f s)" % (art, time.time() - t))
+    # OTF in einem eigenen Lauf: zusammen mit den TTF gebaut, würden deren Komponenten aufgelöst
+    # (Akzentbuchstaben als volle Umrisse) und die TTF fast doppelt so groß
+    t = time.time()
+    fontmake(["-m", ds_bau, "-o", "otf", "-i", "--output-dir", os.path.join(aus, "otf"),
+              "--no-production-names", "--overlaps-backend", "pathops"])
+    log("%s: statische OTF gebaut (%.0f s)" % (art, time.time() - t))
     return aus
 
 
@@ -276,6 +283,27 @@ def css_schreiben():
     os.makedirs(os.path.join(WURZEL, "css"), exist_ok=True)
     with open(os.path.join(WURZEL, "css", "fonts.css"), "w") as f:
         f.write("\n".join(z))
+    # Dieselbe Datei mit eingebetteten Fonts: jede WOFF2 steht als Daten-URL in der CSS-Datei.
+    # Der Inhalt lässt sich in ein <style>-Element kopieren; die Seite braucht dann keine Font-Dateien.
+    import base64
+    web = os.path.join(WURZEL, "fonts", "webfonts")
+    daten = {}
+    for art in REIHENFOLGE:
+        pfad = os.path.join(web, namen.variabel_datei(config, art) + ".woff2")
+        if not os.path.exists(pfad):
+            log("css/fonts-eingebettet.css übersprungen (es fehlen Fonts)")
+            return
+        with open(pfad, "rb") as f:
+            daten[url(art)] = "data:font/woff2;base64," + base64.b64encode(f.read()).decode("ascii")
+    text = "\n".join(z)
+    for alt, neu in daten.items():
+        text = text.replace(alt, neu)
+    text = text.replace("   Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.\n",
+                        "   Die Fonts sind als WOFF2 in dieser Datei eingebettet (Daten-URLs); es werden keine\n"
+                        "   weiteren Dateien und kein CDN gebraucht. Für eine einzelne HTML-Seite den Inhalt in ein\n"
+                        "   <style>-Element kopieren.\n")
+    with open(os.path.join(WURZEL, "css", "fonts-eingebettet.css"), "w") as f:
+        f.write(text)
 
 
 # ------------------------------------------------------------------ 4. Ablauf
@@ -292,7 +320,7 @@ def main():
     t0 = time.time()
     if not a.nur:
         # Vollbau: alte Font-Dateien entfernen (zum Beispiel nach einer Umbenennung)
-        for unter in ("ttf", "variable", "webfonts"):
+        for unter in ("ttf", "otf", "variable", "webfonts"):
             ordner = os.path.join(WURZEL, "fonts", unter)
             if os.path.exists(ordner):
                 shutil.rmtree(ordner)

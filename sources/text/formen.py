@@ -279,7 +279,53 @@ def _s(P, W=None, H=None, st=None):
     return g.fertig(P.sr * 0.85, W, P.sr * 0.85)
 
 
+def _klothoide(theta, u1, n=120):
+    """Punkt und Richtung einer Kurve der Länge 1, die senkrecht nach unten beginnt und deren
+    Krümmung gleichmäßig auf null abnimmt (Gesamtdrehung theta nach links). u1 = Anteil der Länge."""
+    x = y = 0.0
+    m = max(6, int(n * u1))
+    du = u1 / m
+    for i in range(m):
+        u = (i + 0.5) * du
+        psi = -math.pi / 2.0 + 2.0 * theta * (u - u * u / 2.0)
+        x += math.cos(psi) * du
+        y += math.sin(psi) * du
+    psi = -math.pi / 2.0 + 2.0 * theta * (u1 - u1 * u1 / 2.0)
+    return (x, y), (math.cos(psi), math.sin(psi))
+
+
+def _wende(dx, dy, phi):
+    """Halbes S-Rückgrat: von der Wende (senkrechte Tangente) in einer Kurve mit gleichmäßig
+    abnehmender Krümmung in eine Gerade der Neigung phi. dx, dy = Weg bis zur Mitte.
+    Liefert (Länge der Kurve, Länge der Geraden, Radius an der Wende)."""
+    theta = math.pi / 2.0 - phi
+    (fx, fy), _ = _klothoide(theta, 1.0)
+    fy = -fy
+    c, sn = math.cos(phi), math.sin(phi)
+    det = fx * sn - fy * c
+    l1 = (dx * sn - dy * c) / det
+    l2 = (fx * dy - fy * dx) / det
+    return l1, l2, l1 / (2.0 * theta)
+
+
+def _wende_flach(dx, dy):
+    """Kleinste Neigung der Mitte: die Kurve reicht dann von der Wende bis zur Mitte,
+    die Gerade hat die Länge null. Flacher geht es ohne Ausschlag nicht."""
+    lo, hi = math.radians(0.5), math.radians(50)
+    for _ in range(40):
+        mi = (lo + hi) / 2.0
+        if _wende(dx, dy, mi)[1] < 0:
+            lo = mi
+        else:
+            hi = mi
+    return hi
+
+
 def _s_form(g, P, W, H, st, y0=0.0):
+    """S-Form. Das Rückgrat verlässt jede Wende in einer Kurve, deren Krümmung gleichmäßig
+    auf null abnimmt, und läuft dann als Gerade durch die Mitte. So wechselt der Strich
+    ohne Ausschlag und ohne Knick von links oben nach rechts unten."""
+    from baukasten.geometrie import _passe
     yt, yb = y0 + H + P.os - st.hy, y0 - P.os + st.hy
     xm = W / 2.0
     xlu, xru = st.hx * 1.12, W - st.hx * 1.25        # oberer Bogen etwas schmaler
@@ -289,15 +335,39 @@ def _s_form(g, P, W, H, st, y0=0.0):
     yl = (yb + ymid) / 2.0 - st.hy * 0.52            # Höhe der rechten Wende unten
     ryu, ryl = yt - yu, yl - yb
     ks = 0.57
+    # Mitte des Rückgrats: auf der Verbindung der beiden Wenden, in der Höhe ymid
+    xc = xlu + (xrl - xlu) * (yu - ymid) / (yu - yl)
+    du, dl = (xc - xlu, yu - ymid), (xrl - xc, ymid - yl)
+    flach = max(_wende_flach(*du), _wende_flach(*dl))
+    phi = flach + math.radians(5.0)                  # flachste Lösung hätte keine Gerade; 5 Grad steiler
+    sm = interp(P.gewicht, {200: 1.0, 400: 1.03, 700: 1.05})   # Mitte etwas kräftiger: der Stift ist quer schmaler
+
+    def haelfte(d):
+        """Zwei Kurvenstücke der Wende in Koordinaten ab der Wende (x zur Mitte, y nach unten negativ)."""
+        l1, l2, _ = _wende(d[0], d[1], phi)
+        theta = math.pi / 2.0 - phi
+        pts = []
+        for u in (0.0, 0.25, 0.5, 0.75, 1.0):
+            (x, y), t = _klothoide(theta, u) if u > 0 else ((0.0, 0.0), (0.0, -1.0))
+            pts.append(((x * l1, y * l1), t))
+        out = []
+        for i in (0, 2):
+            (qa, ta), (m, _), (qb, tb) = pts[i], pts[i + 1], pts[i + 2]
+            sehne = math.hypot(qb[0] - qa[0], qb[1] - qa[1])
+            h1, h2 = _passe(qa, qb, ta, tb, m, sehne / 3.0, sehne / 3.0, 1.0)
+            out.append((h1, h2, qb))
+        return out
+
     p = Pfad(*ellpunkt(xm, yu, xru - xm, ryu, 36)).ell(xm, yu, xru - xm, ryu, 36, 90, ks / KREIS)
     p.bogen(xlu, yu, "h", ks)
-    wi = math.radians(-27 - 12 * (H / W - 1.0))
-    d = (math.cos(wi), math.sin(wi))
-    a = (yu - ymid) * 0.58
-    b = (xm - xlu) * 0.56
-    c = (xm, ymid)
-    p.kurve((xlu, yu - a), (c[0] - d[0] * b, c[1] - d[1] * b), c)
-    p.kurve((c[0] + d[0] * b, c[1] + d[1] * b), (xrl, yl + a), (xrl, yl))
+    for h1, h2, q in haelfte(du):                    # obere Wende: von links oben zur Mitte
+        p.kurve((xlu + h1[0], yu + h1[1]), (xlu + h2[0], yu + h2[1]), (xlu + q[0], yu + q[1]))
+    unten = haelfte(dl)                              # untere Wende: punktgespiegelt, rückwärts durchlaufen
+    f = lambda v: (xrl - v[0], yl - v[1])
+    p.s[-1] = sm
+    p.linie(*f(unten[1][2]), s=sm)                   # die Gerade durch die Mitte
+    p.kurve(f(unten[1][1]), f(unten[1][0]), f(unten[0][2]))
+    p.kurve(f(unten[0][1]), f(unten[0][0]), (xrl, yl))
     p.bogen(xm, yb, "v", ks)
     p.ell(xm, yl, xm - xll, ryl, 270, 216, ks / KREIS)
     g.strich(p, st)

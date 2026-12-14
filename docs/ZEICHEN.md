@@ -1,6 +1,6 @@
 # Zeichentabelle
 
-Automatisch erzeugt von `scripts/check.py` aus den fertigen Dateien in `fonts/ttf` und `fonts/variable`.
+Automatisch erzeugt von `scripts/check.py` aus den fertigen Dateien in `fonts/ttf` und `fonts/variable`. Die OTF in `fonts/otf` haben denselben Zeichensatz wie die TTF.
 
 ## Übersicht
 
@@ -26,7 +26,7 @@ Automatisch erzeugt von `scripts/check.py` aus den fertigen Dateien in `fonts/tt
 | `MoritzBeat-CursiveBold.ttf` | 443 | 530 | 293 | 237 |
 | `MoritzBeat-Cursive[wght].ttf` | 443 | 530 | 293 | 237 |
 
-In der Kursiven sind neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von Moritz Beat.
+In der Kursiven sind geneigt neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von Moritz Beat.
 
 ## Codepunkte je Familie und Schnitt
 

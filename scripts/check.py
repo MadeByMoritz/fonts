@@ -399,6 +399,60 @@ def pruefe(bericht):
             fehler.append("%s.woff2 weicht von der TTF ab" % name)
     bericht.punkt("Webfonts: zu jeder TTF gibt es eine lesbare WOFF2 mit gleichem Inhalt", not fehler, fehler)
 
+    # 6e. OTF: zu jedem statischen Schnitt eine OTF mit demselben Inhalt wie die TTF
+    fehler = []
+    otf = os.path.join(WURZEL, "fonts", "otf")
+    merkmale = lambda f, t: sorted(set(r.FeatureTag for r in f[t].table.FeatureList.FeatureRecord)) if t in f else []
+    for art in ARTEN:
+        for d in schn[art]:
+            t = fonts[(art, d["stil"])]
+            po = os.path.join(otf, d["datei"] + ".otf")
+            if not os.path.exists(po):
+                fehler.append("%s.otf fehlt" % d["datei"])
+                continue
+            o = TTFont(po)
+            if "CFF " not in o:
+                fehler.append("%s.otf: keine CFF-Umrisse" % d["datei"])
+            if o.getBestCmap() != t.getBestCmap() or o.getGlyphOrder() != t.getGlyphOrder():
+                fehler.append("%s.otf: Zeichenzuordnung weicht von der TTF ab" % d["datei"])
+                continue
+            ab = [g for g in t.getGlyphOrder() if o["hmtx"][g][0] != t["hmtx"][g][0]]
+            if ab:
+                fehler.append("%s.otf: Dickten weichen ab bei %s" % (d["datei"], ", ".join(ab[:8])))
+            for nid in (0, 1, 2, 4, 5, 6, 13, 14, 16, 17):
+                if o["name"].getDebugName(nid) != t["name"].getDebugName(nid):
+                    fehler.append("%s.otf: Name %d weicht ab" % (d["datei"], nid))
+            if merkmale(o, "GSUB") != merkmale(t, "GSUB") or merkmale(o, "GPOS") != merkmale(t, "GPOS"):
+                fehler.append("%s.otf: Features weichen ab" % d["datei"])
+            for feld in ("usWeightClass", "fsSelection", "sTypoAscender", "sTypoDescender", "usWinAscent", "usWinDescent"):
+                if getattr(o["OS/2"], feld) != getattr(t["OS/2"], feld):
+                    fehler.append("%s.otf: OS/2 %s weicht ab" % (d["datei"], feld))
+            # Umrisse: gleiche Ausdehnung wie in der TTF (dort sind die Kurven quadratisch angenähert)
+            go, gt = o.getGlyphSet(), t.getGlyphSet()
+            for g in t.getGlyphOrder():
+                bo, bt = BoundsPen(go), BoundsPen(gt)
+                go[g].draw(bo); gt[g].draw(bt)
+                if (bo.bounds is None) != (bt.bounds is None) or (bo.bounds and max(abs(a - b) for a, b in zip(bo.bounds, bt.bounds)) > 3):
+                    fehler.append("%s.otf: Umriss von %s weicht von der TTF ab" % (d["datei"], g))
+                    break
+    bericht.punkt("OTF: zu jeder statischen TTF gibt es eine OTF mit gleichen Zeichen, Dickten, Namen, Features und Umrissen",
+                  not fehler, fehler)
+
+    # 6f. Dateigrößen: jede Font-Datei bleibt weit unter 64 MB
+    fehler = []
+    groessen = []
+    for unter in ("ttf", "otf", "variable", "webfonts"):
+        ordner = os.path.join(WURZEL, "fonts", unter)
+        for datei in sorted(os.listdir(ordner)) if os.path.isdir(ordner) else []:
+            n = os.path.getsize(os.path.join(ordner, datei))
+            groessen.append((n, "fonts/%s/%s" % (unter, datei)))
+            if n >= 64 * 1024 * 1024:
+                fehler.append("%s ist %d MB groß" % (datei, n // (1024 * 1024)))
+    bericht.groessen = sorted(groessen, reverse=True)
+    gr = bericht.groessen[0] if groessen else (0, "–")
+    bericht.punkt("Dateigrößen: alle %d Font-Dateien unter 64 MB (größte: %s mit %d KB)"
+                  % (len(groessen), gr[1], round(gr[0] / 1024.0)), not fehler and bool(groessen), fehler)
+
     # 7. Unterscheidungspaare
     fehler = []
     tabelle = []
@@ -451,7 +505,7 @@ def zeichen_md(fonts, schn):
     z = []
     z.append("# Zeichentabelle")
     z.append("")
-    z.append("Automatisch erzeugt von `scripts/check.py` aus den fertigen Dateien in `fonts/ttf` und `fonts/variable`.")
+    z.append("Automatisch erzeugt von `scripts/check.py` aus den fertigen Dateien in `fonts/ttf` und `fonts/variable`. Die OTF in `fonts/otf` haben denselben Zeichensatz wie die TTF.")
     z.append("")
     z.append("## Übersicht")
     z.append("")
@@ -468,7 +522,7 @@ def zeichen_md(fonts, schn):
             else:
                 z.append("| `%s.ttf` | %d | %d | %d | – |" % (datei, len(cmap), len(folge), len(folge)))
     z.append("")
-    z.append("In der Kursiven sind neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und "
+    z.append("In der Kursiven sind geneigt neu gezeichnet: A–Z, a–z, 0–9 mit ihren Ziffernvarianten sowie alle Akzent- und "
              "Sonderbuchstaben. Alles andere stammt in Umriss und Dickte aus dem gleich schweren Schnitt von %s." % config.TEXT_NAME)
     z.append("")
     z.append("## Codepunkte je Familie und Schnitt")
@@ -537,6 +591,13 @@ def fontbakery_gruppen():
     else:
         gruppen += [("%s mit Cursive, statisch" % T, sorted(st("text") + st("cursive")))]
     gruppen += [("%s, variabel" % T, va("text")), ("%s, variabel" % C, va("cursive"))]
+    # OTF: dieselben statischen Schnitte mit CFF-Umrissen
+    otf = lambda art: [os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf") for d in schn[art]]
+    gruppen.append(("%s, OTF" % D, otf("display")))
+    if config.CURSIVE_EIGENE_FAMILIE:
+        gruppen += [("%s, OTF" % T, otf("text")), ("%s, OTF" % C, otf("cursive"))]
+    else:
+        gruppen.append(("%s mit Cursive, OTF" % T, sorted(otf("text") + otf("cursive"))))
     return gruppen
 
 
@@ -649,6 +710,23 @@ def pruefung_md(bericht):
                     z.append("| `%s` | %s |" % (a, b))
     else:
         z.append("Kein Hinting-Bericht vorhanden (build.py noch nicht gelaufen).")
+    z.append("")
+    z.append("Die OTF in `fonts/otf` tragen Ausrichtungszonen und Standardstämme (CFF), aber keine Stamm-Hints je Glyphe. "
+             "Für kleine Schrift auf Windows sind die gehinteten TTF die bessere Wahl.")
+    z.append("")
+    z.append("## Dateigrößen")
+    z.append("")
+    z.append("| Ordner | Dateien | zusammen | größte Datei |")
+    z.append("|---|---:|---:|---|")
+    kb = lambda n: ("%d KB" % round(n / 1024.0))
+    for unter in ("ttf", "otf", "variable", "webfonts"):
+        teil = [(n, p) for n, p in getattr(bericht, "groessen", []) if p.startswith("fonts/%s/" % unter)]
+        if teil:
+            z.append("| `fonts/%s` | %d | %s | `%s` (%s) |" % (unter, len(teil), kb(sum(n for n, _ in teil)),
+                                                             os.path.basename(teil[0][1]), kb(teil[0][0])))
+    z.append("")
+    z.append("Die Grenze von 64 MB je Datei wird in keinem Format auch nur annähernd erreicht. Platz gespart wird nur "
+             "ohne Verlust an Form: TTF mit Komponenten für Akzentbuchstaben, OTF mit Unterprogrammen (cffsubr), WOFF2 mit Brotli.")
     z.append("")
     z.append("## fontbakery (Profil universal)")
     z.append("")

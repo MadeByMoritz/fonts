@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="scedilla" format="2">
-  <advance width="498"/>
+  <advance width="500"/>
   <unicode hex="015F"/>
   <anchor x="201" y="0" name="bottom"/>
-  <anchor x="292" y="520" name="top"/>
+  <anchor x="293" y="520" name="top"/>
   <outline>
     <component base="s"/>
     <component base="uni0327" xOffset="201"/>

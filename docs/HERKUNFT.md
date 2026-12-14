@@ -27,7 +27,7 @@ Quelle der Wahrheit ist Code. Jede Form ist als Skelett aus Geraden und Bögen b
 | Glyphen-Behälter | `sources/baukasten/glyphe.py` | sammelt Striche, Flächen, Komponenten, Anker; neigt das Skelett für die Kursive |
 | Buchstaben und Ziffern, Display | `sources/display/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen auf dem 20er-Raster der Wortmarke |
 | Buchstaben und Ziffern, Text | `sources/text/formen.py` | Parameter je Gewicht und ein Rezept je Zeichen (Superellipsen-Bögen, weiche Enden) |
-| Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py`, `sources/cursive/uebernahme.py` | eigene kursive Formen, Neigung des Skeletts, Übernahme-Liste für alles andere |
+| Kursive | `sources/cursive/formen.py`, `sources/cursive/bau.py`, `sources/cursive/uebernahme.py` | Neigung des Skeletts, Übernahme-Liste für alles andere |
 | Satzzeichen, Symbole, Pfeile | `sources/baukasten/zeichen.py` | gemeinsamer Bauplan; jede Familie zeichnet mit eigenem Stift, eigener Punktform, eigenen Maßen |
 | Akzente und Akzentbuchstaben | `sources/baukasten/akzente.py` | kombinierende Zeichen mit Ankern; Akzentbuchstaben als Komponenten |
 | Abgeleitete Zeichen | `sources/baukasten/familie.py` | Tabellen- und Mediävalziffern, Hoch-/Tiefstellungen, Brüche, Versal-Satzzeichen |
@@ -42,7 +42,7 @@ Die UFO-Master in `sources/*/masters` und die Dateien `features.fea` werden bei 
 - **A–Z, a–z, 0–9 und Sonderbuchstaben** (ß, ẞ, Æ, Œ, Ø, Ð, Þ, ŋ, ð, þ, ſ, ĸ, ƒ, &, ?): je ein Rezept in `display/formen.py` bzw. `text/formen.py`. Die Rezepte nennen nur Maße des Schnitts (Versalhöhe, x-Höhe, Stiftstärke, Radien, Breiten) und Punkte des Skeletts.
 - **Akzentbuchstaben**: Komponenten aus Grundbuchstabe und Akzent. Welcher Buchstabe aus welchen Teilen besteht, stammt aus den Unicode-Daten der Python-Standardbibliothek (`unicodedata.decomposition`), nicht aus einer Schrift. Die Lage der Akzente ergibt sich aus selbst gesetzten Ankern.
 - **Satzzeichen, Rechenzeichen, Währung, Pfeile, Oberflächen-Symbole**: Rezepte in `baukasten/zeichen.py`. Währungs- und Kreiszeichen setzen sich aus den eigenen Buchstaben der jeweiligen Familie zusammen (zum Beispiel $ aus S und zwei Strichen, @ aus Ring und kleinem a).
-- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Beat mit um 10 Grad geneigtem Skelett, dazu eigene Formen (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Beat; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
+- **Kursive**: Buchstaben und Ziffern entstehen aus den Rezepten von Moritz Beat mit um 10 Grad geneigtem Skelett (`cursive/formen.py`). Alle anderen Glyphen sind dieselben Objekte wie im gleich schweren Schnitt von Moritz Beat; `scripts/check.py` vergleicht Umriss und Dickte in den fertigen Fonts.
 - **.notdef**: eigenes Kästchen mit Diagonale (`baukasten/zeichen.py`).
 
 ### Was keine Schriftdaten sind
@@ -60,7 +60,8 @@ Alle Werkzeuge sind Open Source und liefern keine Buchstabenformen. Die Versione
 |---|---|---|
 | Python | 3.13.5 | Skripte |
 | fontTools | 4.69.1 | Tabellen lesen und schreiben, Designspace, WOFF2, Glyphennamen |
-| fontmake | 3.12.2 | Bau der variablen und statischen TTF aus UFO und Designspace |
+| fontmake | 3.12.2 | Bau der variablen TTF und der statischen TTF und OTF aus UFO und Designspace |
+| cffsubr | 0.4.0 | Abhängigkeit von fontmake: verdichtet die Umrisse der OTF zu Unterprogrammen |
 | ufo2ft | 3.11.0 | Übersetzung UFO → TrueType, Features `kern`, `mark`, `mkmk` aus eigenen Kerning-Werten und Ankern |
 | ufoLib2 | 0.19.1 | UFO schreiben und lesen |
 | skia-pathops | 0.9.2 | Überlappungen in den statischen Schnitten entfernen |

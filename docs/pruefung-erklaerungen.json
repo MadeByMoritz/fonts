@@ -9,5 +9,6 @@
   "contour_count": "Die Prüfung vergleicht die Zahl der Konturen mit dem, was in einer Sammlung anderer Schriften üblich ist. Abweichungen sind hier Entwurf: zum Beispiel das @ als geschlossener Ring mit eingestelltem a, das ™ mit Unterstrich, ª und º mit Unterstrich, das konstruierte & der Display.",
   "mandatory_avar_table": "Die Gewichtsachse verläuft zwischen den Mastern linear; eine avar-Tabelle ist nicht nötig.",
   "overlapping_path_segments": "Betrifft einzelne Zeichen, in denen zwei Striche mit deckungsgleichen Eckrundungen aufeinanderliegen (zum Beispiel Stamm und Arm am selben Eckpunkt) oder in denen nach dem Entfernen der Überlappungen ein doppelter Kurvenabschnitt stehen bleibt. Die Darstellung ist davon nicht betroffen.",
-  "soft_hyphen": "U+00AD gehört zum Pflicht-Zeichensatz des Auftrags."
+  "soft_hyphen": "U+00AD gehört zum Pflicht-Zeichensatz des Auftrags.",
+  "unreachable_glyphs": "Betrifft nur die OTF: caroncomb.alt und commaturnedabovecomb sind die Akzentformen für ď, ľ, ť und ģ. In den TTF hängen sie als Komponenten an diesen Buchstaben; in den OTF sind die Buchstaben als volle Umrisse gespeichert, die beiden Akzentglyphen bleiben ohne Verweis stehen. Sie stören nicht und kosten wenige Byte."
 }

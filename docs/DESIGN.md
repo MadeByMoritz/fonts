@@ -84,6 +84,7 @@ Entscheidungen:
 
 - Zweistöckiges a, einstöckiges g, l mit Bogen nach rechts, 1 mit Fahne und flacher Oberkante.
 - Offene Öffnungen bei a, c, e, s; die Enden sind quer zum Strich geschnitten.
+- S, s und $: Das Rückgrat verlässt jede Wende in einer Kurve, deren Krümmung gleichmäßig auf null abnimmt, und läuft als Gerade durch die Mitte. Die Gerade ist 5 Grad steiler als die flachste Lösung ohne Gerade (Neigung der Mitte im Versal-S: 14 Grad im ExtraLight, 18,5 Grad im Bold). Jede Hälfte hat nur eine Krümmungsrichtung; die Mitte ist in den fetten Schnitten bis 5 % kräftiger ausgezogen, weil der Stift quer schmaler ist.
 - Die 0 ist deutlich schmaler als das O (Dickte der Null 641, des O 796 im Regular; Tabellenziffern 632); die durchgestrichene Null kommt über `zero`.
 - Punkte sind leicht eckig gespannte Kreise, passend zum i-Punkt. Komma, Anführungszeichen und Apostroph sind schlichte, leicht schräge Striche: „ ‚ , ’ ” neigen sich wie /, “ und ‘ gespiegelt.
 - @: geschlossener Ring mit dem kleinen zweistöckigen a; das a ist auf 64 % verkleinert und hat fast die Strichstärke des Rings.
@@ -92,10 +93,10 @@ Entscheidungen:
 ## Moritz Beat-Cursive
 
 - Neigung 10 Grad. Geneigt wird das Skelett um die halbe x-Höhe; der Stift zieht danach aus. Die Strichstärken in den Rundungen bleiben dadurch gleichmäßig.
-- Eigene Formen: einstöckiges a; Einlauf von links oben an i, j, m, n, p, r, u; Auslauf nach rechts unten an a, d, h, i, l, m, n, u. Das g bleibt einstöckig und schlicht.
-- Versalien, Ziffern und die übrigen Kleinbuchstaben sind die geneigten Formen von Moritz Beat und behalten deren Vor- und Nachbreiten. Die Ziffern haben exakt dieselben Dickten.
-- Laufweite: Die beiden Testsätze laufen in allen Gewichten 0,9 bis 1,5 % breiter als in Moritz Beat. Die eigenen kursiven Formen werden mit den Sollwerten von Moritz Beat zugerichtet.
-- Neu gezeichnet sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Beat (`sources/cursive/uebernahme.py`).
+- Die Kursive ist Moritz Beat eins zu eins, nur geneigt: dieselben Rezepte für alle Buchstaben und Ziffern, keine eigenen kursiven Formen. So entschieden von Moritz am 14.12.2026, nachdem die erste Fassung (einstöckiges a, Ein- und Ausläufe an den Stämmen) neben Moritz Beat zu verschieden aussah.
+- Die Ziffern haben exakt dieselben Dickten wie in Moritz Beat; Tabellen bleiben beim Wechsel zwischen aufrecht und kursiv stehen.
+- Laufweite: Vor- und Nachbreiten und damit alle Dickten sind dieselben wie in Moritz Beat. Das Kerning wird aus den geneigten Umrissen mit den Sollwerten von Moritz Beat berechnet.
+- Geneigt neu ausgezogen sind A–Z, a–z, 0–9 mit ihren Varianten (Mediäval, tabellarisch, durchgestrichene Null) und alle Akzent- und Sonderbuchstaben einschließlich ƒ. Alles andere – auch Hoch- und Tiefstellungen, Brüche, ª, º, µ, π, Ω, №, ™ und @ – stammt unverändert aus Moritz Beat (`sources/cursive/uebernahme.py`).
 - Die Akzente sind die aufrechten Akzente von Moritz Beat; ihre Lage folgt den geneigten Ankern der kursiven Grundbuchstaben.
 
 ## Zurichtung und Kerning
@@ -133,12 +134,14 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 
 - **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je drei (200, 400, 700) statt der geforderten mindestens zwei.
 - **Mediävalziffern** gibt es nach Rücksprache in allen drei Schriften, nicht nur in der Display.
+- **Kursive ohne eigene Formen**: Der Auftrag verlangt eine Kursive mit eigenen Formen. Auf Wunsch von Moritz (14.12.2026) ist Moritz Beat-Cursive stattdessen Moritz Beat eins zu eins, nur geneigt. Geneigt wird weiterhin das Skelett und nicht der fertige Umriss, damit die Strichstärken in den Rundungen gleichmäßig bleiben.
 - **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
 - **Zusätzliche Codepunkte**: Ω U+03A9, Δ U+0394 und μ U+03BC zeigen auf dieselben Glyphen wie U+2126, U+2206 und U+00B5, weil Tastaturen und Texte meist die griechischen Codepunkte liefern.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
+- **Zusätzliche Formate**: OTF (CFF) für alle statischen Schnitte und `css/fonts-eingebettet.css`, auf Wunsch von Moritz (14.12.2026). Die OTF haben Ausrichtungszonen und Standardstämme, aber keine Stamm-Hints je Glyphe; dafür wäre ein weiteres Werkzeug nötig.
 - **Namen der Kursiven**: Der volle Name ist wie verlangt „Moritz Beat-Cursive“ (mit Gewicht „Moritz Beat-Cursive Bold“). Damit Windows die Stilverknüpfung erkennt, lautet der Stil in der alten Namenstabelle „Italic“ bzw. „Bold Italic“ (Name 2); der Stil in der typografischen Namenstabelle (Name 17) ist „Cursive“, „Bold Cursive“, „Light Cursive“ und so weiter.
-- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
-- **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters.
+- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/release.py` (Pakete einer Veröffentlichung), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
+- **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters; derselbe Text liegt als `MOL1.0.txt` bei (von Moritz geliefert).
 - **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
 - **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
 - **Farben der Kachel 343.im** stammen aus dem Styleguide-Repo (Türkis `#00B8D9`, Koralle `#FF4D3D`), weil der Auftrag keine Werte nennt.
