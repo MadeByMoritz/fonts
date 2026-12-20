@@ -152,6 +152,71 @@
     "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
    ],
    [
+    "contour_count",
+    "MoritzRhythm-Bold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-BoldItalic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-ExtraLight.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-ExtraLightItalic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-Italic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-Light.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-LightItalic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-Medium.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-MediumItalic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-Regular.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-SemiBold.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "contour_count",
+    "MoritzRhythm-SemiBoldItalic.ttf",
+    "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may s"
+   ],
+   [
+    "interpolation_issues",
+    "MoritzRhythm[wght].ttf",
+    "Interpolation issues were found in the font: - Contour 1 start point differs in glyph 'W' between location wght=300 and location wght=200"
+   ],
+   [
     "mandatory_avar_table",
     "MoritzBeat-Italic[wght].ttf",
     "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
@@ -172,34 +237,44 @@
     "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
    ],
    [
+    "mandatory_avar_table",
+    "MoritzRhythm-Italic[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
+    "mandatory_avar_table",
+    "MoritzRhythm[wght].ttf",
+    "This variable font does not have an avar table. Most variable fonts should include an avar table to correctly define axes progression rates."
+   ],
+   [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Code, OTF)",
-    "fonts/otf/MoritzCode-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/otf/MoritzCode-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got "
    ],
    [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Code, statisch)",
-    "fonts/ttf/MoritzCode-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/ttf/MoritzCode-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got "
    ],
    [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Code, variabel)",
-    "fonts/variable/MoritzCode[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/variable/MoritzCode[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got "
    ],
    [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Pulse, OTF)",
-    "fonts/otf/MoritzPulse-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/otf/MoritzPulse-ExtraLight.otf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got"
    ],
    [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Pulse, statisch)",
-    "fonts/ttf/MoritzPulse-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/ttf/MoritzPulse-ExtraLight.ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got"
    ],
    [
     "opentype/STAT/ital_axis",
     "(Familie: Moritz Pulse, variabel)",
-    "fonts/variable/MoritzPulse[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got 'None'"
+    "fonts/variable/MoritzPulse[wght].ttf has STAT table 'ital' axis with wrong linked value. Expected: 1.0, got"
    ],
    [
     "opentype/monospace",
@@ -260,6 +335,61 @@
     "overlapping_path_segments",
     "MoritzCode[wght].ttf",
     "The following glyphs have overlapping path segments: * two (U+0032): L<<41.0,55.0>--<128.0,55.0>> has the same coordinates as a previous segment. * four (U+0034): L<<19.0,199.0>--<95.0,199.0>> has the same coordinates as a previous segment. * five (U+0035): B<"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-BoldItalic.ttf",
+    "The following glyphs have overlapping path segments: * W (U+0057): L<<1045.0,591.0>--<1045.0,591.0>> has the same coordinates as a previous segment. * x (U+0078): L<<455.0,411.0>--<455.0,411.0>> has the same coordinates as a previous segment. * ordfeminine (U+"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-ExtraLight.ttf",
+    "The following glyphs have overlapping path segments: * f (U+0066): B<<332.0,699.0>-<332.0,699.0>-<332.0,699.0>> has the same coordinates as a previous segment."
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-ExtraLightItalic.ttf",
+    "The following glyphs have overlapping path segments: * J (U+004A): L<<458.0,649.0>--<458.0,649.0>> has the same coordinates as a previous segment. * M (U+004D): L<<918.0,649.0>--<918.0,649.0>> has the same coordinates as a previous segment. * R (U+0052): L<<63"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-Italic.ttf",
+    "The following glyphs have overlapping path segments: * v (U+0076): L<<171.0,442.0>--<171.0,442.0>> has the same coordinates as a previous segment."
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-Italic[wght].ttf",
+    "The following glyphs have overlapping path segments: * three (U+0033): B<<206.0,355.0>-<202.0,355.0>-<203.0,359.0>> has the same coordinates as a previous segment. * three (U+0033): L<<203.0,359.0>--<207.0,383.0>> has the same coordinates as a previous segment"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-Light.ttf",
+    "The following glyphs have overlapping path segments: * ordfeminine (U+00AA): B<<71.0,649.0>-<71.0,649.0>-<71.0,649.0>> has the same coordinates as a previous segment."
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-Medium.ttf",
+    "The following glyphs have overlapping path segments: * c (U+0063): B<<359.0,418.0>-<359.0,418.0>-<359.0,418.0>> has the same coordinates as a previous segment. * ccedilla (U+00E7): B<<359.0,418.0>-<359.0,418.0>-<359.0,418.0>> has the same coordinates as a prev"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-MediumItalic.ttf",
+    "The following glyphs have overlapping path segments: * b (U+0062): L<<265.0,759.0>--<265.0,759.0>> has the same coordinates as a previous segment. * h (U+0068): L<<276.0,759.0>--<276.0,759.0>> has the same coordinates as a previous segment. * i (U+0069): L<<23"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-Regular.ttf",
+    "The following glyphs have overlapping path segments: * at (U+0040): B<<350.0,413.0>-<350.0,413.0>-<350.0,413.0>> has the same coordinates as a previous segment. * at.case: B<<350.0,478.0>-<350.0,478.0>-<350.0,478.0>> has the same coordinates as a previous segm"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm-SemiBoldItalic.ttf",
+    "The following glyphs have overlapping path segments: * p (U+0070): L<<252.0,530.0>--<252.0,530.0>> has the same coordinates as a previous segment. * v (U+0076): L<<503.0,421.0>--<503.0,421.0>> has the same coordinates as a previous segment. * mu (U+03BC): L<<6"
+   ],
+   [
+    "overlapping_path_segments",
+    "MoritzRhythm[wght].ttf",
+    "The following glyphs have overlapping path segments: * two (U+0032): L<<21.0,32.0>--<90.0,32.0>> has the same coordinates as a previous segment. * three (U+0033): B<<189.0,355.0>-<185.0,355.0>-<185.0,359.0>> has the same coordinates as a previous segment. * th"
    ],
    [
     "soft_hyphen",
@@ -512,6 +642,136 @@
     "This font has a 'Soft Hyphen' character."
    ],
    [
+    "soft_hyphen",
+    "MoritzRhythm-Bold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Bold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-BoldItalic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-BoldItalic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-ExtraLight.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-ExtraLight.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-ExtraLightItalic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-ExtraLightItalic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Italic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Italic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Italic[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Light.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Light.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-LightItalic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-LightItalic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Medium.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Medium.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-MediumItalic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-MediumItalic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Regular.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-Regular.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-SemiBold.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-SemiBold.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-SemiBoldItalic.otf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm-SemiBoldItalic.ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
+    "soft_hyphen",
+    "MoritzRhythm[wght].ttf",
+    "This font has a 'Soft Hyphen' character."
+   ],
+   [
     "unreachable_glyphs",
     "MoritzBeat-Bold.otf",
     "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
@@ -660,14 +920,74 @@
     "unreachable_glyphs",
     "MoritzPulse-Regular.otf",
     "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-Bold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-BoldItalic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-ExtraLight.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-ExtraLightItalic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-Italic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-Light.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-LightItalic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-Medium.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-MediumItalic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-Regular.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-SemiBold.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
+   ],
+   [
+    "unreachable_glyphs",
+    "MoritzRhythm-SemiBoldItalic.otf",
+    "The following glyphs could not be reached by codepoint or substitution rules: - caroncomb.alt - commaturnedabovecomb"
    ]
   ]
  },
  "zusammenfassung": {
   "(not finished)": 0,
-  "INFO": 150,
-  "PASS": 3674,
-  "SKIP": 1846,
-  "WARN": 132
+  "INFO": 228,
+  "PASS": 5579,
+  "SKIP": 2799,
+  "WARN": 196
  }
 }

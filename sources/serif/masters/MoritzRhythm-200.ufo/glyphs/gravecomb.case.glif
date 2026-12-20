@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gravecomb.case" format="2">
+  <anchor x="0" y="700" name="_top"/>
+  <anchor x="0" y="849" name="top"/>
+  <outline>
+    <contour>
+      <point x="90" y="745" type="curve"/>
+      <point x="-41" y="837" type="line"/>
+      <point x="-43" y="838"/>
+      <point x="-45" y="839"/>
+      <point x="-47" y="839" type="curve" smooth="yes"/>
+      <point x="-90" y="839" type="line" smooth="yes"/>
+      <point x="-91" y="839"/>
+      <point x="-91" y="838"/>
+      <point x="-90" y="837" type="curve"/>
+      <point x="41" y="745" type="line"/>
+      <point x="43" y="744"/>
+      <point x="45" y="743"/>
+      <point x="47" y="743" type="curve" smooth="yes"/>
+      <point x="90" y="743" type="line" smooth="yes"/>
+      <point x="91" y="743"/>
+      <point x="91" y="744"/>
+    </contour>
+  </outline>
+</glyph>

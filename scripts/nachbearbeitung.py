@@ -33,12 +33,13 @@ def _name_weg(font, nid):
     font["name"].names = [n for n in font["name"].names if n.nameID != nid]
 
 
-def _gemeinsam(font, ps):
-    """Namenseinträge, die in allen Fonts gleich sind."""
+def _gemeinsam(font, ps, art):
+    """Namenseinträge, die in allen Fonts gleich sind (bis auf die Versionsnummer der Familie)."""
+    version = namen.version(config, art)
     font["name"].names = [n for n in font["name"].names if n.platformID == 3]
     _name(font, 0, config.COPYRIGHT)
-    _name(font, 3, "%s;%s;%s" % (config.VERSION, config.VENDOR_ID.strip(), ps))
-    _name(font, 5, "Version %s" % config.VERSION)
+    _name(font, 3, "%s;%s;%s" % (version, config.VENDOR_ID.strip(), ps))
+    _name(font, 5, "Version %s" % version)
     _name(font, 8, config.DESIGNER)
     _name(font, 9, config.DESIGNER)
     _name(font, 13, config.LICENSE_NAME)
@@ -48,7 +49,7 @@ def _gemeinsam(font, ps):
         _name_weg(font, 14)
     font["OS/2"].achVendID = config.VENDOR_ID
     font["OS/2"].fsType = 0
-    font["head"].fontRevision = float(config.VERSION)
+    font["head"].fontRevision = float(version)
 
 
 def _stilbits(font, kursiv, fett):
@@ -75,10 +76,9 @@ def _gasp_ungehintet(font):
 
 
 def _stat(font, art, werte):
-    ist_kursiv = art == "cursive"
-    if ist_kursiv:
+    if namen.ist_kursiv(art):
         ital = [dict(value=1, name=config.CURSIVE_STIL)]
-    elif art == "text":
+    elif namen.hat_kursive(art):
         ital = [dict(value=0, name="Roman", flags=0x2, linkedValue=1)]      # hat eine Kursive
     else:
         ital = [dict(value=0, name="Roman", flags=0x2)]
@@ -98,7 +98,7 @@ def _stat_wert(d):
 
 def _statisch_tabellen(font, art, d):
     """Namen, Stilbits, Gewicht und STAT eines statischen Schnitts (TTF und OTF gleich)."""
-    _gemeinsam(font, d["ps"])
+    _gemeinsam(font, d["ps"], art)
     for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
         _name_weg(font, nid)
     for nid, text in namen.namenstabelle(d).items():
@@ -132,7 +132,7 @@ def statisch_otf(art, quelle, d, ziel_otf, hinting=True):
     top.FullName = d["voll"]
     top.FamilyName = d["typo_familie"]
     top.Copyright = config.COPYRIGHT
-    top.version = config.VERSION
+    top.version = namen.version(config, art)
     font.save(ziel_otf)
     return gehintet
 
@@ -168,7 +168,7 @@ def variabel(art, quelle, schn, ziel_ttf, ziel_woff2):
     # Der variable Font trägt die Namen des Schnitts an seiner Standardlage (Moritz Beat: Light)
     standard = int(round(font["fvar"].axes[0].defaultValue))
     reg = [d for d in schn if d["gewicht"] == standard][0]
-    _gemeinsam(font, reg["ps"])
+    _gemeinsam(font, reg["ps"], art)
     for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
         _name_weg(font, nid)
     for nid, text in namen.namenstabelle(reg).items():
@@ -221,7 +221,7 @@ def standard_datei(art, schn):
     os.makedirs(ordner, exist_ok=True)
     font = TTFont(os.path.join(WURZEL, "fonts", "ttf", d["datei"] + ".ttf"))
     familie = namen.anzeigename(config, art)
-    _gemeinsam(font, stamm)
+    _gemeinsam(font, stamm, art)
     for nid in (1, 2, 4, 6, 16, 17, 21, 22, 25):
         _name_weg(font, nid)
     for nid, text in {1: familie, 2: "Regular", 4: familie, 6: stamm}.items():

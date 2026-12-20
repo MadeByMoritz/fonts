@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="commaturnedabovecomb" format="2">
+  <anchor x="46" y="520" name="_top"/>
+  <outline>
+    <contour>
+      <point x="78" y="697" type="curve"/>
+      <point x="15" y="576" type="line"/>
+      <point x="14" y="575"/>
+      <point x="15" y="573"/>
+      <point x="17" y="573" type="curve" smooth="yes"/>
+      <point x="51" y="573" type="line" smooth="yes"/>
+      <point x="52" y="573"/>
+      <point x="54" y="575"/>
+      <point x="55" y="576" type="curve"/>
+      <point x="118" y="697" type="line" smooth="yes"/>
+      <point x="119" y="699"/>
+      <point x="118" y="700"/>
+      <point x="116" y="700" type="curve" smooth="yes"/>
+      <point x="82" y="700" type="line" smooth="yes"/>
+      <point x="80" y="700"/>
+      <point x="78" y="699"/>
+    </contour>
+  </outline>
+</glyph>

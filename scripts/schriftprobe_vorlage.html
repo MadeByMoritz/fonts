@@ -1,7 +1,7 @@
 <title>Moritz Schriftprobe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-  /* Schriftprobe: je Zeichen ein Block mit vier Zeilen (eine je Schrift), jede Zeile zeigt alle Schnitte.
+  /* Schriftprobe: je Zeichen ein Block mit einer Zeile je Schrift, jede Zeile zeigt alle Schnitte.
      Erzeugt von scripts/specimen.py aus dieser Vorlage; die Fonts sind eingebettet. */
   /*FONTS*/
   :root {
@@ -103,7 +103,9 @@
   .f-t i { font-family: "SP Beat"; }
   .f-c i { font-family: "SP Italic"; }
   .f-m i { font-family: "SP Mono"; }
-  .ohne-d .f-d, .ohne-t .f-t, .ohne-c .f-c, .ohne-m .f-m { display: none; }
+  .f-r i { font-family: "SP Rhythm"; }
+  .f-ri i { font-family: "SP Rhythm Italic"; }
+  .ohne-d .f-d, .ohne-t .f-t, .ohne-c .f-c, .ohne-m .f-m, .ohne-r .f-r, .ohne-ri .f-ri { display: none; }
   .nichts { color: var(--leise); padding-block: 30px; }
 
   /* Auswahl */
@@ -148,6 +150,8 @@
     <label><input type="checkbox" id="zeig-t" checked> <span id="name-t"></span></label>
     <label><input type="checkbox" id="zeig-c" checked> <span id="name-c"></span></label>
     <label><input type="checkbox" id="zeig-m" checked> <span id="name-m"></span></label>
+    <label><input type="checkbox" id="zeig-r" checked> <span id="name-r"></span></label>
+    <label><input type="checkbox" id="zeig-ri" checked> <span id="name-ri"></span></label>
     <label><input type="checkbox" id="linien"> Hilfslinien</label>
   </div>
 </div>
@@ -193,7 +197,7 @@
     return e;
   }
 
-  // Ein Block je Zeichen: links die Angaben, rechts vier Zeilen (eine je Schrift) mit allen Schnitten
+  // Ein Block je Zeichen: links die Angaben, rechts eine Zeile je Schrift mit allen Schnitten
   function block(z, gruppe) {
     var b = el("section", "zeichen" + (z.leer ? " leer" : ""));
     var kopf = z.code != null ? hex(z.code) : z.merkmal;
@@ -292,7 +296,7 @@
   // Regler
   var groesse = document.getElementById("groesse");
   groesse.addEventListener("input", function () { document.documentElement.style.setProperty("--gr", groesse.value + "px"); });
-  ["d", "t", "c", "m"].forEach(function (k) {
+  ["d", "t", "c", "m", "r", "ri"].forEach(function (k) {
     var c = document.getElementById("zeig-" + k);
     c.addEventListener("change", function () { inhalt.classList.toggle("ohne-" + k, !c.checked); });
   });

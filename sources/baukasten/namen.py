@@ -3,20 +3,41 @@
 # statischen und variablen Fonts. Alle Namen leiten sich aus sources/config.py ab.
 
 
+# Alle Familien in der Reihenfolge, in der sie gebaut, geprüft und gezeigt werden
+ARTEN = ("display", "text", "cursive", "mono", "serif", "serifcursive")
+# Die Kursiven und ihre aufrechte Schrift
+KURSIV_VON = {"cursive": "text", "serifcursive": "serif"}
+
+
 def _ohne_leer(s):
     return s.replace(" ", "")
 
 
+def ist_kursiv(art):
+    return art in KURSIV_VON
+
+
+def hat_kursive(art):
+    return art in KURSIV_VON.values()
+
+
 def anzeigename(cfg, art):
     """Name der Schrift, wie er in sources/config.py steht."""
-    return {"display": cfg.DISPLAY_NAME, "text": cfg.TEXT_NAME, "cursive": cfg.CURSIVE_NAME, "mono": cfg.MONO_NAME}[art]
+    return {"display": cfg.DISPLAY_NAME, "text": cfg.TEXT_NAME, "cursive": cfg.CURSIVE_NAME, "mono": cfg.MONO_NAME,
+            "serif": cfg.SERIF_NAME, "serifcursive": cfg.SERIF_KURSIV_NAME}[art]
+
+
+def version(cfg, art):
+    """Versionsnummer in den Font-Dateien einer Familie. Familien, an denen sich seit ihrer letzten
+    Veröffentlichung nichts geändert hat, behalten ihre Nummer (config.FONT_VERSION)."""
+    return getattr(cfg, "FONT_VERSION", {}).get(art, cfg.VERSION)
 
 
 def dateistamm(cfg, art):
-    """Stamm aller Dateinamen einer Schrift: der Name ohne Leerzeichen. Die Kursive ist ein
-    Stil der Text-Schrift und hängt ihren Stilnamen mit Bindestrich an (MoritzBeat-Italic)."""
-    if art == "cursive":
-        return "%s-%s" % (_ohne_leer(cfg.TEXT_NAME), _ohne_leer(cfg.CURSIVE_STIL))
+    """Stamm aller Dateinamen einer Schrift: der Name ohne Leerzeichen. Eine Kursive ist ein
+    Stil ihrer aufrechten Schrift und hängt ihren Stilnamen mit Bindestrich an (MoritzBeat-Italic)."""
+    if ist_kursiv(art):
+        return "%s-%s" % (_ohne_leer(anzeigename(cfg, KURSIV_VON[art])), _ohne_leer(cfg.CURSIVE_STIL))
     return _ohne_leer(anzeigename(cfg, art))
 
 
@@ -27,10 +48,10 @@ def variabel_datei(cfg, art):
 
 def schnitte(cfg, art, instanzen):
     """Liefert je Instanz ein dict mit allen Namen.
-    art: 'display', 'text', 'cursive' oder 'mono'. instanzen: Liste (Stilname, Gewicht)."""
+    art: eine der ARTEN. instanzen: Liste (Stilname, Gewicht)."""
     out = []
-    kursiv = art == "cursive"
-    fam = {"display": cfg.DISPLAY_NAME, "mono": cfg.MONO_NAME}.get(art, cfg.TEXT_NAME)
+    kursiv = ist_kursiv(art)
+    fam = anzeigename(cfg, KURSIV_VON.get(art, art))
     for stil, gew in instanzen:
         ribbi = stil in ("Regular", "Bold")
         d = dict(gewicht=gew, achsname=stil, kursiv=kursiv, fett=(stil == "Bold"))

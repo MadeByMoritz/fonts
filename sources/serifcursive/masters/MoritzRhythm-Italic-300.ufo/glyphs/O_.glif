@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="O" format="2">
+  <advance width="793"/>
+  <unicode hex="004F"/>
+  <anchor x="351" y="0" name="bottom"/>
+  <anchor x="474" y="700" name="top"/>
+  <outline>
+    <contour>
+      <point x="758" y="348" type="curve" smooth="yes"/>
+      <point x="795" y="554"/>
+      <point x="702" y="710"/>
+      <point x="473" y="710" type="curve" smooth="yes"/>
+      <point x="251" y="710"/>
+      <point x="103" y="559"/>
+      <point x="67" y="352" type="curve" smooth="yes"/>
+      <point x="30" y="146"/>
+      <point x="123" y="-10"/>
+      <point x="352" y="-10" type="curve" smooth="yes"/>
+      <point x="574" y="-10"/>
+      <point x="722" y="141"/>
+    </contour>
+    <contour>
+      <point x="696" y="352" type="curve" smooth="yes"/>
+      <point x="659" y="140"/>
+      <point x="514" y="23"/>
+      <point x="352" y="23" type="curve" smooth="yes"/>
+      <point x="196" y="23"/>
+      <point x="91" y="135"/>
+      <point x="129" y="348" type="curve" smooth="yes"/>
+      <point x="166" y="560"/>
+      <point x="311" y="677"/>
+      <point x="473" y="677" type="curve" smooth="yes"/>
+      <point x="629" y="677"/>
+      <point x="734" y="565"/>
+    </contour>
+  </outline>
+</glyph>

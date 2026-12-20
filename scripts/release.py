@@ -6,7 +6,7 @@
 #
 #   python3 scripts/release.py            Pakete schreiben und auflisten
 #
-# Die Versionsnummer stammt aus sources/config.py (VERSION "1.210" -> Paket "1.2.1").
+# Die Versionsnummer stammt aus sources/config.py (VERSION "1.300" -> Paket "1.3").
 import os
 import shutil
 import sys
@@ -79,15 +79,17 @@ def main():
     pulse = namen.dateistamm(config, "display")
     beat = namen.dateistamm(config, "text")
     mono = namen.dateistamm(config, "mono")
+    rhythm = namen.dateistamm(config, "serif")
 
     # 1. Alles für Anwender: Fonts (TTF, OTF, variabel, WOFF2), CSS, Installation, Beispielseite, Schriftprobe
     packe("MoritzFonts-%s.zip" % v, dateien(
         "fonts/ttf", "fonts/otf", "fonts/variable", "fonts/webfonts", "css", "install", "beispiel",
         "specimen/schriftprobe.html", "README.md", "CHANGELOG.md", *LIZENZ))
-    # 2. Je Familie einzeln (die Kursive gehört zur Familie der Text-Schrift)
+    # 2. Je Familie einzeln (jede Kursive gehört zur Familie ihrer aufrechten Schrift)
     packe("%s-%s.zip" % (pulse, v), familie(pulse) + dateien(*LIZENZ))
     packe("%s-%s.zip" % (beat, v), familie(beat) + dateien(*LIZENZ))
     packe("%s-%s.zip" % (mono, v), familie(mono) + dateien(*LIZENZ))
+    packe("%s-%s.zip" % (rhythm, v), familie(rhythm) + dateien(*LIZENZ))
     # 3. Nur Web: WOFF2, CSS und Beispielseite
     packe("MoritzFonts-Web-%s.zip" % v, dateien("fonts/webfonts", "css", "beispiel", *LIZENZ))
     # 4. Alle Zeichen als SVG (je Schnitt ein Ordner) und alle Vorschau-Blätter

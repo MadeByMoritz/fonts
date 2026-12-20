@@ -934,7 +934,7 @@
       <key>bracketright.case</key>
       <integer>18</integer>
       <key>ccaron</key>
-      <integer>16</integer>
+      <integer>14</integer>
       <key>ccircumflex</key>
       <integer>16</integer>
       <key>ecaron</key>
@@ -1187,7 +1187,7 @@
       <key>ccaron</key>
       <integer>22</integer>
       <key>ccircumflex</key>
-      <integer>24</integer>
+      <integer>22</integer>
       <key>ecaron</key>
       <integer>22</integer>
       <key>ecircumflex</key>
@@ -1438,7 +1438,7 @@
       <key>bracketright.case</key>
       <integer>46</integer>
       <key>ccaron</key>
-      <integer>32</integer>
+      <integer>30</integer>
       <key>ccircumflex</key>
       <integer>32</integer>
       <key>ecaron</key>
@@ -2037,7 +2037,7 @@
       <key>ccaron</key>
       <integer>16</integer>
       <key>ccircumflex</key>
-      <integer>18</integer>
+      <integer>16</integer>
       <key>ecaron</key>
       <integer>14</integer>
       <key>ecircumflex</key>
@@ -2296,7 +2296,7 @@
       <key>ccaron</key>
       <integer>24</integer>
       <key>ccircumflex</key>
-      <integer>26</integer>
+      <integer>24</integer>
       <key>ecaron</key>
       <integer>22</integer>
       <key>ecircumflex</key>
@@ -3269,7 +3269,7 @@
       <key>ccaron</key>
       <integer>-24</integer>
       <key>ccircumflex</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>ecaron</key>
       <integer>-26</integer>
       <key>ecircumflex</key>
@@ -3967,7 +3967,7 @@
       <key>ccaron</key>
       <integer>-12</integer>
       <key>ccircumflex</key>
-      <integer>-8</integer>
+      <integer>-10</integer>
       <key>colon</key>
       <integer>-38</integer>
       <key>ecaron</key>
@@ -4545,9 +4545,9 @@
       <key>bracketright</key>
       <integer>-26</integer>
       <key>ccaron</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>ccircumflex</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -4704,7 +4704,7 @@
       <key>ccaron</key>
       <integer>-38</integer>
       <key>ccircumflex</key>
-      <integer>-34</integer>
+      <integer>-36</integer>
       <key>colon</key>
       <integer>-26</integer>
       <key>ecaron</key>
@@ -4974,9 +4974,9 @@
       <key>Tbar</key>
       <integer>4</integer>
       <key>ccaron</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>ccircumflex</key>
-      <integer>-6</integer>
+      <integer>-10</integer>
       <key>ecaron</key>
       <integer>-18</integer>
       <key>ecircumflex</key>
@@ -5184,7 +5184,7 @@
       <key>bullet</key>
       <integer>-32</integer>
       <key>ccaron</key>
-      <integer>-46</integer>
+      <integer>-48</integer>
       <key>ccircumflex</key>
       <integer>-44</integer>
       <key>colon</key>
@@ -5529,9 +5529,9 @@
       <key>bracketright</key>
       <integer>-22</integer>
       <key>ccaron</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>ccircumflex</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>colon</key>
       <integer>-24</integer>
       <key>ecaron</key>
@@ -5833,7 +5833,7 @@
       <key>ccaron</key>
       <integer>-20</integer>
       <key>ccircumflex</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>colon</key>
       <integer>-34</integer>
       <key>ecaron</key>
@@ -5925,7 +5925,7 @@
       <key>public.kern2.a</key>
       <integer>-22</integer>
       <key>public.kern2.c</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>public.kern2.d</key>
       <integer>-34</integer>
       <key>public.kern2.e</key>
@@ -6121,9 +6121,9 @@
       <key>bracketleft</key>
       <integer>-22</integer>
       <key>ccaron</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>ccircumflex</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>colon</key>
       <integer>-24</integer>
       <key>ecaron</key>
@@ -6452,317 +6452,253 @@
       <integer>34</integer>
       <key>Itilde</key>
       <integer>34</integer>
-      <key>acircumflex</key>
-      <integer>-2</integer>
       <key>atilde</key>
-      <integer>2</integer>
-      <key>backslash</key>
-      <integer>-22</integer>
-      <key>braceleft</key>
-      <integer>-12</integer>
-      <key>braceright</key>
-      <integer>4</integer>
-      <key>bracketright</key>
-      <integer>-6</integer>
-      <key>bullet</key>
-      <integer>-24</integer>
-      <key>ccaron</key>
-      <integer>-4</integer>
-      <key>ccircumflex</key>
       <integer>0</integer>
-      <key>colon</key>
+      <key>backslash</key>
+      <integer>-30</integer>
+      <key>braceleft</key>
+      <integer>-16</integer>
+      <key>braceright</key>
+      <integer>0</integer>
+      <key>bracketleft</key>
       <integer>-10</integer>
-      <key>eth</key>
+      <key>bracketright</key>
       <integer>-12</integer>
-      <key>f</key>
-      <integer>2</integer>
+      <key>bullet</key>
+      <integer>-26</integer>
+      <key>colon</key>
+      <integer>-12</integer>
+      <key>eth</key>
+      <integer>-16</integer>
       <key>five</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>five.osf</key>
       <integer>6</integer>
       <key>florin</key>
-      <integer>-36</integer>
-      <key>four</key>
-      <integer>0</integer>
+      <integer>-40</integer>
       <key>four.osf</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>hbar</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>hcircumflex</key>
       <integer>34</integer>
       <key>iacute</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>ibreve</key>
       <integer>34</integer>
       <key>icircumflex</key>
       <integer>34</integer>
       <key>idieresis</key>
-      <integer>22</integer>
+      <integer>20</integer>
       <key>igrave</key>
-      <integer>12</integer>
+      <integer>10</integer>
       <key>imacron</key>
       <integer>34</integer>
       <key>iogonek</key>
-      <integer>22</integer>
+      <integer>20</integer>
       <key>itilde</key>
       <integer>34</integer>
       <key>j</key>
-      <integer>12</integer>
+      <integer>10</integer>
       <key>jcircumflex</key>
       <integer>34</integer>
       <key>lacute</key>
-      <integer>22</integer>
+      <integer>20</integer>
       <key>longs</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>lslash</key>
-      <integer>14</integer>
-      <key>nine</key>
-      <integer>2</integer>
+      <integer>12</integer>
       <key>nine.osf</key>
       <integer>4</integer>
-      <key>ntilde</key>
-      <integer>0</integer>
       <key>one</key>
-      <integer>-28</integer>
+      <integer>-32</integer>
       <key>one.osf</key>
-      <integer>-34</integer>
-      <key>otilde</key>
-      <integer>2</integer>
+      <integer>-38</integer>
       <key>parenright</key>
-      <integer>-16</integer>
+      <integer>-20</integer>
       <key>periodcentered</key>
-      <integer>-12</integer>
-      <key>public.kern2.b</key>
-      <integer>2</integer>
-      <key>public.kern2.d</key>
-      <integer>-14</integer>
-      <key>public.kern2.eight</key>
-      <integer>4</integer>
-      <key>public.kern2.guillemotleft</key>
-      <integer>-18</integer>
-      <key>public.kern2.guillemotright</key>
       <integer>-16</integer>
-      <key>public.kern2.hyphen</key>
-      <integer>-18</integer>
-      <key>public.kern2.i</key>
+      <key>public.kern2.b</key>
       <integer>0</integer>
+      <key>public.kern2.d</key>
+      <integer>-18</integer>
+      <key>public.kern2.guillemotleft</key>
+      <integer>-20</integer>
+      <key>public.kern2.guillemotright</key>
+      <integer>-18</integer>
+      <key>public.kern2.hyphen</key>
+      <integer>-22</integer>
       <key>public.kern2.l</key>
-      <integer>2</integer>
-      <key>public.kern2.n</key>
-      <integer>4</integer>
+      <integer>0</integer>
       <key>public.kern2.quotedbl</key>
       <integer>0</integer>
       <key>public.kern2.quoteleft</key>
       <integer>0</integer>
       <key>public.kern2.six</key>
-      <integer>4</integer>
-      <key>public.kern2.t</key>
       <integer>2</integer>
-      <key>public.kern2.zero</key>
-      <integer>4</integer>
       <key>question</key>
-      <integer>-28</integer>
+      <integer>-32</integer>
       <key>questiondown</key>
-      <integer>-36</integer>
+      <integer>-40</integer>
       <key>rcaron</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>scaron</key>
-      <integer>0</integer>
-      <key>scircumflex</key>
-      <integer>2</integer>
-      <key>semicolon</key>
-      <integer>-20</integer>
-      <key>seven</key>
-      <integer>4</integer>
-      <key>slash</key>
-      <integer>-34</integer>
-      <key>tbar</key>
-      <integer>2</integer>
-      <key>thorn</key>
-      <integer>2</integer>
-      <key>uni013C</key>
-      <integer>6</integer>
-      <key>uni0157</key>
-      <integer>6</integer>
-      <key>utilde</key>
       <integer>-2</integer>
+      <key>scircumflex</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>-22</integer>
+      <key>seven</key>
+      <integer>0</integer>
+      <key>slash</key>
+      <integer>-38</integer>
+      <key>thorn</key>
+      <integer>0</integer>
+      <key>uni013C</key>
+      <integer>4</integer>
       <key>ycircumflex</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>zcaron</key>
-      <integer>2</integer>
+      <integer>0</integer>
     </dict>
     <key>ccircumflex</key>
     <dict>
       <key>Icircumflex</key>
       <integer>34</integer>
-      <key>Imacron</key>
-      <integer>32</integer>
       <key>Itilde</key>
       <integer>34</integer>
       <key>acircumflex</key>
-      <integer>0</integer>
+      <integer>-2</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>atilde</key>
-      <integer>4</integer>
-      <key>backslash</key>
-      <integer>-24</integer>
-      <key>braceleft</key>
-      <integer>-10</integer>
-      <key>bracketleft</key>
-      <integer>-4</integer>
-      <key>bracketright</key>
-      <integer>-6</integer>
-      <key>bullet</key>
-      <integer>-24</integer>
-      <key>ccaron</key>
-      <integer>-2</integer>
-      <key>ccircumflex</key>
-      <integer>0</integer>
-      <key>colon</key>
-      <integer>-10</integer>
-      <key>ecaron</key>
-      <integer>-4</integer>
-      <key>ecircumflex</key>
-      <integer>-2</integer>
-      <key>eng</key>
       <integer>2</integer>
-      <key>eth</key>
+      <key>backslash</key>
+      <integer>-28</integer>
+      <key>braceleft</key>
+      <integer>-14</integer>
+      <key>bracketright</key>
       <integer>-10</integer>
-      <key>exclam</key>
-      <integer>-2</integer>
+      <key>bullet</key>
+      <integer>-26</integer>
+      <key>ccircumflex</key>
+      <integer>-4</integer>
+      <key>colon</key>
+      <integer>-12</integer>
+      <key>eth</key>
+      <integer>-14</integer>
       <key>f</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>five</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>five.osf</key>
       <integer>6</integer>
       <key>florin</key>
-      <integer>-34</integer>
+      <integer>-38</integer>
       <key>four</key>
-      <integer>2</integer>
-      <key>four.osf</key>
-      <integer>-16</integer>
-      <key>gcircumflex</key>
       <integer>-2</integer>
-      <key>germandbls</key>
-      <integer>2</integer>
+      <key>four.osf</key>
+      <integer>-18</integer>
       <key>hbar</key>
-      <integer>10</integer>
+      <integer>8</integer>
       <key>hcircumflex</key>
       <integer>34</integer>
       <key>iacute</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>ibreve</key>
       <integer>34</integer>
       <key>icircumflex</key>
       <integer>34</integer>
       <key>idieresis</key>
-      <integer>26</integer>
+      <integer>24</integer>
       <key>igrave</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>imacron</key>
       <integer>34</integer>
       <key>iogonek</key>
-      <integer>24</integer>
+      <integer>22</integer>
       <key>itilde</key>
       <integer>34</integer>
       <key>j</key>
-      <integer>12</integer>
+      <integer>10</integer>
       <key>jcircumflex</key>
       <integer>34</integer>
       <key>lacute</key>
-      <integer>22</integer>
+      <integer>20</integer>
       <key>longs</key>
-      <integer>10</integer>
+      <integer>8</integer>
       <key>lslash</key>
-      <integer>16</integer>
-      <key>ncaron</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>nine</key>
-      <integer>4</integer>
-      <key>nine.osf</key>
-      <integer>6</integer>
-      <key>ntilde</key>
       <integer>2</integer>
-      <key>one</key>
-      <integer>-26</integer>
-      <key>one.osf</key>
-      <integer>-34</integer>
-      <key>otilde</key>
+      <key>nine.osf</key>
       <integer>4</integer>
-      <key>p</key>
+      <key>ntilde</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>-30</integer>
+      <key>one.osf</key>
+      <integer>-38</integer>
+      <key>otilde</key>
       <integer>2</integer>
       <key>parenright</key>
-      <integer>-14</integer>
+      <integer>-18</integer>
       <key>periodcentered</key>
-      <integer>-12</integer>
-      <key>public.kern2.b</key>
-      <integer>4</integer>
-      <key>public.kern2.d</key>
-      <integer>-12</integer>
-      <key>public.kern2.eight</key>
-      <integer>4</integer>
-      <key>public.kern2.guillemotleft</key>
-      <integer>-18</integer>
-      <key>public.kern2.guillemotright</key>
       <integer>-16</integer>
-      <key>public.kern2.hyphen</key>
+      <key>public.kern2.b</key>
+      <integer>2</integer>
+      <key>public.kern2.d</key>
+      <integer>-16</integer>
+      <key>public.kern2.eight</key>
+      <integer>2</integer>
+      <key>public.kern2.guillemotleft</key>
+      <integer>-20</integer>
+      <key>public.kern2.guillemotright</key>
       <integer>-18</integer>
+      <key>public.kern2.hyphen</key>
+      <integer>-22</integer>
       <key>public.kern2.i</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>public.kern2.l</key>
-      <integer>4</integer>
-      <key>public.kern2.m</key>
       <integer>2</integer>
-      <key>public.kern2.n</key>
-      <integer>4</integer>
       <key>public.kern2.quotedbl</key>
       <integer>0</integer>
-      <key>public.kern2.quoteleft</key>
-      <integer>0</integer>
       <key>public.kern2.six</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>public.kern2.t</key>
-      <integer>6</integer>
-      <key>public.kern2.z</key>
       <integer>2</integer>
       <key>public.kern2.zero</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>question</key>
-      <integer>-26</integer>
+      <integer>-30</integer>
       <key>questiondown</key>
-      <integer>-36</integer>
+      <integer>-40</integer>
       <key>rcaron</key>
-      <integer>6</integer>
+      <integer>4</integer>
       <key>scaron</key>
-      <integer>2</integer>
-      <key>scircumflex</key>
-      <integer>4</integer>
-      <key>semicolon</key>
-      <integer>-20</integer>
-      <key>seven</key>
       <integer>0</integer>
+      <key>scircumflex</key>
+      <integer>0</integer>
+      <key>semicolon</key>
+      <integer>-22</integer>
+      <key>seven</key>
+      <integer>-2</integer>
       <key>slash</key>
-      <integer>-32</integer>
+      <integer>-36</integer>
       <key>tbar</key>
-      <integer>6</integer>
-      <key>thorn</key>
       <integer>4</integer>
+      <key>thorn</key>
+      <integer>2</integer>
       <key>three</key>
-      <integer>2</integer>
-      <key>two</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>uni013C</key>
-      <integer>8</integer>
-      <key>uni0157</key>
       <integer>6</integer>
       <key>utilde</key>
-      <integer>0</integer>
+      <integer>-2</integer>
       <key>ycircumflex</key>
-      <integer>4</integer>
+      <integer>2</integer>
       <key>zcaron</key>
-      <integer>4</integer>
+      <integer>2</integer>
     </dict>
     <key>colon</key>
     <dict>
@@ -7053,7 +6989,7 @@
       <key>bullet</key>
       <integer>-12</integer>
       <key>ccaron</key>
-      <integer>2</integer>
+      <integer>0</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -7581,6 +7517,8 @@
       <key>bracketright</key>
       <integer>-14</integer>
       <key>ccaron</key>
+      <integer>-14</integer>
+      <key>ccircumflex</key>
       <integer>-12</integer>
       <key>colon</key>
       <integer>-12</integer>
@@ -7660,9 +7598,9 @@
       <key>braceleft</key>
       <integer>-26</integer>
       <key>ccaron</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>ccircumflex</key>
-      <integer>-14</integer>
+      <integer>-16</integer>
       <key>colon</key>
       <integer>-24</integer>
       <key>ecaron</key>
@@ -8162,7 +8100,7 @@
       <key>bullet</key>
       <integer>-68</integer>
       <key>ccaron</key>
-      <integer>-38</integer>
+      <integer>-40</integer>
       <key>ccircumflex</key>
       <integer>-36</integer>
       <key>colon</key>
@@ -8553,9 +8491,9 @@
       <key>bracketright</key>
       <integer>-16</integer>
       <key>ccaron</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>ccircumflex</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -8755,9 +8693,9 @@
       <key>bullet</key>
       <integer>-12</integer>
       <key>ccaron</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>ccircumflex</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -9641,8 +9579,6 @@
       <integer>10</integer>
       <key>backslash</key>
       <integer>-12</integer>
-      <key>ccircumflex</key>
-      <integer>8</integer>
       <key>five</key>
       <integer>12</integer>
       <key>five.osf</key>
@@ -9990,7 +9926,7 @@
       <key>ccaron</key>
       <integer>-14</integer>
       <key>ccircumflex</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -10689,6 +10625,8 @@
       <integer>-16</integer>
       <key>bullet</key>
       <integer>-18</integer>
+      <key>ccaron</key>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-14</integer>
       <key>ecaron</key>
@@ -10793,7 +10731,7 @@
       <key>ccaron</key>
       <integer>12</integer>
       <key>ccircumflex</key>
-      <integer>14</integer>
+      <integer>12</integer>
       <key>colon</key>
       <integer>-6</integer>
       <key>ecaron</key>
@@ -10998,9 +10936,9 @@
       <key>bracketright</key>
       <integer>-30</integer>
       <key>ccaron</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>ccircumflex</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>colon</key>
       <integer>-18</integer>
       <key>ecaron</key>
@@ -11432,7 +11370,7 @@
       <key>ccaron</key>
       <integer>-22</integer>
       <key>ccircumflex</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>colon</key>
       <integer>-12</integer>
       <key>ecaron</key>
@@ -11697,7 +11635,7 @@
       <key>ccaron</key>
       <integer>-16</integer>
       <key>ccircumflex</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>colon</key>
       <integer>-12</integer>
       <key>ecaron</key>
@@ -12013,7 +11951,7 @@
       <key>ccaron</key>
       <integer>-28</integer>
       <key>ccircumflex</key>
-      <integer>-24</integer>
+      <integer>-26</integer>
       <key>colon</key>
       <integer>-44</integer>
       <key>ecaron</key>
@@ -12906,6 +12844,8 @@
       <integer>-16</integer>
       <key>bracketright.case</key>
       <integer>-16</integer>
+      <key>ccaron</key>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-4</integer>
       <key>ecaron</key>
@@ -13110,6 +13050,8 @@
       <integer>-42</integer>
       <key>bullet.case</key>
       <integer>-58</integer>
+      <key>ccaron</key>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-20</integer>
       <key>ecaron</key>
@@ -13296,7 +13238,7 @@
       <key>ccaron</key>
       <integer>-24</integer>
       <key>ccircumflex</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>ecaron</key>
       <integer>-26</integer>
       <key>ecircumflex</key>
@@ -14259,7 +14201,7 @@
       <key>ccaron</key>
       <integer>-20</integer>
       <key>ccircumflex</key>
-      <integer>-16</integer>
+      <integer>-18</integer>
       <key>colon</key>
       <integer>-50</integer>
       <key>ecaron</key>
@@ -14698,9 +14640,9 @@
       <key>bracketright</key>
       <integer>-34</integer>
       <key>ccaron</key>
-      <integer>-28</integer>
+      <integer>-30</integer>
       <key>ccircumflex</key>
-      <integer>-26</integer>
+      <integer>-28</integer>
       <key>colon</key>
       <integer>-12</integer>
       <key>ecaron</key>
@@ -15769,9 +15711,9 @@
       <key>bullet</key>
       <integer>-12</integer>
       <key>ccaron</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>ccircumflex</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>
@@ -15928,6 +15870,8 @@
       <integer>-14</integer>
       <key>bullet</key>
       <integer>-18</integer>
+      <key>ccaron</key>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-14</integer>
       <key>ecaron</key>
@@ -16262,7 +16206,9 @@
       <key>X</key>
       <integer>0</integer>
       <key>ccaron</key>
-      <integer>-6</integer>
+      <integer>-10</integer>
+      <key>ccircumflex</key>
+      <integer>-2</integer>
       <key>ecaron</key>
       <integer>-14</integer>
       <key>ecircumflex</key>
@@ -16341,9 +16287,9 @@
       <key>braceleft</key>
       <integer>-22</integer>
       <key>ccaron</key>
-      <integer>-20</integer>
+      <integer>-24</integer>
       <key>ccircumflex</key>
-      <integer>-10</integer>
+      <integer>-16</integer>
       <key>ecaron</key>
       <integer>-28</integer>
       <key>ecircumflex</key>
@@ -16414,9 +16360,9 @@
       <key>ampersand</key>
       <integer>-24</integer>
       <key>ccaron</key>
-      <integer>-22</integer>
+      <integer>-26</integer>
       <key>ccircumflex</key>
-      <integer>-12</integer>
+      <integer>-18</integer>
       <key>ecaron</key>
       <integer>-30</integer>
       <key>ecircumflex</key>
@@ -18226,9 +18172,9 @@
       <key>bullet</key>
       <integer>-14</integer>
       <key>ccaron</key>
-      <integer>-12</integer>
+      <integer>-14</integer>
       <key>ccircumflex</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>colon</key>
       <integer>-14</integer>
       <key>ecaron</key>
@@ -18313,9 +18259,9 @@
       <key>bullet</key>
       <integer>-14</integer>
       <key>ccaron</key>
-      <integer>-10</integer>
+      <integer>-12</integer>
       <key>ccircumflex</key>
-      <integer>-8</integer>
+      <integer>-10</integer>
       <key>colon</key>
       <integer>-14</integer>
       <key>ecaron</key>
@@ -18561,6 +18507,8 @@
       <key>bullet.case</key>
       <integer>-12</integer>
       <key>ccaron</key>
+      <integer>-12</integer>
+      <key>ccircumflex</key>
       <integer>-10</integer>
       <key>colon</key>
       <integer>-40</integer>
@@ -18625,7 +18573,7 @@
       <key>public.kern2.a</key>
       <integer>-24</integer>
       <key>public.kern2.c</key>
-      <integer>-22</integer>
+      <integer>-24</integer>
       <key>public.kern2.comma</key>
       <integer>-68</integer>
       <key>public.kern2.d</key>
@@ -18857,9 +18805,9 @@
       <key>bullet</key>
       <integer>-54</integer>
       <key>ccaron</key>
-      <integer>-38</integer>
+      <integer>-40</integer>
       <key>ccircumflex</key>
-      <integer>-36</integer>
+      <integer>-38</integer>
       <key>colon</key>
       <integer>-62</integer>
       <key>ecaron</key>
@@ -19159,7 +19107,7 @@
       <key>bullet</key>
       <integer>-22</integer>
       <key>ccaron</key>
-      <integer>8</integer>
+      <integer>6</integer>
       <key>ccircumflex</key>
       <integer>8</integer>
       <key>colon</key>
@@ -19788,9 +19736,9 @@
       <key>bracketright</key>
       <integer>-26</integer>
       <key>ccaron</key>
-      <integer>-20</integer>
+      <integer>-22</integer>
       <key>ccircumflex</key>
-      <integer>-18</integer>
+      <integer>-20</integer>
       <key>colon</key>
       <integer>-16</integer>
       <key>ecaron</key>

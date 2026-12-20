@@ -38,6 +38,12 @@ class Glyphe:
             e = Kappe(e)
         a = a or Kappe()
         e = e or Kappe()
+        merken = getattr(P, "striche_merken", False)
+        if merken:
+            # Familien, die nachträglich an den Strichenden ansetzen (Serifen von Moritz Rhythm),
+            # merken sich jeden Strich so, wie das Rezept ihn aufrecht gezeichnet hat
+            strich = dict(pfad=pfad, stift=stift, a=a, e=e, rho=rho, weich=weich, von=len(self.konturen))
+            self.__dict__.setdefault("striche", []).append(strich)
         if self.tan and not pfad.zu:
             # Schnittrichtungen mitneigen; ohne Angabe gilt der aufrechte Querschnitt
             from .geometrie import _tangenten, vlinks
@@ -53,6 +59,8 @@ class Glyphe:
         rho = P.rho if rho is None else rho
         weich = P.weich if weich is None else weich
         self.konturen.extend(strichumriss(pfad, stift, a, e, rho, weich))
+        if merken:
+            strich["bis"] = len(self.konturen)
         return self
 
     def zug(self, pkt, stift=None, a=None, e=None, zu=False, k=None, rho=None, weich=None):

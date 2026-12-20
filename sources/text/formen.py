@@ -52,6 +52,7 @@ class Param:
         self.pg = 2 * self.hx * interp(w, {200: 1.62, 400: 1.30, 700: 1.14})   # Punktgröße
         self.familie = "text"
         self.tab = 548.0 * m * self.wd + 2 * self.sr * 1.05      # Dickte der Tabellenziffern
+        self.c_breite = 490.0                                   # Breite des c (bis Version 1.2.1: 468)
 
     def w(self, n):
         """Breite: n in Einheiten des Regular-Schnitts, mit Breitenfaktor."""
@@ -230,7 +231,7 @@ def c_pfad(P, W, H, st, w_oben=42.0, w_unten=-42.0, y0=0.0, xr=None):
 
 @z("c")
 def _c(P):
-    g = G(P); W = P.w(468)
+    g = G(P); W = P.w(P.c_breite)
     g.strich(c_pfad(P, W, P.xh, P.stift))
     return g.fertig(P.sr, W, P.so)
 

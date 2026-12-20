@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Author: Moritz
-# Baut alle vier Schriften vollständig aus den Quellen:
+# Baut alle Schriften vollständig aus den Quellen:
 #   1. Glyphen aus den Rezepten -> UFO-Master, features.fea, .designspace
 #   2. variable TTF (fontmake), statische TTF und OTF je Schnitt (Interpolation, Überlappungen entfernt)
 #   3. Nachbearbeitung der Tabellen (Namen, STAT, gasp), Hinting der statischen TTF (ttfautohint)
@@ -9,7 +9,7 @@
 #   5. Vorschauen (specimen.py) und Prüfung (check.py)
 #
 #   python3 scripts/build.py                 alles
-#   python3 scripts/build.py --nur text      nur eine Familie (display, text, cursive, mono)
+#   python3 scripts/build.py --nur text      nur eine Familie (display, text, cursive, mono, serif, serifcursive)
 #   python3 scripts/build.py --ohne-vorschau --ohne-pruefung
 import argparse
 import importlib
@@ -31,8 +31,10 @@ FAMILIEN = {
     "text": dict(datei=namen.dateistamm(config, "text"), achse=(200, 700), zeitmarke=False),
     "cursive": dict(datei=namen.dateistamm(config, "cursive"), achse=(200, 700), zeitmarke=False),
     "mono": dict(datei=namen.dateistamm(config, "mono"), achse=(200, 700), zeitmarke=False),
+    "serif": dict(datei=namen.dateistamm(config, "serif"), achse=(200, 700), zeitmarke=False),
+    "serifcursive": dict(datei=namen.dateistamm(config, "serifcursive"), achse=(200, 700), zeitmarke=False),
 }
-REIHENFOLGE = ["display", "text", "cursive", "mono"]
+REIHENFOLGE = list(namen.ARTEN)
 BAU = os.path.join(WURZEL, "build")
 # Fester Zeitstempel: Derselbe Quellstand ergibt Byte für Byte dieselben Dateien.
 ZEITSTEMPEL = "1797120000"          # 2026-12-13 00:00:00 UTC
@@ -51,7 +53,7 @@ def anzeigename(art):
 
 
 def winkel(art):
-    if art != "cursive":
+    if not namen.ist_kursiv(art):
         return 0.0
     formen, _ = modul(art)
     return -formen.NEIGUNG_GRAD
@@ -72,7 +74,7 @@ def quellen(art):
         for w, gl in zip(formen.MASTER[1:], glyphen[1:]):
             if name not in gl or gl[name].struktur() != s0:
                 raise SystemExit("Master nicht kompatibel: %s %s bei Gewicht %s" % (art, name, w))
-    # Die Kursive übernimmt das Kerning der aufrechten Schrift (siehe cursive/bau.py)
+    # Die Kursiven übernehmen das Kerning ihrer aufrechten Schrift (siehe cursive/bau.py, serifcursive/bau.py)
     if getattr(formen, "DICKTE", None):
         # dicktengleich: kein Kerning
         gruppen, kern, werte, vertreter = {}, [{} for _ in formen.MASTER], [{} for _ in formen.MASTER], {}
@@ -97,7 +99,8 @@ def quellen(art):
     std_fam = schn[0]["typo_familie"]
     for i, (w, gl, P) in enumerate(zip(formen.MASTER, glyphen, params)):
         stil = "Master %d" % w
-        inf = ufo.grundinfo(config, std_fam, stil, w, P, winkel(art), dicktengleich=bool(getattr(formen, "DICKTE", None)))
+        inf = ufo.grundinfo(config, std_fam, stil, w, P, winkel(art), dicktengleich=bool(getattr(formen, "DICKTE", None)),
+                            version=namen.version(config, art))
         datei = "%s-%d.ufo" % (info["datei"], w)
         ufo.schreibe_ufo(os.path.join(master_dir, datei), gl, folge, inf, kern[i], gruppen, fea, kat)
         qu.append((w, "masters/" + datei, stil))
@@ -211,7 +214,7 @@ def magisk_paket():
     if not all(isinstance(p, bytes) or os.path.exists(p) for p in inhalt.values()):
         log("Magisk-Modul übersprungen (es fehlen Fonts)")
         return
-    version = config.VERSION
+    version = namen.version(config, "text")         # das Modul enthält nur Moritz Beat, Beat Italic und Code
     code = int(float(version) * 1000)
     prop = ("id=moritz-fonts\nname=%s als Systemschrift\nversion=v%s\nversionCode=%d\n"
             "author=%s\ndescription=Legt %s und %s systemlos ueber Roboto.\n"
@@ -273,9 +276,8 @@ def apple_profil():
         "PayloadVersion": 1,
         "PayloadIdentifier": kennung,
         "PayloadUUID": str(uuid.uuid5(uuid.NAMESPACE_URL, kennung)).upper(),
-        "PayloadDisplayName": "%s, %s, %s, %s" % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME),
-        "PayloadDescription": "Installiert die Schriften %s, %s, %s und %s (Version %s)."
-                              % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME, config.VERSION),
+        "PayloadDisplayName": ", ".join(alle_namen()),
+        "PayloadDescription": "Installiert die Schriften %s (Version %s)." % (aufzaehlung(alle_namen()), config.VERSION),
         "PayloadOrganization": config.DESIGNER,
         "PayloadContent": nutzlast,
     }
@@ -286,10 +288,19 @@ def apple_profil():
     log("Apple-Profil geschrieben: install/apple/moritz-fonts.mobileconfig (%d Schnitte)" % len(nutzlast))
 
 
+def alle_namen():
+    return [namen.anzeigename(config, art) for art in REIHENFOLGE]
+
+
+def aufzaehlung(liste):
+    return ", ".join(liste[:-1]) + " und " + liste[-1]
+
+
 def css_schreiben():
     """Schreibt css/fonts.css mit den Namen und Dateinamen aus sources/config.py."""
     from urllib.parse import quote
     D, T, C, M = config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME
+    S, SC = config.SERIF_NAME, config.SERIF_KURSIV_NAME
     url = lambda art: "../fonts/webfonts/" + quote(namen.variabel_datei(config, art) + ".woff2")
 
     def face(familie, art, gewicht, stil):
@@ -297,9 +308,9 @@ def css_schreiben():
                 '  font-style: %s;\n  font-display: swap;\n}\n' % (familie, url(art), gewicht, stil))
 
     z = []
-    z.append("/* %s, %s, %s und %s – Einbindung im Web.\n   Automatisch erzeugt von scripts/build.py aus sources/config.py.\n"
+    z.append("/* %s – Einbindung im Web.\n   Automatisch erzeugt von scripts/build.py aus sources/config.py.\n"
              "   Die Dateien liegen lokal in ../fonts/webfonts; es wird kein CDN benutzt.\n"
-             "   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */\n" % (D, T, C, M))
+             "   Eingebunden sind die variablen Fonts (eine Datei je Familie, Achse wght). */\n" % aufzaehlung(alle_namen()))
     z.append(face(D, "display", "200 900", "normal"))
     z.append(face(T, "text", "200 700", "normal"))
     z.append('/* Die Kursive ist doppelt erreichbar: als font-style: italic der Familie "%s" … */' % T)
@@ -308,12 +319,20 @@ def css_schreiben():
     z.append(face(C, "cursive", "200 700", "normal"))
     z.append("/* Dicktengleich, für Code, Kennungen und Tabellen. */")
     z.append(face(M, "mono", "200 700", "normal"))
+    z.append('/* Serifenschrift; ihre Kursive ebenso doppelt: als font-style: italic der Familie "%s" … */' % S)
+    z.append(face(S, "serif", "200 700", "normal"))
+    z.append(face(S, "serifcursive", "200 700", "italic"))
+    z.append("/* … und unter ihrem eigenen Namen. */")
+    z.append(face(SC, "serifcursive", "200 700", "normal"))
     z.append(':root {\n  --font-display: "%s", "%s", system-ui, sans-serif;\n'
              '  --font-text: "%s", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;\n'
              '  --font-cursive: "%s", "%s", system-ui, sans-serif;\n'
              '  --font-mono: "%s", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;\n'
-             '  --font-weight-text: %d;   /* voreingestelltes Gewicht für Fließtext: %s */\n}\n'
-             % (D, T, T, C, T, M, dict(modul("text")[0].INSTANZEN)[config.TEXT_STANDARD], config.TEXT_STANDARD))
+             '  --font-serif: "%s", Georgia, "Times New Roman", serif;\n'
+             '  --font-weight-text: %d;   /* voreingestelltes Gewicht für Fließtext: %s */\n'
+             '  --font-weight-serif: %d;  /* voreingestelltes Gewicht von %s: %s */\n}\n'
+             % (D, T, T, C, T, M, S, dict(modul("text")[0].INSTANZEN)[config.TEXT_STANDARD], config.TEXT_STANDARD,
+                dict(modul("serif")[0].INSTANZEN)[config.SERIF_STANDARD], S, config.SERIF_STANDARD))
     z.append("/* Hilfsklassen für die OpenType-Features */\n"
              ".mediaevalziffern { font-variant-numeric: oldstyle-nums; }\n"
              ".tabellenziffern  { font-variant-numeric: tabular-nums; }\n"
@@ -348,8 +367,7 @@ def css_schreiben():
 
 # ------------------------------------------------------------------ 4. Ablauf
 def main():
-    ap = argparse.ArgumentParser(description="Baut %s, %s, %s und %s."
-                                 % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME))
+    ap = argparse.ArgumentParser(description="Baut %s." % aufzaehlung(alle_namen()))
     ap.add_argument("--nur", choices=REIHENFOLGE, action="append")
     ap.add_argument("--ohne-vorschau", action="store_true")
     ap.add_argument("--ohne-pruefung", action="store_true")

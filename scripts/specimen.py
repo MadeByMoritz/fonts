@@ -4,8 +4,8 @@
 #   svg/<familie>/<Schnitt>/uniXXXX.svg     ein SVG je Zeichen (Grundlinie bei y=0, Breite = Dickte)
 #   specimen/...                            Übersichtsblätter als SVG und PNG, dunkel und hell
 #   specimen/uebersicht-*.png               alle Glyphen aller Schnitte nebeneinander (je Familie und gesamt)
-#   specimen/schriftprobe.html              anklickbare Schriftprobe: je Zeichen vier Zeilen, alle Schnitte
-#   specimen/kopf-*.svg                     die vier Namen, jeder in seiner Schrift (Kopf des README)
+#   specimen/schriftprobe.html              anklickbare Schriftprobe: je Zeichen eine Zeile je Schrift, alle Schnitte
+#   specimen/kopf-*.svg                     die Namen aller Schriften, jeder in seiner Schrift (Kopf des README)
 # Alle SVGs enthalten nur Pfade, keinen Text. Gesetzt wird mit HarfBuzz (Kerning, Features).
 #
 #   python3 scripts/specimen.py             alles
@@ -43,6 +43,9 @@ TESTTEXTE = [
     "„Gänsefüßchen“ – ‚einfach‘ … ™ © ® @",
     "hallo@moritzsoft.de",
 ]
+ABSATZ_SERIF = (config.SERIF_NAME + " ist die Serifenschrift für Lesetexte: Bücher, Artikel, Briefe. Serifen, Tropfen "
+                "und der Wechsel von kräftigen und feinen Strichen führen das Auge durch die Zeile. Ziffern wie 0123456789 "
+                "stehen ruhig, „rn“ bleibt kein „m“ und Il1| unterscheiden sich. Preise ab 12,50 € (≈ 14 $).")
 ABSATZ = (config.TEXT_NAME + " ist die Schrift für Fließtext und Oberflächen. Sie soll bei kleinen Größen sauber "
           "lesbar bleiben: „rn“ darf nicht wie „m“ aussehen, „cl“ nicht wie „d“, und Il1| müssen sich "
           "unterscheiden. Ziffern wie 0123456789 stehen ruhig in der Zeile – auch in Tabellen. "
@@ -129,7 +132,7 @@ def schrift(datei):
     return _schriften[datei]
 
 
-ALLE_ARTEN = ("display", "text", "cursive", "mono")
+ALLE_ARTEN = namen.ARTEN
 
 
 def familien():
@@ -359,26 +362,28 @@ def blatt_testtexte(art, schnitte, thema):
     return b
 
 
-def blatt_groessen(thema):
+def blatt_groessen(thema, art="text"):
     b = Blatt(1400, thema)
-    b.titel("%s – Größen (ein Absatz in 12, 14, 16, 18 und 24 px)" % config.TEXT_NAME)
+    b.titel("%s – Größen (ein Absatz in 12, 14, 16, 18 und 24 px)" % anzeigename(art))
     klein = schrift(dn("text", "Regular"))
+    absatz = ABSATZ_SERIF if art == "serif" else ABSATZ
     for stil in ("Regular", "Bold", "ExtraLight"):
         for gr in (12, 14, 16, 18, 24):
             b.y += 30
             b.text(klein, "%s, %d px" % (stil, gr), 60, b.y, 12, thema["leise"])
             b.y += 4
-            b.absatz(schrift(dn("text", stil)), ABSATZ, gr, 60, 720)
+            b.absatz(schrift(dn(art, stil)), absatz, gr, 60, 720)
     return b
 
 
-def blatt_kursiv(thema, fam):
+def blatt_kursiv(thema, fam, kursiv="cursive"):
+    aufrecht = namen.KURSIV_VON[kursiv]
     b = Blatt(2000, thema)
-    b.titel("%s und %s – aufrecht und kursiv" % (config.TEXT_NAME, config.CURSIVE_NAME))
+    b.titel("%s und %s – aufrecht und kursiv" % (anzeigename(aufrecht), anzeigename(kursiv)))
     klein = schrift(dn("text", "Regular"))
     zeilen = ["Falsches Üben von Xylophonmusik quält jeden größeren Zwerg", "Il1| O0Q B8 S5 rn m cl d 0123456789",
               "f. r, T: (f) „V“ – ‚einfach‘ … ™ © ® @"]
-    for (stil, gew, datei), (_, _, kdatei) in zip(fam["text"], fam["cursive"]):
+    for (stil, gew, datei), (_, _, kdatei) in zip(fam[aufrecht], fam[kursiv]):
         b.y += 36
         b.text(klein, "%s %d" % (stil, gew), 60, b.y, 18, thema["leise"])
         b.y += 4
@@ -388,11 +393,11 @@ def blatt_kursiv(thema, fam):
     b.titel("Fließtext mit kursiven Wörtern")
     kursive_worte = {"Fließtext", "Hervorhebungen", "nicht", "Kursive", "geneigt", "gleich", "ruhig"}
     absatz = ("Im Fließtext stehen kursive Hervorhebungen mitten in der Zeile und dürfen nicht herausfallen. "
-              "Die Kursive ist " + config.TEXT_NAME + " eins zu eins, nur geneigt – auch Satzzeichen wie „ “ , . : ; ! ? ( ). "
+              "Die Kursive ist " + anzeigename(aufrecht) + " eins zu eins, nur geneigt – auch Satzzeichen wie „ “ , . : ; ! ? ( ). "
               "Strichstärke, x-Höhe und Laufweite sind gleich, damit die "
               "Zeile ruhig bleibt – auch bei 2026 oder 12,50 €.")
-    for datei, kdatei, gr in ((dn("text", "Regular"), dn("cursive", "Regular"), 30), (dn("text", "Bold"), dn("cursive", "Bold"), 30),
-                              (dn("text", "Light"), dn("cursive", "Light"), 20), (dn("text", "Regular"), dn("cursive", "Regular"), 16)):
+    for stil, gr in (("Regular", 30), ("Bold", 30), ("Light", 20), ("Regular", 16)):
+        datei, kdatei = dn(aufrecht, stil), dn(kursiv, stil)
         b.y += 20
         b.absatz(schrift(datei), absatz, gr, 60, 1500, kursiv=(schrift(kdatei), kursive_worte))
     return b
@@ -503,6 +508,21 @@ def blatt_vorschau(art, thema, fam):
         b.zeile(schrift(dn("mono", "Light")), "if (x == 0) { return a[i] + \"b\"; } // ok", 54)
         b.zeile(schrift(dn("mono", "ExtraLight")), "ExtraLight Light Regular", 54)
         b.zeile(schrift(dn("mono", "SemiBold")), "Medium SemiBold Bold", 54)
+    elif art == "serif":
+        b.y += 30
+        b.zeile(schrift(dn("serif", "Bold")), config.SERIF_NAME, 150)
+        b.zeile(schrift(dn("serif", "Regular")), "Serifenschrift für Lesetexte: Bücher, Artikel, Briefe", 50)
+        b.zeile(schrift(dn("serif", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
+        b.zeile(schrift(dn("serif", "Light")), "0123456789 „Gänsefüßchen“ – ‚einfach‘ … ™ © ® @ € ₿", 46)
+        b.zeile(schrift(dn("serif", "ExtraLight")), "ExtraLight Light Regular", 60)
+        b.zeile(schrift(dn("serif", "SemiBold")), "Medium SemiBold Bold", 60)
+    elif art == "serifcursive":
+        b.y += 30
+        b.zeile(schrift(dn("serifcursive", "Bold")), config.SERIF_KURSIV_NAME, 130)
+        b.zeile(schrift(dn("serifcursive", "Regular")), "Hervorhebungen im Lesetext, dieselben Formen geneigt", 54)
+        b.zeile(schrift(dn("serifcursive", "Regular")), "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz", 46)
+        b.zeile(schrift(dn("serifcursive", "Light")), "0123456789 – Serifen und Tropfen neigen sich mit", 46)
+        b.zeile(schrift(dn("serifcursive", "ExtraLight")), "Satzzeichen , . : ; ! ? ( ) „ “ @ ™ neigen sich mit", 46)
     else:
         b.y += 30
         b.zeile(schrift(dn("cursive", "Bold")), config.CURSIVE_NAME, 130)
@@ -570,9 +590,10 @@ def blatt_kernzeichen(fam, thema):
 
 
 def blatt_kopf(thema):
-    """Die vier Namen, jeder in seiner Schrift, ohne Hintergrund (Kopf des README)."""
+    """Die Namen aller Schriften, jeder in seiner Schrift, ohne Hintergrund (Kopf des README)."""
     zeilen = [(dn("display", "Bold"), config.DISPLAY_NAME, 104), (dn("text", "Bold"), config.TEXT_NAME, 104),
-              (dn("cursive", "Bold"), config.CURSIVE_NAME, 104), (dn("mono", "Bold"), config.MONO_NAME, 84)]
+              (dn("cursive", "Bold"), config.CURSIVE_NAME, 104), (dn("mono", "Bold"), config.MONO_NAME, 84),
+              (dn("serif", "Bold"), config.SERIF_NAME, 104), (dn("serifcursive", "Bold"), config.SERIF_KURSIV_NAME, 104)]
     breite = max(schrift(d).breite(t) * gr / 1000.0 for d, t, gr in zeilen) + 8
     b = Blatt(int(breite) + 1, dict(thema, hg=None))
     for datei, text, gr in zeilen:
@@ -584,7 +605,7 @@ def blatt_kopf(thema):
 
 
 def schriftprobe(artifact=False):
-    """Anklickbare Schriftprobe als HTML: je Zeichen ein Block mit vier Zeilen (eine je Schrift),
+    """Anklickbare Schriftprobe als HTML: je Zeichen ein Block mit einer Zeile je Schrift,
     jede Zeile zeigt alle Schnitte. Die variablen Webfonts sind eingebettet, die Seite braucht
     keine weiteren Dateien. artifact=True liefert nur den Seiteninhalt ohne HTML-Gerüst."""
     import base64
@@ -593,9 +614,11 @@ def schriftprobe(artifact=False):
     from baukasten.familie import ZIFFERN, VERSAL
     web = os.path.join(WURZEL, "fonts", "webfonts")
     fam = familien()
-    achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700", "mono": "200 700"}
-    kurz = {"display": "d", "text": "t", "cursive": "c", "mono": "m"}
-    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Italic", "mono": "SP Mono"}
+    achsen = {"display": "200 900", "text": "200 700", "cursive": "200 700", "mono": "200 700",
+              "serif": "200 700", "serifcursive": "200 700"}
+    kurz = {"display": "d", "text": "t", "cursive": "c", "mono": "m", "serif": "r", "serifcursive": "ri"}
+    css_name = {"display": "SP Pulse", "text": "SP Beat", "cursive": "SP Italic", "mono": "SP Mono",
+                "serif": "SP Rhythm", "serifcursive": "SP Rhythm Italic"}
     faces = []
     for art in ALLE_ARTEN:
         with open(os.path.join(web, namen.variabel_datei(config, art) + ".woff2"), "rb") as f:
@@ -669,10 +692,10 @@ def main(arten=None):
             speichere(blatt_vorschau(art, thema, fam), os.path.join(SPEC, "vorschau-%s-%s" % (art, thema["name"])), 1600)
             if art == "display":
                 speichere(blatt_logo(thema), os.path.join(SPEC, art, "logo-abgleich-" + thema["name"]))
-            if art == "text":
-                speichere(blatt_groessen(thema), os.path.join(SPEC, art, "groessen-" + thema["name"]), 1400)
-            if art == "cursive":
-                speichere(blatt_kursiv(thema, fam), os.path.join(SPEC, art, "kursiv-" + thema["name"]))
+            if art in ("text", "serif"):
+                speichere(blatt_groessen(thema, art), os.path.join(SPEC, art, "groessen-" + thema["name"]), 1400)
+            if namen.ist_kursiv(art):
+                speichere(blatt_kursiv(thema, fam, art), os.path.join(SPEC, art, "kursiv-" + thema["name"]))
         log("%s: Blätter geschrieben" % art)
     alle = ALLE_ARTEN
     if all(os.path.exists(os.path.join(TTF, d + ".ttf")) for a in alle for s_, g_, d in fam[a]):

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fraction" format="2">
+  <advance width="137"/>
+  <unicode hex="2044"/>
+  <outline>
+    <contour>
+      <point x="-122" y="-7" type="curve"/>
+      <point x="349" y="707" type="line"/>
+      <point x="351" y="709"/>
+      <point x="350" y="710"/>
+      <point x="348" y="710" type="curve" smooth="yes"/>
+      <point x="297" y="710" type="line" smooth="yes"/>
+      <point x="294" y="710"/>
+      <point x="292" y="709"/>
+      <point x="290" y="707" type="curve"/>
+      <point x="-181" y="-7" type="line"/>
+      <point x="-182" y="-9"/>
+      <point x="-181" y="-10"/>
+      <point x="-179" y="-10" type="curve" smooth="yes"/>
+      <point x="-128" y="-10" type="line" smooth="yes"/>
+      <point x="-126" y="-10"/>
+      <point x="-123" y="-9"/>
+    </contour>
+  </outline>
+</glyph>

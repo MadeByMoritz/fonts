@@ -4,17 +4,17 @@ Entwurfsentscheidungen, Maße und Abweichungen vom Auftrag. Alle Zahlen in Einhe
 
 ## Gemeinsame Metriken
 
-| Maß | Moritz Pulse | Moritz Beat | Moritz Beat Italic |
-|---|---:|---:|---:|
-| Versalhöhe | 700 | 700 | 700 |
-| x-Höhe | 525 | 520 | 520 |
-| Oberlänge | 750 | 750 | 750 |
-| Unterlänge | −210 | −210 | −210 |
-| Zeile oben (hhea, OS/2 typo, win) | 950 | 950 | 950 |
-| Zeile unten (hhea, OS/2 typo, win) | −250 | −250 | −250 |
-| Zeilenabstand (lineGap) | 0 | 0 | 0 |
-| Unterstreichung (Lage / Stärke) | −110 / 64 | −110 / 64 | −110 / 64 |
-| Neigung | 0° | 0° | 10° |
+| Maß | Moritz Pulse | Moritz Beat | Moritz Beat Italic | Moritz Rhythm | Moritz Rhythm Italic |
+|---|---:|---:|---:|---:|---:|
+| Versalhöhe | 700 | 700 | 700 | 700 | 700 |
+| x-Höhe | 525 | 520 | 520 | 520 | 520 |
+| Oberlänge | 750 | 750 | 750 | 750 | 750 |
+| Unterlänge | −210 | −210 | −210 | −210 | −210 |
+| Zeile oben (hhea, OS/2 typo, win) | 950 | 950 | 950 | 950 | 950 |
+| Zeile unten (hhea, OS/2 typo, win) | −250 | −250 | −250 | −250 | −250 |
+| Zeilenabstand (lineGap) | 0 | 0 | 0 | 0 | 0 |
+| Unterstreichung (Lage / Stärke) | −110 / 64 | −110 / 64 | −110 / 64 | −110 / 64 | −110 / 64 |
+| Neigung | 0° | 0° | 10° | 0° | 10° |
 
 Die Zeilenmaße sind in allen Font-Dateien identisch, `USE_TYPO_METRICS` ist gesetzt. Die Zeile ist damit 1200 Einheiten hoch (Zeilenhöhe 1,2). Der höchste Umriss ist ĥ (939 in Moritz Pulse Black), der tiefste der Unterstrich und die Klammern (−240).
 
@@ -84,6 +84,7 @@ Grotesk mit leicht eckig gespannten Rundungen: Viertelbögen als kubische Kurven
 Entscheidungen:
 
 - Zweistöckiges a, einstöckiges g, l mit Bogen nach rechts, 1 mit Fahne und flacher Oberkante.
+- c: seit Version 1.3 etwas breiter, 490 statt 468 Einheiten Nennbreite im Regular (Wunsch von Moritz, 20.12.2026). Das breitere c gilt auch für ç, ć, ĉ, ċ, č, ¢ und die Kursive; Moritz Code behält das alte c (`c_breite` in `sources/mono/formen.py`).
 - Offene Öffnungen bei a, c, e, s; die Enden sind quer zum Strich geschnitten.
 - a: Der Bauch läuft oben als gerader Balken in voller Stärke in den Stamm. Ober- und Unterkante sind waagerecht, ohne Verjüngung und ohne Knick (Wunsch von Moritz, 14.12.2026).
 - z, Z, 2, 4, 7: Die Schräge endet an der Innenkante des Balkens, an den sie stößt, und ihre Außenkante trifft dort das Balkenende. Kein Balken steht über die Schräge hinaus.
@@ -120,6 +121,36 @@ Die dicktengleiche Schrift für Code, Terminal, Kennungen und Tabellen. Sie baut
 - **Kein Kerning.** Akzentpositionierung (`mark`, `mkmk`) und alle übrigen Features sind vorhanden; `frac` setzt Zähler, Bruchstrich und Nenner in je eine Zelle.
 - **Kennzeichen**: `post.isFixedPitch` und Panose-Verhältnis 9, damit Terminals und Editoren die Schrift als dicktengleich anbieten.
 
+## Moritz Rhythm (Serifenschrift)
+
+Die Serifenschrift für Lesetexte. Sie baut auf Moritz Beat auf (Vorgabe von Moritz, 20.12.2026): dieselben Skelette, Höhen, Breiten und Zeilenmaße, dieselben sechs Gewichte mit Light 300 als Voreinstellung (`SERIF_STANDARD` in `sources/config.py`). Eigen sind der Stift, die Strichenden und einige Formen. Master bei 200, 300, 400 und 700.
+
+| Schnitt | Stamm | Haarstrich | Serife: Dicke / Ausladung / Kehle | Tropfen (Radius) | dünne Schrägen | Eckradius Strichende |
+|---|---:|---:|---:|---:|---:|---:|
+| ExtraLight 200 | 38 | 24 | 31 / 40 / 10 | 29 | 72 % | 3 |
+| Light 300 | 59 | 31 | 41 / 47 / 13 | 42 | 63 % | 4 |
+| Regular 400 | 80 | 35 | 46 / 54 / 16 | 53 | 54 % | 5 |
+| Medium 500 | 99 | 41 | 53 / 57 / 18 | 62 | 51 % | 6 |
+| SemiBold 600 | 119 | 46 | 60 / 59 / 20 | 70 | 49 % | 6 |
+| Bold 700 | 138 | 50 | 65 / 62 / 22 | 77 | 46 % | 7 |
+
+- **Kontrast**: Der elliptische Stift ist flach (`hy` = 62 % von `hx` im ExtraLight, 44 % im Regular, 36 % im Bold). Senkrechte sind kräftig, Waagerechte fein; die Rundungen bekommen dadurch eine senkrechte Achse, ohne dass sich ein Skelett ändert.
+- **Schrägen im Wechsel**: Was von links unten nach rechts oben läuft, ist dünn (v, w, x, y, k, A, K, V, W, X, Y, Æ), dazu der linke Stamm und die steigende Schräge des M und die Stämme von N und Ŋ. Endet ein kräftiger Strich mitten auf einem dünnen (y), wird er an dessen Mittellinie abgeschnitten.
+- **Serifen-Werkstatt** (`sources/serif/serifen.py`): Die Rezepte von Moritz Beat zeichnen, die Glyphe merkt sich jeden Strich (`Glyphe.strich`, nur wenn der Parameter `striche_merken` gesetzt ist), und die Werkstatt setzt an den Strichenden an. Welche Form wohin kommt, steht in `Regeln` (`sources/serif/formen.py`) oder folgt aus der Lage: freie Stammenden bekommen Füße und Kopfserifen, Versalien an Ecken mit Arm oder Bauch halbe Serifen, freie Enden der Schrägen in den genannten Zeichen waagerechte Serifen. Entschieden wird einmal je Zeichen am Regular-Schnitt; so haben alle Master dieselbe Punktstruktur.
+- **Serifen**: geometrische Keile (Entscheidung von Moritz am 20.12.2026 aus drei Varianten: Platte, Keil, Haarserife). Die Unterseite liegt flach auf der Grundlinie, die Oberseite läuft als Gerade von der Spitze (45 % der Dicke) zum Strich. Jede Ecke ist kontrolliert gerundet: Die Rundung beginnt und endet tangential auf den beiden Geraden (`_keil` und `_zug` in `sources/serif/serifen.py`). Die Ecken an der Spitze haben 2 bis 4 Einheiten Radius, die Kehle zwischen Oberseite und Stamm 10 bis 22 Einheiten auf jeder Geraden. Eine frühere Fassung mit geschwungener Kehle, schräger Stirn und hohler Unterseite wirkte zu weich und wurde verworfen.
+- **Kopfserifen** der Kleinbuchstaben (h, i, j, k, l, m, n, p, r, u, b, d): nur nach links, mit fallender Oberkante (Steigung 0,24 bis 0,18); der Stamm ist oben in derselben Neigung geschnitten und ragt dadurch 4 bis 12 Einheiten über die x-Höhe bzw. Oberlänge.
+- **Halbe Serifen**: a, d und u unten nur nach rechts; E, F, L, B, D, P, R, M, N und Ŋ an den Ecken mit Arm oder Bauch nur nach außen.
+- **Serifen an Schrägen** (v, w, x, y, k, A, K, R, V, W, X, Y, Æ): Am Ende einer Schräge ist eine Seite stumpf (die Schräge läuft von der Serife weg), die andere spitz (sie lehnt sich über die Serife). Stumpf: Keil mit 72 % der Ausladung und voller Kehle. Spitz: eine kurze, fast gleich dicke Platte (30 % der Ausladung, gemessen ab der Stelle, an der die Schräge auf Höhe der Serifenoberkante steht). So entstehen im spitzen Winkel keine Haken und Stufen. Die Schrägen haben dafür 65 % der Ausladung mehr Vorbreite.
+- **Bärte**: senkrechte Keilserifen an den Armenden von E, F, L, T, Z, z, Æ, Œ, 2 und 7. Die Bogenenden von s, S, C und G sind nur quer geschnitten.
+- **Tropfen** an den Bogenenden von a, c, f, ſ, r, j, ȷ, g (Ohr), J, ƒ, 2, 3, 5, 6, 9 und ?: ein Kreis, dessen Außenkante die Außenkante des Strichs fortsetzt, und eine Kehle, die ihn auf der Innenseite tangential an den Strich anschließt. So wächst der Tropfen aus dem Strich, statt als Kugel daran zu sitzen.
+- **Strichenden**: Freie Enden haben kleine, runde Ecken (Radius 3 bis 7; Moritz Beat: 5 bis 17).
+- **Eigene Formen**: l als gerader Stamm mit Kopf- und Fußserife; g zweistöckig mit Ohr; J mit Unterlänge (14 % der Versalhöhe); Q mit einem Schwanz, der dünn am tiefsten Punkt des Bogens ansetzt, unter der Grundlinie anschwillt und spitz ausläuft (er darf in den Raum des nächsten Zeichens ragen); C und G mit weiter herumgezogenem Bogen (Enden bei 56 und −52 Grad statt 40 Grad), damit die Bogenenden flacher auslaufen; æ und œ aus den Formen dieser Schrift (das a im æ ohne Serife unten).
+- **Zurichtung**: Gerade Stämme haben 30 % der Serifen-Ausladung mehr Vorbreite, Schrägen 65 %. Stämme bleiben, wo das Rezept sie setzt; ragt eine Serife näher als 16 bis 24 Einheiten an den Rand, rückt das Zeichen nach. Danach gleicht dasselbe Verfahren wie bei Moritz Beat die Seiten an n, o, H und O an, und das Kerning wird aus den Umrissen mit Serifen berechnet.
+
+## Moritz Rhythm Italic
+
+Wie Moritz Beat Italic (Wunsch von Moritz, 20.12.2026): Moritz Rhythm eins zu eins, nur um 10 Grad geneigt, jede Glyphe, mit denselben Dickten, Vor- und Nachbreiten, Ankern und demselben Kerning (`sources/serifcursive/bau.py`). Wo es geht, wird das Skelett geneigt und erst dann ausgezogen; die Serifen-Werkstatt setzt an den geneigten Strichen an, Serifen, Bärte und Tropfen neigen sich mit. Sonst wird der fertige Umriss von Moritz Rhythm geneigt (Liste in `docs/ZEICHEN.md`). Es gilt derselbe Vergleich wie bei Moritz Beat Italic.
+
 ## Zurichtung und Kerning
 
 Eigenes Verfahren in `sources/baukasten/kerning.py`:
@@ -153,10 +184,12 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 
 ## Abweichungen vom Auftrag
 
-- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat und die Kursive je vier (200, 300, 400, 700), Moritz Code drei (200, 400, 700) statt der geforderten mindestens zwei.
+- **Master**: Moritz Pulse hat vier Master (200, 400, 700, 900), Moritz Beat, Moritz Rhythm und ihre Kursiven je vier (200, 300, 400, 700), Moritz Code drei (200, 400, 700) statt der geforderten mindestens zwei.
 - **Mediävalziffern** gibt es nach Rücksprache in allen Schriften, nicht nur in der Display.
 - **Vierte Schrift**: Moritz Code steht nicht im Auftrag; Moritz hat sie am 14.12.2026 für Version 1.1 bestellt.
-- **Standard-Dateien und Pulse Medium**: Auf Wunsch von Moritz (14.12.2026) gibt es je Familie eine einzelne TTF ohne Stilnamen (`fonts/standard`): Moritz Beat und Moritz Code in Light, Moritz Pulse in Medium. Für Pulse kam dafür der Schnitt Medium 500 dazu. Die Dateien tragen den Familiennamen mit Stil Regular und die Gewichtsklasse 400; Umrisse und Hinting sind die des genannten Schnitts.
+- **Serifenschrift**: Moritz Rhythm und Moritz Rhythm Italic stehen nicht im Auftrag; Moritz hat sie am 20.12.2026 für Version 1.3 bestellt, aufbauend auf Moritz Beat, die Kursive wie bei Moritz Beat nur geneigt.
+- **Versionsnummern je Familie**: Mit Version 1.3 ändern sich nur Moritz Beat (breiteres c) und die Kursive; Moritz Rhythm kommt dazu. Moritz Pulse und Moritz Code bleiben unverändert und tragen in ihren Dateien weiter 1.210 (`FONT_VERSION` in `sources/config.py`), damit ihre Dateien Byte für Byte gleich bleiben.
+- **Standard-Dateien und Pulse Medium**: Auf Wunsch von Moritz (14.12.2026) gibt es je Familie eine einzelne TTF ohne Stilnamen (`fonts/standard`): Moritz Beat und Moritz Code in Light, Moritz Pulse in Medium; Moritz Rhythm folgt seit 1.3 Moritz Beat und liegt in Light bei. Für Pulse kam dafür der Schnitt Medium 500 dazu. Die Dateien tragen den Familiennamen mit Stil Regular und die Gewichtsklasse 400; Umrisse und Hinting sind die des genannten Schnitts.
 - **Voreingestelltes Gewicht Light**: Auf Wunsch von Moritz (14.12.2026) ist Light 300 das voreingestellte Gewicht von Moritz Beat (`TEXT_STANDARD` in `sources/config.py`). Die Schnitte bleiben unverändert; die Standardlage des variablen Fonts liegt bei 300, dafür gibt es einen vierten Master.
 - **Kursive ohne eigene Formen, alles geneigt**: Der Auftrag verlangt eine Kursive mit eigenen Formen, in der nur Buchstaben und Ziffern neu gezeichnet sind und alles andere unverändert aus der Text-Schrift stammt. Auf Wunsch von Moritz (14.12.2026) ist die Kursive stattdessen Moritz Beat eins zu eins, nur geneigt, und zwar in jeder Glyphe.
 - **U+00AD** (weiches Trennzeichen) trägt die Form des Bindestrichs und ist damit das einzige „Leerzeichen“ der Liste mit Umriss.
@@ -164,7 +197,7 @@ Ligaturen gibt es keine; es kollidiert kein Buchstabenpaar.
 - **Zusätzliche Features**: `numr`, `dnom`, `sinf`.
 - **Zusätzliche Formate**: OTF (CFF) für alle statischen Schnitte und `css/fonts-eingebettet.css`, auf Wunsch von Moritz (14.12.2026). Die OTF sind mit otfautohint (AFDKO) gehintet.
 - **Namen der Kursiven**: Der Auftrag nennt „Moritz Beat-Cursive“. Moritz hat am 14.12.2026 entschieden, den üblichen Stilnamen „Italic“ zu nehmen: Die Kursive ist „Moritz Beat Italic“, mit Gewicht „Moritz Beat Bold Italic“. Programme erkennen die Stilverknüpfung damit ohne Sonderbehandlung.
-- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/release.py` (Pakete einer Veröffentlichung), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
+- **Zusätzliche Ordner und Skripte**: `sources/baukasten/` (gemeinsamer Kern), `sources/serif/` und `sources/serifcursive/` (Moritz Rhythm und ihre Kursive), `scripts/nachbearbeitung.py` (Tabellen, Hinting, WOFF2), `scripts/entwurf.py` (schnelle Probe direkt aus den Rezepten), `scripts/release.py` (Pakete einer Veröffentlichung), `scripts/schriftprobe_vorlage.html` (Vorlage der anklickbaren Schriftprobe), `beispiel/` (Web-Beispielseite) und `install/apple/` (macOS, iOS, iPadOS).
 - **Lizenz**: `LICENSE.md` enthält seit dem 14.12.2026 den Text der MOL 1.0 aus dem Repository MadeByMoritz/MOL statt des Platzhalters; derselbe Text liegt als `MOL1.0.txt` bei (von Moritz geliefert).
 - **Kein GitHub-Workflow**: Statt `.github/workflows/build.yml` liegt die Vorlage `ci/github-workflow-build.yml` im Repo. Das Zugriffstoken des Erstaufbaus durfte keine Workflow-Dateien schreiben; Moritz hat entschieden, vorerst keinen Workflow einzurichten (die freien Actions-Minuten des Kontos sind aufgebraucht).
 - **PNG** entstehen mit resvg (Python-Paket), nicht mit einem Systemwerkzeug.
