@@ -24,7 +24,7 @@ from fontTools.pens.boundsPen import BoundsPen                   # noqa: E402
 import config                                                    # noqa: E402
 from baukasten import zeichensatz, namen                         # noqa: E402
 
-ARTEN = ("display", "text", "cursive", "mono")
+ARTEN = namen.ARTEN
 TTF = os.path.join(WURZEL, "fonts", "ttf")
 VAR = os.path.join(WURZEL, "fonts", "variable")
 VF_DATEI = {art: namen.variabel_datei(config, art) for art in ARTEN}
@@ -179,7 +179,7 @@ def pruefe(bericht):
     bericht.punkt("Zeichensatz: alle %d Codepunkte in jedem Schnitt, ohne Umriss nur die Leerzeichen" % len(zeichensatz.ALLE),
                   not fehler, fehler)
 
-    # 2. Kursive: jede Glyphe hat die Dickte der Text-Schrift und ist geneigt
+    # 2. Kursiven: jede Glyphe hat die Dickte ihrer aufrechten Schrift und ist geneigt
     fehler = []
     gezaehlt = 0
 
@@ -188,12 +188,15 @@ def pruefe(bericht):
         gs[name].draw(bp)
         return bp.bounds
 
-    paare = [(d["stil"], fonts[("cursive", d["stil"])], fonts[("text", d["stil"])]) for d in schn["cursive"]]
-    paare.append(("variabel", fonts[("cursive", "variabel")], fonts[("text", "variabel")]))
-    for stil, fc, ft in paare:
+    paare = []
+    for kursiv, aufrecht in sorted(namen.KURSIV_VON.items()):
+        name = anzeigename(kursiv)
+        paare += [("%s %s" % (name, d["stil"]), fonts[(kursiv, d["stil"])], fonts[(aufrecht, d["stil"])], aufrecht) for d in schn[kursiv]]
+        paare.append(("%s variabel" % name, fonts[(kursiv, "variabel")], fonts[(aufrecht, "variabel")], aufrecht))
+    for stil, fc, ft, aufrecht in paare:
         gc, gt = fc.getGlyphSet(), ft.getGlyphSet()
         if fc.getBestCmap() != ft.getBestCmap():
-            fehler.append("%s: Zeichenzuordnung weicht von %s ab" % (stil, config.TEXT_NAME))
+            fehler.append("%s: Zeichenzuordnung weicht von %s ab" % (stil, anzeigename(aufrecht)))
         for name in ft.getGlyphOrder():
             if name not in gc:
                 fehler.append("%s: %s fehlt" % (stil, name))
@@ -207,9 +210,10 @@ def pruefe(bericht):
             elif bc is not None:
                 if abs(bc[1] - bt[1]) > 4 or abs(bc[3] - bt[3]) > 4:
                     fehler.append("%s %s: Höhe weicht ab" % (stil, name))
-                if stil != "variabel" and umriss(fc, gc, name) == umriss(ft, gt, name):
+                if not stil.endswith("variabel") and umriss(fc, gc, name) == umriss(ft, gt, name):
                     fehler.append("%s %s: nicht geneigt" % (stil, name))
-    bericht.punkt("Kursive: jede Glyphe geneigt, Dickten und Höhen identisch mit %s (%d Vergleiche)" % (config.TEXT_NAME, gezaehlt),
+    bericht.punkt("Kursiven: jede Glyphe geneigt, Dickten und Höhen identisch mit der aufrechten Schrift (%s; %d Vergleiche)"
+                  % ("; ".join("%s zu %s" % (anzeigename(k), anzeigename(a)) for k, a in sorted(namen.KURSIV_VON.items())), gezaehlt),
                   not fehler, fehler[:40])
 
     # 3. Master kompatibel, variable Fonts gebaut
@@ -292,7 +296,7 @@ def pruefe(bericht):
             kursiv, fett = bool(o.fsSelection & 1), bool(o.fsSelection & 0x20)
             if kursiv != d["kursiv"] or fett != d["fett"]:
                 fehler.append("%s: Stil-Bits kursiv=%s fett=%s" % (d["datei"], kursiv, fett))
-            if art == "cursive" and abs(f["post"].italicAngle) < 1:
+            if namen.ist_kursiv(art) and abs(f["post"].italicAngle) < 1:
                 fehler.append("%s: italicAngle fehlt" % d["datei"])
             if any(n_.nameID in (1, 4) and "Reserved" in n_.toUnicode() for n_ in n.names):
                 fehler.append("%s: unerwarteter Namenseintrag" % d["datei"])
@@ -365,7 +369,7 @@ def pruefe(bericht):
         _, pos = setze(pfad, "0123456789", {"tnum": True})
         if len(set(p_.x_advance for p_ in pos)) != 1:
             fehler.append("%s: Tabellenziffern sind nicht gleich breit" % wer)
-        # Kerning: Paare, die in jeder der drei Schriften ausgeglichen sein müssen.
+        # Kerning: Paare, die in jeder Schrift mit Kerning ausgeglichen sein müssen.
         # (AV gehört nicht dazu: Die Schrägen stehen schon über ihre Vor- und Nachbreiten eng.)
         for paar in (() if art == "mono" else ("To", "T.", "r,")):
             _, pos = setze(pfad, paar)
@@ -588,8 +592,8 @@ def pruefe(bericht):
 
 # ------------------------------------------------------------------ docs/ZEICHEN.md
 def zeichen_md(fonts, schn):
-    from cursive import bau as kursivbau
-    weg = kursivbau.wege()
+    kursivbau = {k: importlib.import_module(k + ".bau") for k in namen.KURSIV_VON}
+    wege = {k: b.wege() for k, b in kursivbau.items()}
     z = []
     z.append("# Zeichentabelle")
     z.append("")
@@ -599,32 +603,33 @@ def zeichen_md(fonts, schn):
     z.append("")
     z.append("| Datei | Codepunkte | Glyphen | Skelett geneigt | Umriss geneigt | Komponenten |")
     z.append("|---|---:|---:|---:|---:|---:|")
-    text400 = kursivbau._paar(400)[0]
-    geschert = set(n for n, g in text400.items() if g.konturen and not weg.get(n))
+    geschert = {k: set(n for n, g in b._paar(400)[0].items() if g.konturen and not wege[k].get(n)) for k, b in kursivbau.items()}
     for art in ARTEN:
         eintraege = [(d["datei"], fonts[(art, d["stil"])]) for d in schn[art]] + [(VF_DATEI[art], fonts[(art, "variabel")])]
         for datei, f in eintraege:
             cmap = f.getBestCmap()
             folge = [g for g in f.getGlyphOrder()]
-            if art == "cursive":
-                ske = sum(1 for g in folge if weg.get(g))
-                umr = sum(1 for g in folge if g in geschert)
+            if namen.ist_kursiv(art):
+                ske = sum(1 for g in folge if wege[art].get(g))
+                umr = sum(1 for g in folge if g in geschert[art])
                 z.append("| `%s.ttf` | %d | %d | %d | %d | %d |" % (datei, len(cmap), len(folge), ske, umr, len(folge) - ske - umr))
             else:
                 z.append("| `%s.ttf` | %d | %d | – | – | – |" % (datei, len(cmap), len(folge)))
     z.append("")
-    z.append("Die Kursive (%s) ist %s eins zu eins, nur geneigt; jede Glyphe hat dieselbe Dickte. „Skelett geneigt“: "
-             "Die Mittellinie der Striche wird geneigt, dann zieht der Stift aus. „Umriss geneigt“: Der fertige Umriss von %s "
-             "wird geneigt (%s). „Komponenten“: zusammengesetzt aus anderen Glyphen oder leer."
-             % (config.CURSIVE_NAME, config.TEXT_NAME, config.TEXT_NAME, ", ".join("`%s`" % n for n in sorted(geschert))))
+    z.append("Jede Kursive ist ihre aufrechte Schrift eins zu eins, nur geneigt; jede Glyphe hat dieselbe Dickte. „Skelett geneigt“: "
+             "Die Mittellinie der Striche wird geneigt, dann zieht der Stift aus. „Umriss geneigt“: Der fertige Umriss der "
+             "aufrechten Schrift wird geneigt. „Komponenten“: zusammengesetzt aus anderen Glyphen oder leer.")
+    for k, a in sorted(namen.KURSIV_VON.items(), key=lambda x: ARTEN.index(x[0])):
+        z.append("")
+        z.append("Umriss geneigt in %s: %s." % (anzeigename(k), ", ".join("`%s`" % n for n in sorted(geschert[k]))))
     z.append("")
     z.append("## Codepunkte je Familie und Schnitt")
     z.append("")
-    z.append("Spalten: P = %s, S = %s, C = %s, M = %s; dahinter das Gewicht. `x` = vorhanden, `–` = fehlt."
-             % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME))
+    z.append("Spalten: P = %s, S = %s, C = %s, M = %s, R = %s, RI = %s; dahinter das Gewicht. `x` = vorhanden, `–` = fehlt."
+             % (config.DISPLAY_NAME, config.TEXT_NAME, config.CURSIVE_NAME, config.MONO_NAME, config.SERIF_NAME, config.SERIF_KURSIV_NAME))
     z.append("")
     spalten = []
-    for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C"), ("mono", "M")):
+    for art, kz in (("display", "P"), ("text", "S"), ("cursive", "C"), ("mono", "M"), ("serif", "R"), ("serifcursive", "RI")):
         for d in schn[art]:
             spalten.append((art, d["stil"], "%s%d" % (kz, d["gewicht"])))
     z.append("| Codepunkt | Zeichen | Glyphe | " + " | ".join(s[2] for s in spalten) + " |")
@@ -679,11 +684,15 @@ def fontbakery_gruppen():
     gruppen += [("%s mit %s, statisch" % (T, config.CURSIVE_STIL), sorted(st("text") + st("cursive")))]
     gruppen += [("%s mit %s, variabel" % (T, config.CURSIVE_STIL), va("text") + va("cursive"))]
     gruppen += [("%s, statisch" % M, st("mono")), ("%s, variabel" % M, va("mono"))]
+    S = config.SERIF_NAME
+    gruppen += [("%s mit %s, statisch" % (S, config.CURSIVE_STIL), sorted(st("serif") + st("serifcursive")))]
+    gruppen += [("%s mit %s, variabel" % (S, config.CURSIVE_STIL), va("serif") + va("serifcursive"))]
     # OTF: dieselben statischen Schnitte mit CFF-Umrissen
     otf = lambda art: [os.path.join(WURZEL, "fonts", "otf", d["datei"] + ".otf") for d in schn[art]]
     gruppen.append(("%s, OTF" % D, otf("display")))
     gruppen.append(("%s mit %s, OTF" % (T, config.CURSIVE_STIL), sorted(otf("text") + otf("cursive"))))
     gruppen.append(("%s, OTF" % M, otf("mono")))
+    gruppen.append(("%s mit %s, OTF" % (S, config.CURSIVE_STIL), sorted(otf("serif") + otf("serifcursive"))))
     return gruppen
 
 

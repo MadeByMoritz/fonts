@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="200" maximum="700" default="300">
+      <labels>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="masters/MoritzRhythm-200.ufo" name="Moritz Rhythm Master 200" familyname="Moritz Rhythm" stylename="Master 200">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzRhythm-300.ufo" name="Moritz Rhythm Master 300" familyname="Moritz Rhythm" stylename="Master 300">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzRhythm-400.ufo" name="Moritz Rhythm Master 400" familyname="Moritz Rhythm" stylename="Master 400">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="masters/MoritzRhythm-700.ufo" name="Moritz Rhythm Master 700" familyname="Moritz Rhythm" stylename="Master 700">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Moritz Rhythm ExtraLight" familyname="Moritz Rhythm" stylename="ExtraLight" filename="instances/MoritzRhythm-ExtraLight.ufo" postscriptfontname="MoritzRhythm-ExtraLight" stylemapfamilyname="Moritz Rhythm ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="Moritz Rhythm Light" familyname="Moritz Rhythm" stylename="Light" filename="instances/MoritzRhythm-Light.ufo" postscriptfontname="MoritzRhythm-Light" stylemapfamilyname="Moritz Rhythm Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="Moritz Rhythm Regular" familyname="Moritz Rhythm" stylename="Regular" filename="instances/MoritzRhythm-Regular.ufo" postscriptfontname="MoritzRhythm-Regular" stylemapfamilyname="Moritz Rhythm" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Moritz Rhythm Medium" familyname="Moritz Rhythm" stylename="Medium" filename="instances/MoritzRhythm-Medium.ufo" postscriptfontname="MoritzRhythm-Medium" stylemapfamilyname="Moritz Rhythm Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Moritz Rhythm SemiBold" familyname="Moritz Rhythm" stylename="SemiBold" filename="instances/MoritzRhythm-SemiBold.ufo" postscriptfontname="MoritzRhythm-SemiBold" stylemapfamilyname="Moritz Rhythm SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="Moritz Rhythm Bold" familyname="Moritz Rhythm" stylename="Bold" filename="instances/MoritzRhythm-Bold.ufo" postscriptfontname="MoritzRhythm-Bold" stylemapfamilyname="Moritz Rhythm" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

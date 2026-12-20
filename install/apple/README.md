@@ -6,7 +6,7 @@ Stand: ungeprüft. In der Bau-Umgebung stand kein Apple-Gerät zur Verfügung (s
 
 1. Im Finder den Ordner `fonts/ttf` öffnen und alle `.ttf`-Dateien markieren.
 2. Doppelklick öffnet die Schriftsammlung; dort „Installieren“ wählen. Alternativ die Dateien nach `~/Library/Fonts` (nur das eigene Konto) oder `/Library/Fonts` (alle Benutzer) kopieren.
-3. Programme neu starten. In der Schriftliste erscheinen „Moritz Pulse“ und „Moritz Beat“; die Kursive ist der kursive Stil von „Moritz Beat“.
+3. Programme neu starten. In der Schriftliste erscheinen „Moritz Pulse“, „Moritz Beat“, „Moritz Code“ und „Moritz Rhythm“; die Kursiven sind der kursive Stil von „Moritz Beat“ und „Moritz Rhythm“.
 
 Statt der statischen Dateien lassen sich die variablen aus `fonts/variable` installieren. Bitte nicht beide zugleich.
 
@@ -16,7 +16,7 @@ Entfernen: in der Schriftsammlung die Familie markieren und „Entfernen“ wäh
 
 ## iOS und iPadOS
 
-Apple-Geräte nehmen eigene Schriften über ein Konfigurationsprofil an. `moritz-fonts.mobileconfig` wird von `scripts/build.py` erzeugt und enthält alle 23 statischen Schnitte.
+Apple-Geräte nehmen eigene Schriften über ein Konfigurationsprofil an. `moritz-fonts.mobileconfig` wird von `scripts/build.py` erzeugt und enthält alle 35 statischen Schnitte.
 
 1. Die Datei auf das Gerät bringen (AirDrop, Mail, iCloud Drive oder Download) und antippen.
 2. Einstellungen → „Profil geladen“ → „Installieren“. Das Profil ist nicht signiert; iOS zeigt deshalb den Hinweis „Nicht signiert“.

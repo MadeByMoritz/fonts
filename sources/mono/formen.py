@@ -31,6 +31,7 @@ class Param(T.Param):
         T.Param.__init__(self, gewicht, m, sf)
         self.zug, self.duenn = zug, duenn
         self.familie = "text"                      # Rundungen und Punktform wie Moritz Beat
+        self.c_breite = 468.0                      # das c von Moritz Code bleibt, wie es ist (Moritz Beat ab 1.3 breiter)
         alt = self.hx
         vs = self.vx / alt
         verh = self.hy / alt

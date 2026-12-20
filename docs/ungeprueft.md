@@ -1,9 +1,9 @@
 Diese Punkte konnten in der Bau-Umgebung (Linux-Server ohne Bildschirm) nicht geprüft werden:
 
 - **Windows**: Installation, Stilverknüpfung in Office (Schaltflächen Fett und Kursiv), Ersetzen der Systemschrift über die Registrierung, ClearType-Darstellung des Hintings.
-- **macOS, iOS und iPadOS**: Installation und Darstellung. Das Konfigurationsprofil `install/apple/moritz-fonts.mobileconfig` wurde nur als gültige Plist mit 23 Schrift-Einträgen gelesen, nicht auf einem Gerät installiert.
+- **macOS, iOS und iPadOS**: Installation und Darstellung. Das Konfigurationsprofil `install/apple/moritz-fonts.mobileconfig` wurde nur als gültige Plist mit 35 Schrift-Einträgen gelesen, nicht auf einem Gerät installiert.
 - **Android**: Magisk-Modul und der Weg für Samsung ohne Root (kein Gerät vorhanden).
-- **Linux-Oberflächen**: Wirkung der fontconfig-Datei in GNOME und KDE. Geprüft ist nur, dass fontconfig die Dateien liest und die Namen richtig erkennt.
+- **Linux-Oberflächen**: Wirkung der fontconfig-Datei in GNOME und KDE. Geprüft ist nur, dass fontconfig die Dateien liest und die Namen richtig erkennt. Die Regeln für Moritz Rhythm (`serif`, Light als Voreinstellung) sind noch nicht mit `fc-match` geprüft.
 - **Browser außer Chromium**: Firefox und Safari wurden nicht geprüft.
 - **Druck**: keine Probe auf Papier.
 - **Weiterarbeit in Fontra, FontForge oder Glyphs**: Die UFO-Master und Designspace-Dateien wurden mit ufoLib2 und fontmake gelesen, aber in keinem Editor geöffnet.
@@ -15,5 +15,5 @@ Geprüft wurde dagegen:
 
 - Bau aus einem frischen Klon, alle Punkte von `scripts/check.py`, fontbakery.
 - Darstellung der gehinteten Schnitte bei 12 bis 18 Pixeln mit FreeType.
-- Durchsicht aller Glyphen aller 23 Schnitte auf den Übersichts-Blättern.
-- Web in Chromium (headless): `beispiel/index.html` lädt über `css/fonts.css` alle vier variablen WOFF2, `font-style: italic` greift auf die Kursive, Tabellenziffern sind gleich breit, die Features `onum`, `zero`, `case` und `ss01` wirken; `specimen/schriftprobe.html` lädt ohne Fehler in heller, dunkler und schmaler Ansicht.
+- Durchsicht aller Glyphen aller 35 Schnitte auf den Übersichts-Blättern.
+- Web in Chromium (headless): `beispiel/index.html` lädt über `css/fonts.css` alle variablen WOFF2, `font-style: italic` greift auf die Kursive, Tabellenziffern sind gleich breit, die Features `onum`, `zero`, `case` und `ss01` wirken; `specimen/schriftprobe.html` lädt ohne Fehler in heller, dunkler und schmaler Ansicht.

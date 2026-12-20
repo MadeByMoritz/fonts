@@ -10,7 +10,7 @@ from fontTools.designspaceLib import (DesignSpaceDocument, AxisDescriptor, Sourc
 
 from . import zeichensatz
 
-# Vertikale Metriken, in allen drei Schriften identisch
+# Vertikale Metriken, in allen Schriften identisch
 UPM = 1000
 ZEILE_OBEN = 950
 ZEILE_UNTEN = -250
@@ -72,8 +72,9 @@ def schreibe_ufo(pfad, gl, reihenfolge, info, kerning=None, gruppen=None, featur
     font.save(pfad, overwrite=True)
 
 
-def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0, dicktengleich=False):
-    major, minor = cfg.VERSION.split(".")
+def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0, dicktengleich=False, version=None):
+    version = version or cfg.VERSION
+    major, minor = version.split(".")
     info = dict(
         familyName=familie, styleName=stil,
         unitsPerEm=UPM, ascender=int(P.asc), descender=int(P.desc),
@@ -83,7 +84,7 @@ def grundinfo(cfg, familie, stil, gewicht, P, kursivwinkel=0.0, dicktengleich=Fa
         openTypeNameDesigner=cfg.DESIGNER,
         openTypeNameManufacturer=cfg.DESIGNER,
         openTypeNameLicense=cfg.LICENSE_NAME,
-        openTypeNameVersion="Version %s" % cfg.VERSION,
+        openTypeNameVersion="Version %s" % version,
         openTypeHeadCreated="2026/12/13 00:00:00",
         openTypeOS2VendorID=cfg.VENDOR_ID,
         openTypeOS2Type=[],

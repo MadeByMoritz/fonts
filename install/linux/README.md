@@ -25,7 +25,7 @@ Statt der statischen Dateien können die variablen aus `fonts/variable` kopiert 
 
 ## Als Standardschrift setzen
 
-Die Datei `60-moritz-fonts.conf` macht Moritz Beat zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`, Moritz Code zur bevorzugten dicktengleichen Schrift (`monospace`):
+Die Datei `60-moritz-fonts.conf` macht Moritz Beat zur bevorzugten serifenlosen Schrift und zur Schrift für `system-ui`, Moritz Code zur bevorzugten dicktengleichen Schrift (`monospace`) und Moritz Rhythm zur bevorzugten Serifenschrift (`serif`; ohne Gewichtsangabe ebenfalls Light). Die Regeln für Moritz Rhythm sind mit `fc-match` noch ungeprüft:
 
 ```sh
 mkdir -p ~/.config/fontconfig/conf.d

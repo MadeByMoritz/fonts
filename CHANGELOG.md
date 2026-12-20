@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.300 – Version 1.3: Moritz Rhythm, breiteres c (2026-12-20)
+
+- Neu: **Moritz Rhythm**, die Serifenschrift für Lesetexte. Sie baut auf Moritz Beat auf (dieselben Skelette, Höhen, Breiten und Zeilenmaße) und hat einen eigenen Stift mit Kontrast, geometrische Keilserifen mit kontrolliert gerundeten Ecken und Kehlen, fallende Kopfserifen, senkrechte Keile an den Armen, Tropfen mit Kehle an den Bogenenden, dünne steigende Schrägen und eigene Formen für g (zweistöckig mit Ohr), J (mit Unterlänge), Q (geschwungener Schwanz), C, G und l. Sechs Gewichte von ExtraLight 200 bis Bold 700, variabel `wght` 200–700, Light 300 als Voreinstellung, als TTF, OTF und WOFF2, dazu die Standard-Datei `MoritzRhythm.ttf` (Light).
+- Neu: **Moritz Rhythm Italic**, wie Moritz Beat Italic: Moritz Rhythm eins zu eins, nur um 10 Grad geneigt, mit denselben Dickten und demselben Kerning.
+- Moritz Beat und Kursive: Das c ist etwas breiter (490 statt 468 Einheiten Nennbreite im Regular), mit ihm ç, ć, ĉ, ċ, č und ¢. Moritz Code behält sein c.
+- Moritz Pulse und Moritz Code sind unverändert; ihre Font-Dateien tragen weiter die Version 1.210 und bleiben Byte für Byte gleich. Neu ist dafür `FONT_VERSION` in `sources/config.py`.
+- `css/fonts.css` bindet Moritz Rhythm und ihre Kursive ein und setzt `--font-serif` und `--font-weight-serif: 300`. Die fontconfig-Datei macht Moritz Rhythm zur bevorzugten Serifenschrift, das Apple-Profil enthält 35 Schnitte. Das Magisk-Modul enthält weiterhin nur Moritz Beat, die Kursive und Moritz Code.
+- Neue Familien-Kennungen `serif` und `serifcursive` (`python3 scripts/build.py --nur serif`); Prüfung, Vorschauen, Schriftprobe (je Zeichen sechs Zeilen) und Release-Pakete (`MoritzRhythm-1.3.zip`) kennen sie.
+- Gemeinsamer Baukasten: `Glyphe.strich` merkt sich die Striche, wenn eine Familie das verlangt (nur Moritz Rhythm). Für alle anderen Familien ändert sich nichts.
+
 ## 1.210 – Version 1.2.1: Prüfung der OTF von Moritz Code (2026-12-14)
 
 - An den Schriften selbst ändert sich nur die Versionsnummer. Die OTF von Moritz Code waren in 1.2 in Ordnung; im Prüfbericht standen aber sechs Fehler, weil die fontbakery-Prüfung `opentype/monospace` bei dicktengleichen OTF abstürzt (sie liest die Tabelle `glyf`, die es in OTF nicht gibt).

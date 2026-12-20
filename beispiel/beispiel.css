@@ -18,6 +18,7 @@ h2 { font-weight: 700; font-size: 1.5rem; margin: 2.2em 0 0.5em; }
 .marke { font-family: var(--font-display); font-weight: 700; color: var(--akzent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; margin: 0; }
 .vorspann { font-size: 1.15rem; }
 code, pre, kbd { font-family: var(--font-mono); }
+.serif { font-family: var(--font-serif); font-weight: var(--font-weight-serif); font-size: 1.2rem; }
 pre { font-size: 1rem; line-height: 1.45; padding: 0.9em 1em; border: 1px solid var(--linie); border-radius: 8px; overflow-x: auto; }
 .gewichte { font-size: 1.6rem; margin: 0.2em 0; display: flex; flex-wrap: wrap; gap: 0.2em 0.7em; }
 .g200 { font-weight: 200; } .g300 { font-weight: 300; } .g400 { font-weight: 400; }

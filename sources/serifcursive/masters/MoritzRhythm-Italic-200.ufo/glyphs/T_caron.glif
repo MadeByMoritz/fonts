@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Tcaron" format="2">
+  <advance width="551"/>
+  <unicode hex="0164"/>
+  <anchor x="230" y="0" name="bottom"/>
+  <anchor x="379" y="849" name="top"/>
+  <outline>
+    <component base="T"/>
+    <component base="uni030C.case" xOffset="275"/>
+  </outline>
+</glyph>
