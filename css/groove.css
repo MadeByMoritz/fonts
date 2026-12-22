@@ -1,0 +1,14 @@
+/* Moritz Groove – Ausweichschrift zu Moritz Beat, zusätzlich zu fonts.css einbinden.
+   In der Schriftliste immer hinter Moritz Beat stellen. */
+
+@font-face {
+  font-family: "Moritz Groove";
+  src: url("../fonts/webfonts/MoritzGroove%5Bwght%5D.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-text: "Moritz Beat", "Moritz Groove", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
