@@ -2,6 +2,8 @@
 
 Dieses Dokument beschreibt, wie jedes Zeichen von Moritz Pulse, Moritz Beat, Moritz Beat Italic, Moritz Code, Moritz Rhythm und Moritz Rhythm Italic entstanden ist, welche Werkzeuge liefen und welche Vorlagen benutzt wurden.
 
+Moritz Groove ist anders entstanden und hat einen eigenen Nachweis: [`groove/docs/HERKUNFT.md`](../groove/docs/HERKUNFT.md). Die folgende Erklärung gilt für die übrigen Schriften.
+
 ## Erklärung
 
 Für diese Schriften wurden keine fremden Schriftdaten verwendet.

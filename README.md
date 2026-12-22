@@ -13,6 +13,7 @@ Vier eigene Schriftfamilien und zwei Kursiven für Made by Moritz, von Grund auf
 | **Moritz Code** (dicktengleich) | Code, Terminal, Kennungen, Tabellen; baut auf Moritz Beat auf, ist aber dünner und technischer | ExtraLight 200 bis Bold 700 in sechs Stufen; variabel `wght` 200–700 |
 | **Moritz Rhythm** (Serifenschrift) | Lesetexte: Bücher, Artikel, Briefe; baut auf Moritz Beat auf, mit Kontrast, geometrischen Keilserifen und Tropfen | dieselben sechs Gewichte wie Moritz Beat; variabel `wght` 200–700 |
 | **Moritz Rhythm Italic** (Kursive) | Hervorhebungen im Lesetext; Moritz Rhythm eins zu eins, nur geneigt | dieselben sechs Gewichte; variabel `wght` 200–700 |
+| **Moritz Groove** (Ausweichschrift) | springt ein, wo Moritz Beat keine Zeichen hat: Kyrillisch, Griechisch, Arabisch, Hebräisch, Japanisch, Chinesisch, Koreanisch und weitere Schriften, dazu Mathematik und Symbole; mehr in [`groove/`](groove/README.md) | dieselben sechs Gewichte wie Moritz Beat, ohne Kursive; variabel `wght` 200–700 |
 
 ![Moritz Pulse](specimen/vorschau-display-hell.png#gh-light-mode-only)
 ![Moritz Pulse](specimen/vorschau-display-dunkel.png#gh-dark-mode-only)
@@ -101,6 +102,16 @@ Moritz Rhythm ist die Serifenschrift für Lesetexte. Sie baut auf Moritz Beat au
 Moritz Code ist die dicktengleiche Schrift für Code, Terminal, Kennungen und Tabellen. Sie baut auf Moritz Beat auf, ist aber dünner und technischer: Regular hat die Strichstärke von Moritz Beat Light, die Rundungen sind etwas eckiger gespannt. Jedes Zeichen steht in einer Zelle von 600 Einheiten, Spalten stehen damit exakt untereinander. Breite Zeichen wie m, w, M und W sind schmaler gezogen, mit gleichbleibender Strichstärke.
 
 Verwechselbare Zeichen sind eigens gezeichnet: I trägt Kopf- und Fußbalken, l eine Fahne und einen Bogen nach rechts, 1 eine Fahne und einen Fuß; die Null ist immer durchgestrichen. Auch i, j, r, f und t haben Fahne, Fuß oder breitere Arme, damit sie die Zelle füllen. Kerning gibt es nicht. Moritz Code ist eine eigene Familie mit sechs Gewichten, ohne Kursive.
+
+## Moritz Groove
+
+Moritz Groove ist die Ausweichschrift zu Moritz Beat für fremde Schriften und Sonderzeichen. Sie steht in der Schriftliste immer hinter Moritz Beat und wird nur für Zeichen benutzt, die dort fehlen. Im Web bindet `css/groove.css` sie ein:
+
+```css
+body { font-family: "Moritz Beat", "Moritz Groove", system-ui, sans-serif; }
+```
+
+Der variable Webfont ist mit rund 5 MB deutlich größer als die übrigen; Browser laden ihn nur, wenn eine Seite ein solches Zeichen enthält. Die Fonts liegen wie alle anderen in [`fonts/`](fonts/). Quellen, Skripte, Prüfbericht und der eigene Cleanroom-Nachweis liegen in [`groove/`](groove/README.md); welche Sprachen vollständig sind und welche nicht, steht in [`groove/docs/SPRACHEN.md`](groove/docs/SPRACHEN.md). Moritz Groove hat eine eigene Versionsnummer und wird mit `groove/scripts/build.py` gebaut, nicht mit `scripts/build.py`. In den Installationspaketen für Android und Apple ist sie nicht enthalten.
 
 ## Voreingestelltes Gewicht
 

@@ -1,5 +1,11 @@
 # Änderungen
 
+## Moritz Groove 1.100 (2026-12-22)
+
+- Neu: **Moritz Groove**, die Ausweichschrift zu Moritz Beat für fremde Schriften, Mathematik und Symbole. Sechs Gewichte von ExtraLight 200 bis Bold 700, variabel `wght` 200–700, als TTF, OTF und WOFF2, dazu die Standard-Datei `MoritzGroove.ttf` (Light). Keine Kursive.
+- Quellen, Skripte, Prüfbericht und Cleanroom-Nachweis liegen in `groove/`, die Fonts in `fonts/`, die Einbindung fürs Web in `css/groove.css`.
+- An den übrigen Schriften ändert sich nichts; ihre Dateien bleiben Byte für Byte gleich.
+
 ## 1.300 – Version 1.3: Moritz Rhythm, breiteres c (2026-12-20)
 
 - Neu: **Moritz Rhythm**, die Serifenschrift für Lesetexte. Sie baut auf Moritz Beat auf (dieselben Skelette, Höhen, Breiten und Zeilenmaße) und hat einen eigenen Stift mit Kontrast, geometrische Keilserifen mit kontrolliert gerundeten Ecken und Kehlen, fallende Kopfserifen, senkrechte Keile an den Armen, Tropfen mit Kehle an den Bogenenden, dünne steigende Schrägen und eigene Formen für g (zweistöckig mit Ohr), J (mit Unterlänge), Q (geschwungener Schwanz), C, G und l. Sechs Gewichte von ExtraLight 200 bis Bold 700, variabel `wght` 200–700, Light 300 als Voreinstellung, als TTF, OTF und WOFF2, dazu die Standard-Datei `MoritzRhythm.ttf` (Light).
